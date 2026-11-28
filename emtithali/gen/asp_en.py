@@ -104,8 +104,12 @@ def page():
          "No. Emtithali is an independent, non-government platform in Arabic. It is not part of the Ministry of Finance "
          "or the Federal Tax Authority, and it is not an Accredited Service Provider."),
     ]
-    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
+        {"@type": "ItemList", "name": "UAE eInvoicing Accredited Service Providers (Ministry of Finance list)", "numberOfItems": n_all,
+         "itemListElement": [dict({"@type": "ListItem", "position": n, "name": name}, **({} if n in NOLINK else {"url": "https://" + site}))
+                             for (n, name, acc, site, slug) in rows]}]}
     trs = "\n".join(
         f'        <tr><td class="num">{n}</td><td>{esc(name)}</td><td class="num">{acc}</td>'
         f'<td>{site_cell(n, site)}</td><td><a href="/providers/{slug}">Arabic page</a></td></tr>'
@@ -122,6 +126,9 @@ def page():
 <title>{esc(title)} | Emtithali</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{URL}">
+<link rel="alternate" hreflang="en" href="{URL}">
+<link rel="alternate" hreflang="ar" href="https://emtithali.com/providers">
+<link rel="alternate" hreflang="x-default" href="https://emtithali.com/providers">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0f1a38">
 <meta property="og:type" content="article">
@@ -159,7 +166,7 @@ def page():
   <section class="hero" aria-labelledby="page-title">
     <p class="crumb"><a href="/">Emtithali</a> / In English</p>
     <h1 id="page-title">{esc(title)}</h1>
-    <p class="lead">The Ministry of Finance list of eInvoicing Accredited Service Providers (ASPs) has {n_all} providers, as we read it on {READ_ON}. Below, each provider’s name, accreditation number and website are copied as the Ministry’s English page shows them, with a link to the provider’s page in our Arabic directory.</p>
+    <p class="lead">The Ministry of Finance list of eInvoicing Accredited Service Providers (ASPs) has {n_all} providers, as we read it on {READ_ON}. These are the approved ASPs for e-invoicing in the UAE, as the Ministry lists them. Below, each provider’s name, accreditation number and website are copied as the Ministry’s English page shows them, with a link to the provider’s page in our Arabic directory.</p>
     <ul class="facts">
       <li><strong>{n_all}</strong> accredited providers</li>
       <li>Listed under Article 13 of <a href="{D168}" rel="noopener"><strong>Ministerial Decision 168 of 2026</strong></a></li>

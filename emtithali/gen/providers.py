@@ -551,7 +551,10 @@ def index_page():
             {"@type": "ListItem", "position": 1, "name": "امتثالي", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "دليل المزوّدين المعتمدين", "item": url}]},
         {"@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}]}
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
+        {"@type": "ItemList", "name": "مزوّدو خدمات الفوترة الإلكترونية المعتمدون في الإمارات (قائمة وزارة المالية)", "numberOfItems": N,
+         "itemListElement": [dict({"@type": "ListItem", "position": n, "name": name}, **({} if n in NOLINK else {"url": "https://" + site}))
+                             for (n, name, acc, site, slug) in ROWS]}]}
     qa = "\n".join(f"      <div>\n        <h3>{esc(q)}</h3>\n        <p>{esc(a)}</p>\n      </div>" for q, a in faqs)
     return f"""<!doctype html>
 <html lang="ar" dir="rtl">
@@ -561,6 +564,9 @@ def index_page():
 <title>{esc(title)} | امتثالي</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="ar" href="{url}">
+<link rel="alternate" hreflang="en" href="{SITE}/uae-accredited-service-providers">
+<link rel="alternate" hreflang="x-default" href="{url}">
 {HEAD_COMMON}
 <meta property="og:type" content="article">
 <meta property="og:title" content="{esc(title)}">
