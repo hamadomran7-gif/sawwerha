@@ -18,7 +18,7 @@ bind(form, result, (v) => {
     html = big("SAR 500 allowance", "Not covered", NAMES[s.category]);
     html += note(s.category === "saned" ? "GOSI said the allowance does not cover Saned beneficiaries." : "The allowance covers civil and military state employees, retirees and social security families. In the private sector, the Nitaqat threshold for counting a Saudi rises to SAR 5,000 and then 6,000.", "warn");
   } else {
-    const sub = s.category === "socialSecurity" ? "Family support · start date not announced" : "From January 2027";
+    const sub = s.category === "socialSecurity" ? "Family support · from January 2027" : "From January 2027";
     html = big("Your monthly allowance", m(s.amount), `${NAMES[s.category]} · ${sub}`);
     const rows = [
       ["Monthly allowance", m(s.amount), { strong: true }],
@@ -46,7 +46,7 @@ bind(form, result, (v) => {
   }
   if (s.category === "survivors") html += note("GOSI said the allowance is split equally among the survivors of a deceased member.", "info");
   if (s.category === "retiree") html += note("Paid to retirees automatically from 1 January 2027, with one allowance for anyone with several pensions. Pensions are paid on the 1st of each month.", "info");
-  if (s.category === "socialSecurity") html += note("Support for social security families follows 'the regulating mechanisms and controls'; no start date, and no word on whether it is per family or per person, as of 3 November 2026.", "warn");
+  if (s.category === "socialSecurity") html += note("The Ministry of Human Resources announced on 25 October 2026 that SAR 500 a month is added to the social security pension of beneficiary families from January 2027, with no application needed.", "info");
   if (s.eligible && s.category !== "socialSecurity") html += note("As reported, the allowance is not added to basic salary, so no pension is deducted from it and it does not change pensions or increments.", "info");
   return html;
 });
