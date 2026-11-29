@@ -60,6 +60,7 @@ AS_OF = "18 نوفمبر 2026"
 AS_OF_ISO = "2026-11-18"
 LIST_AS_OF = "27 نوفمبر 2026"  # آخر قراءة ومطابقة للأعمدة الأربعة للقائمة كلها (البند 92، وقبله 23 نوفمبر للبند 65): تاريخ القائمة في كل الصفحات
 LIST_AS_OF_ISO = "2026-11-27"  # lastmod صفحات الدليل في الخريطة (تغيّر ترتيب كل صف وعدد القائمة)
+PAGES_ISO = "2026-11-29"  # آخر تغيير في قالب صفحات المزوّدين وحدها (البند 103: رابط ASP_LINK)؛ lastmod كل صفحة مزوّد = الأحدث منه ومن LIST_AS_OF_ISO، والفهرس لم يتغيّر
 # بصمة الأعمدة الأربعة للقائمة يوم LIST_AS_OF بمقطع البصمة أعلاه (90 صفاً، 5,438 بايتاً)؛ main() تتوقف إن لم تطابقها ROWS
 LIST_SHA256 = "1d51908fa39b59e6dbd6de1d9a22e7702b6569c5c032d8ba04a512ca72f3aa55"
 SITE = "https://emtithali.com"
@@ -286,6 +287,12 @@ SHEET = {
                  f'مع إذن كتابي بعرض أسعارها كما هي؛ لا رابط عاماً لها.</li>')},
 }
 
+# البند 103 (وكيل البناء، 29 نوفمبر 2026): رابط سياقي واحد بعد الجملة الافتتاحية لكل صفحة مزوّد إلى الصفحة المطابقة لأعلى استعلام
+# («مزود خدمة معتمد الفوترة الإلكترونية الإمارات»)، بنص ثابت، والنص نفسه بعد مقدمة ‎/prices‎ (صفحة مكتوبة يدوياً)؛ ولا تغيير للعنوان
+# ولا H1. ويفحصه tests/asp-link.test.mjs: النص مرة واحدة في كل صفحة، في قسم hero، والوجهة ‎/accredited-service-provider‎.
+ASP_LINK = ('<p><a href="/accredited-service-provider">ما هو مزوّد الخدمة المعتمد للفوترة الإلكترونية في الإمارات؟</a> '
+            'دوره، وشروط اعتماده، ولماذا لا تربط نظامك بنفسك.</p>')
+
 def esc(s): return html.escape(s, quote=True)
 
 def ltr(s): return f'<span dir="ltr">{esc(s)}</span>'
@@ -463,6 +470,7 @@ def provider_page(i):
     <p class="crumb"><a href="/">امتثالي</a> / <a href="/providers">دليل المزوّدين المعتمدين</a></p>
     <h1 id="page-title"><span dir="ltr">{esc(dn)}</span>: مزوّد خدمات فوترة إلكترونية معتمد، رقم الاعتماد {acc}</h1>
     <p class="lead">«<span dir="ltr">{esc(name)}</span>» مدرج في قائمة وزارة المالية لمزوّدي خدمات الفوترة الإلكترونية المعتمدين (ASPs) برقم الاعتماد {acc}، وترتيبه {n} من {N} في القائمة المرتبة أبجدياً، كما اطّلعنا عليها في {ao}.</p>
+    {ASP_LINK}
     <p class="note">المصدر: <a href="{MOF_LIST}" rel="noopener">قائمة مزوّدي خدمات الفوترة الإلكترونية المعتمدين، وزارة المالية</a>. آخر مراجعة: {REVIEWED.get(n, ao)}. معلومات إرشادية، وليست توصية بمزوّد ولا استشارة ضريبية.</p>
   </section>
 
@@ -667,9 +675,10 @@ def main():
     files = {"providers.html": index_page()}
     for i in range(len(ROWS)):
         files[f"providers/{ROWS[i][4]}.html"] = provider_page(i)
-    urls = [f"{SITE}/providers"] + [f"{SITE}/providers/{r[4]}" for r in ROWS]
+    page_iso = max(LIST_AS_OF_ISO, PAGES_ISO)
+    urls = [(f"{SITE}/providers", LIST_AS_OF_ISO)] + [(f"{SITE}/providers/{r[4]}", page_iso) for r in ROWS]
     files["sitemap-providers.xml"] = (f"<!-- {N + 1} عنواناً تُدمج في sitemap.xml -->\n" +
-        "\n".join(f"  <url><loc>{u}</loc><lastmod>{LIST_AS_OF_ISO}</lastmod></url>" for u in urls) + "\n")
+        "\n".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls) + "\n")
     man = []
     for rel, text in files.items():
         write_page(out, rel, text)
