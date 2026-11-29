@@ -116,11 +116,17 @@ def scene_prompt(category: str, variant: int, revision_note: str | None = None) 
     return f"{base}{extra} {PROMPTS['keep']}"
 
 
-def placement(cut: Image.Image, canvas: int = 1024, height_frac: float = 0.58, width_frac: float = 0.62, bottom: float = 0.14, grey: int = 128):
+def placement(cut: Image.Image, canvas: int = 1024, height_frac: float = 0.58, width_frac: float = 0.62, bottom: float = 0.14, grey: int = 128,
+              wide_width_frac: float = 0.88, wide_bottom: float = 0.20):
     """يضع المنتج الحقيقي أسفل منتصف لوحة رمادية محايدة.
-    يعيد (png_rgba للنموذج: RGB = المنتج فوق الرمادي، alpha = المنتج) و(طبقة المنتج RGBA بالحجم نفسه)."""
+    يعيد (png_rgba للنموذج: RGB = المنتج فوق الرمادي، alpha = المنتج) و(طبقة المنتج RGBA بالحجم نفسه).
+    القطعة العريضة (يحدّها العرض لا الارتفاع، كالخاتم والسوار) تُكبَّر إلى wide_width_frac من عرض اللوحة بهامش سفلي wide_bottom:
+    في الطلب التجريبي 8 (خاتم، 29 نوفمبر 2026) رسم النموذج خاتماً ثانياً خلف الخاتم المقفل في 3 مشاهد من 4 والخاتم بعرض 62%،
+    وبعرض 88% وهامش 20% لم يرسمه في مشهدي المخمل والرخام بالبذور والبرومبت أنفسها (docs/03)."""
     prod = _bbox_crop(cut.convert("RGBA"))
     w, h = prod.size
+    if canvas * width_frac / w < canvas * height_frac / h:
+        width_frac, bottom = wide_width_frac, wide_bottom
     scale = min(canvas * height_frac / h, canvas * width_frac / w)
     pw, ph = max(1, int(w * scale)), max(1, int(h * scale))
     prod = prod.resize((pw, ph), Image.LANCZOS)

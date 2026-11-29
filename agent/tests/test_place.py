@@ -23,4 +23,15 @@ assert out.getpixel((5, 5)) == (20, 40, 200)
 # generated at a different size is resized first
 out2 = pipeline.restore_product(gen.resize((512, 512)), layer)
 assert out2.size == (1024, 1024) and out2.getpixel((cx, cy)) == (200, 30, 30)
+# wide piece (ring/bracelet: width-limited) → enlarged to 88% of the canvas width with a 20% bottom margin (test order 8, docs/03)
+wide = Image.new("RGBA", (900, 300), (0, 0, 0, 0))
+ImageDraw.Draw(wide).ellipse((0, 0, 899, 299), fill=(30, 160, 60, 255))
+wpng, _ = pipeline.placement(wide, canvas=1024)
+wx0, wy0, wx1, wy1 = wpng.getchannel("A").getbbox()
+assert abs((wx1 - wx0) - int(1024 * 0.88)) <= 3, (wx0, wx1)       # 88% of the width
+assert abs((wx0 + wx1) / 2 - 512) <= 2, (wx0, wx1)                 # centred
+assert abs((1024 - wy1) - int(1024 * 0.20)) <= 3, wy1             # 20% bottom margin
+assert (wy1 - wy0) <= int(1024 * 0.58) + 2, (wy0, wy1)            # height cap still applies
+# a tall piece keeps the old placement (bottom margin 14%, height-limited)
+assert abs((1024 - y1) - int(1024 * 0.14)) <= 3, bbox
 print("placement/restore tests passed")
