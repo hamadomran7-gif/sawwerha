@@ -36,6 +36,7 @@
 ## الأمان والحدود
 - المستودع عام: لا أسرار ولا مفاتيح فيه أبداً. الأسرار في `C:\Sawwerha\secrets` وفي أسرار Cloudflare.
 - لا دفع ولا اشتراك مدفوع ولا توقيع ولا التزام باسم حمد.
+- بعد أي تغيير في `.claude/` أو `.mcp.json` أو `package.json` أو `requirements.txt` أو ملفات القفل: `python3 -I tools/agent-config-audit/agent_config_audit.py .` (للقراءة فقط)، وراجع كل «!!»؛ وهو في الفحوص الآلية: بلاغ حتى 2026-12-06 ثم يُفشلها.
 
 ## مكتبة Claude
 دروس صنّاع المحتوى في `Documents\Claude-Library` على جهاز حمد. بعد تطبيق أي درس سجّل معرّفه بسطر `APPLIED.push("id");` في `applied.js`، أو استخدم `/apply-lesson`.
