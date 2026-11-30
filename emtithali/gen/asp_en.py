@@ -22,6 +22,9 @@
   (23 نوفمبر 2026: صار ROWS[17] «Solution» كالقائمة العربية، فبقي الفرق ثلاثة صفوف: 14 و70 و31.)
   (27 نوفمبر 2026، وكيل البناء، البند 92: الصفحة الإنجليزية 90 صفاً بترتيب العربية نفسه (09:57:10Z)، ومقطع البصمة يعطي 5,444 بايتاً
   وEN_SHA256 الجديدة؛ والجديد Abcore (الصف 1) وWeb Masters LLC (الصف 86)، والفرق عن ROWS الصفوف 15 و71 (الشرطة) و32 («LLC»).)
+  (30 نوفمبر 2026، وكيل البناء، البند 110: أُعيدت قراءتها في تبويبه بالمتصفح المدمج 05:58:43Z: جدول واحد، 90 صفاً، ومقطع البصمة
+  يعطي 5,444 بايتاً وEN_SHA256 نفسها، فلا تغيير في الأعمدة الأربعة، وREAD_ON صار 30 November 2026؛ وعنوانها h1
+  «eInvoicing Accredited Service Providers (ASPs)».)
 - موعد من إيرادهم دون 50 مليون درهم: المادة 5 (1) (ب) من القرار الوزاري 244 لسنة 2025 (D244_EN)، قُرئت في التشغيل نفسه:
   التعيين حتى 31 مارس 2027 والتطبيق حتى 1 يوليو 2027. (القرار 66 لسنة 2026 يستبدل الفقرة (أ) وحدها.)
 - حقول النموذج ونص الموافقة والملاحظة التجريبية من site/index.html ‏(#lead-form، و CONFIG.staging = true)،
@@ -31,6 +34,11 @@
 ثم شغّل هذا الملف. لا يُكتب تاريخ تذييل mof.gov.ae في أي موضع، ولا يُنسب إلى صفحة الوزارة تاريخ تعديل («آخر تعديل لصفحتها»
 أو «page last modified» أو وسم article:modified_time، وقد صار 2026-11-25T03:54:31+00:00 والقائمة لم تتغيّر)؛ ويمنعها فحص
 emtithali/tests/mof-dates.test.mjs (البند 76). لا نشر إن لم تطابق الأرقام والترتيب ROWS في providers.py (يتوقف بخطأ).
+
+العنوان (البند 110، 30 نوفمبر 2026): title وH1 وog:title والوصف بصيغة البحث «UAE e-invoicing service providers»، لأن استعلامات
+Search Console للصفحة (21–27 نوفمبر) بهذه الصيغة (e invoicing provider، وe invoice service provider، وe-invoicing service
+provider uae …) والعنوان كان بصيغة الوزارة المدمجة. والمصطلح الرسمي «eInvoicing Accredited Service Providers» باقٍ حرفياً في
+الوصف وفي أول جملة من المقدمة مربوطاً بـMOF_EN. ولا تغيير للقائمة ولا ItemList ولا hreflang (البند 102).
 """
 import hashlib, html, json, os, sys
 
@@ -44,7 +52,7 @@ URL = SITE + PATH
 MOF_EN = "https://mof.gov.ae/en/about-us/initiatives/einvoicing/einvoicing-accredited-service-providers-asps/"
 D244_EN = "https://mof.gov.ae/wp-content/uploads/2025/09/Ministerial-Decision-No.-244-of-2025-on-the-Implementation-of-the-Electronic-Invoicing-System.pdf"
 EN_SHA256 = "f9272acbe92b39126778a579571d3b560a2dac4c73166922ceea03449df1a913"
-READ_ON = "27 November 2026"  # تاريخ قراءتنا للقائمة (البند 92، وقبله 24 نوفمبر للبند 70)؛ لا تاريخ تذييل mof.gov.ae
+READ_ON = "30 November 2026"  # تاريخ قراءتنا للقائمة (البند 110، وقبله 27 نوفمبر للبند 92 و24 نوفمبر للبند 70)؛ لا تاريخ تذييل mof.gov.ae
 NOLINK_ON = "18 November 2026"  # تاريخ فحص الروابط الستة في providers.py
 SRC = "asp-en"
 
@@ -90,9 +98,9 @@ CONSENT_EN = "I agree to send my details above to up to three accredited service
 def page():
     rows = load_rows()
     n_all = len(rows)
-    title = f"UAE eInvoicing Accredited Service Providers (ASPs): the {n_all} on the Ministry of Finance list"
-    desc = (f"All {n_all} eInvoicing Accredited Service Providers on the UAE Ministry of Finance list, with their accreditation "
-            f"numbers and websites as the Ministry shows them. Read on {READ_ON}.")
+    title = f"UAE e-invoicing service providers: the {n_all} Accredited Service Providers (ASPs) on the Ministry of Finance list"
+    desc = (f"UAE e-invoicing service providers: the {n_all} eInvoicing Accredited Service Providers (ASPs) on the Ministry of "
+            f"Finance list, with their accreditation numbers and websites as the Ministry shows them. Read on {READ_ON}.")
     faqs = [
         ("How many eInvoicing Accredited Service Providers are there in the UAE?",
          f"{n_all} on the Ministry of Finance list, as we read it on {READ_ON}. The Ministry says it updates the list "
@@ -166,7 +174,7 @@ def page():
   <section class="hero" aria-labelledby="page-title">
     <p class="crumb"><a href="/">Emtithali</a> / In English</p>
     <h1 id="page-title">{esc(title)}</h1>
-    <p class="lead">The Ministry of Finance list of eInvoicing Accredited Service Providers (ASPs) has {n_all} providers, as we read it on {READ_ON}. These are the approved ASPs for e-invoicing in the UAE, as the Ministry lists them. Below, each provider’s name, accreditation number and website are copied as the Ministry’s English page shows them, with a link to the provider’s page in our Arabic directory.</p>
+    <p class="lead">The <a href="{MOF_EN}" rel="noopener">Ministry of Finance list of eInvoicing Accredited Service Providers (ASPs)</a> has {n_all} providers, as we read it on {READ_ON}. These are the approved ASPs for e-invoicing in the UAE, as the Ministry lists them. Below, each provider’s name, accreditation number and website are copied as the Ministry’s English page shows them, with a link to the provider’s page in our Arabic directory.</p>
     <ul class="facts">
       <li><strong>{n_all}</strong> accredited providers</li>
       <li>Listed under Article 13 of <a href="{D168}" rel="noopener"><strong>Ministerial Decision 168 of 2026</strong></a></li>
