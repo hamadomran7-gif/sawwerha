@@ -244,6 +244,7 @@ def page():
     <h2 id="more-title">Read also</h2>
     <ul class="more">
       <li><a href="/what-is-an-accredited-service-provider"><b>What is an Accredited Service Provider (ASP)?</b><span>What it does, why you need one, and its accreditation conditions, quoted from the Ministry’s documents</span></a></li>
+      <li><a href="/uae-e-invoicing-cost"><b>UAE e-invoicing cost for small businesses</b><span>What TallyPrime, Wafeq and Zoho Books publish, the 100 free services a year, and what to ask before you sign</span></a></li>
       <li><a href="/e-invoicing-readiness-checker"><b>E-invoicing readiness checker</b><span>Your phase, deadline and next steps in five questions</span></a></li>
       <li><a href="/uae-tax-invoice-generator"><b>Tax invoice generator</b><span>A VAT invoice or quotation as a PDF, in Arabic and English</span></a></li>
     </ul>
