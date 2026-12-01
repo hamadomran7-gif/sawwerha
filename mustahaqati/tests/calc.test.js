@@ -2364,7 +2364,7 @@ test("gccFuelCompare: الكويت الأرخص والإمارات الأغلى 
   assert.equal(r.rows.length, 6);
   assert.equal(r.cheapest.country, "kw");
   assert.equal(r.dearest.country, "ae");
-  assert.equal(r.dearest.tankAed, 242.4);
+  assert.equal(r.dearest.tankAed, 189.6);
   const qa = r.rows.find((x) => x.country === "qa");
   assert.equal(qa.aed, 2.119);
   assert.equal(qa.tankLocal, 126);

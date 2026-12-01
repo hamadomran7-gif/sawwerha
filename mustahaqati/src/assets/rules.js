@@ -1095,7 +1095,7 @@ export default {
         ]
       },
       "fuel": {
-        "month": "2026-11",
+        "month": "2026-12",
         "electricity": 0.06,
         "water": 1.1,
         "nationalExempt": true
@@ -1139,8 +1139,8 @@ export default {
     },
     "fuel": {
       "law": "لجنة متابعة أسعار الوقود في الإمارات — أسعار التجزئة الشهرية للتر (تُعلن في آخر يوم من الشهر السابق)",
-      "lastReview": "2026-11-03",
-      "current": "2026-11",
+      "lastReview": "2026-12-01",
+      "current": "2026-12",
       "keys": [
         "super98",
         "special95",
@@ -1213,6 +1213,12 @@ export default {
           "special95": 4.04,
           "eplus91": 3.97,
           "diesel": 4.75
+        },
+        "2026-12": {
+          "super98": 3.28,
+          "special95": 3.16,
+          "eplus91": 3.09,
+          "diesel": 4.24
         }
       }
     },
