@@ -2263,8 +2263,10 @@ test("gccFuelCost: قطر شهري مع مقارنة الشهر السابق", (
   assert.equal(r.all.super95.tank, 126);
   assert.equal(gccFuelCost({ country: "qa", fuel: "diesel", month: "2026-01" }).prev, null);
   assert.equal(gccFuelCost({ country: "qa", fuel: "premium91", month: "2026-02" }).change, -0.15);
-  assert.equal(gccFuelCost({ country: "qa", fuel: "premium91" }).history.length, 11);
-  assert.equal(gccFuelCost({ country: "qa", fuel: "premium91" }).month, "2026-11");
+  assert.equal(gccFuelCost({ country: "qa", fuel: "premium91" }).history.length, 12);
+  assert.equal(gccFuelCost({ country: "qa", fuel: "premium91" }).month, "2026-12");
+  assert.equal(gccFuelCost({ country: "qa", fuel: "premium91", tank: 60 }).price, 2.05);
+  assert.equal(gccFuelCost({ country: "qa", fuel: "premium91", tank: 60 }).change, 0.1);
 });
 
 test("gccFuelCost: عُمان أسعار ثابتة بثلاث خانات", () => {
