@@ -30,6 +30,11 @@ const rules = JSON.parse(fs.readFileSync(path.join(SRC, "rules.json"), "utf8"));
 const layout = fs.readFileSync(path.join(SRC, "layout.html"), "utf8");
 const layoutEmbed = fs.readFileSync(path.join(SRC, "layout-embed.html"), "utf8");
 const layoutEn = fs.readFileSync(path.join(SRC, "layout-en.html"), "utf8");
+// البند 120: صفحات قليلة الظهور تُخرج من الفهرس (noindex,follow) وتُحذف من الخريطة وروابط hreflang، ونصها وروابطها كما هي
+const LOW_NOINDEX_FILE = path.join(SRC, "noindex-low-impressions.json");
+const LOW_NOINDEX = new Set(
+  fs.existsSync(LOW_NOINDEX_FILE) ? JSON.parse(fs.readFileSync(LOW_NOINDEX_FILE, "utf8")).pages.map((p) => p.path) : []
+);
 
 const COUNTRY_NAMES = { ae: "الإمارات", sa: "السعودية", gcc: "الخليج", qa: "قطر", kw: "الكويت", om: "عُمان", bh: "البحرين", all: "عام" };
 const CURRENCY = { ae: "AED", sa: "SAR", qa: "QAR", kw: "KWD", om: "OMR", bh: "BHD", gcc: "AED" };
@@ -1204,6 +1209,15 @@ async function build({ check = false, preview = false } = {}) {
     twin.set(p.meta.alternate, p.meta.slug);
   }
   const absOf = (m) => site.domain + "/" + (m.slug === "index" ? "" : pagePath(m) + "/");
+  // البند 120: كل مسار في القائمة صفحة قائمة، لا رئيسية ولا فهرس ولا صفحة مستبعدة من الفهرس أصلاً
+  const byPath = new Map(pages.map((p) => [pagePath(p.meta), p.meta]));
+  for (const p of LOW_NOINDEX) {
+    const m = byPath.get(p);
+    if (!m) throw new Error(`noindex-low-impressions.json: لا صفحة بالمسار ${p}`);
+    if (m.slug === "index" || m.home || m.hub || m.noindex || m.embedOf || m.slug === "404")
+      throw new Error(`noindex-low-impressions.json: ${p} رئيسية أو فهرس أو مستبعدة من الفهرس أصلاً`);
+  }
+  const lowNoindex = (m) => !!m && LOW_NOINDEX.has(pagePath(m));
 
   for (const p of pages) {
     const { meta } = p;
@@ -1250,7 +1264,7 @@ async function build({ check = false, preview = false } = {}) {
     const other = twin.has(meta.slug) ? bySlug.get(twin.get(meta.slug)) : null;
     const arM = other ? (lang === "ar" ? meta : other) : null;
     const enM = other ? (lang === "en" ? meta : other) : null;
-    const alternates = other
+    const alternates = other && !lowNoindex(meta) && !lowNoindex(other)
       ? `<link rel="alternate" hreflang="ar" href="${absOf(arM)}">\n<link rel="alternate" hreflang="en" href="${absOf(enM)}">\n<link rel="alternate" hreflang="x-default" href="${absOf(arM)}">`
       : "";
     const switchTo = other || (lang === "en" ? bySlug.get("index") : null);
@@ -1284,7 +1298,7 @@ async function build({ check = false, preview = false } = {}) {
       updated: esc(meta.updated),
       bodyClass: isHomeLike ? "home" : `page page-${meta.slug}`,
       pageScript: meta.script ? `<script type="module" src="${root}assets/pages/${meta.script}"></script>` : "",
-      noindex: meta.noindex ? '<meta name="robots" content="noindex">' : "",
+      noindex: meta.noindex ? '<meta name="robots" content="noindex">' : lowNoindex(meta) ? '<meta name="robots" content="noindex,follow">' : "",
       ogImage: fs.existsSync(path.join(SRC, "assets", "og", `${meta.slug}.jpg`))
         ? `<meta property="og:image" content="${site.domain}/assets/og/${meta.slug}.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="${esc(meta.h1 || meta.title)}">\n<meta name="twitter:card" content="summary_large_image">`
         : "",
@@ -1307,9 +1321,9 @@ async function build({ check = false, preview = false } = {}) {
       out = `<title>${esc(site.name)}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${head}\n<div dir="rtl" lang="ar" class="home">${bodyHtml}</div>`;
     }
     fs.writeFileSync(path.join(outDir, "index.html"), out);
-    if (!meta.noindex) {
+    if (!meta.noindex && !lowNoindex(meta)) {
       const priority = isHome ? "1.0" : meta.home ? "0.9" : meta.tool || meta.hub ? "0.8" : isContent(meta) ? "0.7" : "0.3";
-      urls.push({ loc: abs, lastmod: meta.updated, priority, alt: other && !other.noindex ? { ar: absOf(arM), en: absOf(enM) } : null });
+      urls.push({ loc: abs, lastmod: meta.updated, priority, alt: other && !other.noindex && !lowNoindex(other) ? { ar: absOf(arM), en: absOf(enM) } : null });
     }
   }
 

@@ -1,0 +1,676 @@
+{
+  "_doc": "البند 120 (الوكيل المفوَّض 1 ديسمبر 2026): صفحات قائمة تُخدم 200 كما هي، لكن بوسم robots ‏noindex,follow، وتُحذف من sitemap.xml ومن روابط hreflang (في رأس الصفحة ورأس نظيرتها وفي الخريطة)، ولا يتغيّر نص أي صفحة ولا روابطها الداخلية. يقرؤه build.js. التراجع: أفرغ pages وأعد البناء والنشر.",
+  "criterion": "صفحة محتوى ظهورها أقل من 10 في تقرير الأداء (تبويب الصفحات، آخر 3 أشهر، مجموع صيغ العنوان https وhttp وwww)؛ ويُستثنى: الرئيسيتان، وصفحات الفهارس (hub)، وصفحات التعريف والشروط (about وcontact وdisclaimer وprivacy بالعربية والإنجليزية)، وكل صفحة أُضيف ملفها في src/pages أول مرة بعد 10 نوفمبر 2026 (git log --diff-filter=A).",
+  "source": "Google Search Console، الخاصية sc-domain:mustahaqati.org، الأداء في نتائج بحث Google، الصفحات، 3 أشهر (البيانات من 1 إلى 29 نوفمبر 2026)، 432 صفاً = 398 مساراً؛ قُرئ 2026-12-01T13:56:56Z.",
+  "threshold": 10,
+  "pages": [
+    {
+      "path": "age-hijri",
+      "impressions": 4
+    },
+    {
+      "path": "bahrain-end-of-service",
+      "impressions": 8
+    },
+    {
+      "path": "bahrain-eos-table",
+      "impressions": 0
+    },
+    {
+      "path": "bahrain-final-settlement",
+      "impressions": 0
+    },
+    {
+      "path": "bahrain-leave",
+      "impressions": 4
+    },
+    {
+      "path": "bahrain-notice-period",
+      "impressions": 1
+    },
+    {
+      "path": "bahrain-overtime",
+      "impressions": 9
+    },
+    {
+      "path": "date-difference",
+      "impressions": 9
+    },
+    {
+      "path": "dewa-bill-calculator",
+      "impressions": 4
+    },
+    {
+      "path": "dubai-mortgage-fees",
+      "impressions": 4
+    },
+    {
+      "path": "due-date-maternity-leave",
+      "impressions": 5
+    },
+    {
+      "path": "en/bahrain-cost-of-living-allowance-calculator",
+      "impressions": 9
+    },
+    {
+      "path": "en/bahrain-final-settlement-calculator",
+      "impressions": 7
+    },
+    {
+      "path": "en/bahrain-gratuity-table",
+      "impressions": 6
+    },
+    {
+      "path": "en/bahrain-national-day-countdown",
+      "impressions": 6
+    },
+    {
+      "path": "en/bahrain-net-salary-calculator",
+      "impressions": 6
+    },
+    {
+      "path": "en/bahrain-notice-period-calculator",
+      "impressions": 0
+    },
+    {
+      "path": "en/bahrain-overtime-calculator",
+      "impressions": 7
+    },
+    {
+      "path": "en/citizens-account-payment-date",
+      "impressions": 6
+    },
+    {
+      "path": "en/darb-toll-calculator",
+      "impressions": 6
+    },
+    {
+      "path": "en/date-difference-calculator",
+      "impressions": 5
+    },
+    {
+      "path": "en/eid-al-adha-2027-countdown",
+      "impressions": 5
+    },
+    {
+      "path": "en/gcc-electricity-bill-comparison",
+      "impressions": 0
+    },
+    {
+      "path": "en/gcc-end-of-service-comparison",
+      "impressions": 0
+    },
+    {
+      "path": "en/gcc-housemaid-recruitment-cost-comparison",
+      "impressions": 2
+    },
+    {
+      "path": "en/gcc-leave-comparison",
+      "impressions": 2
+    },
+    {
+      "path": "en/gcc-pension-comparison",
+      "impressions": 8
+    },
+    {
+      "path": "en/gcc-unemployment-benefits-comparison",
+      "impressions": 0
+    },
+    {
+      "path": "en/gosi-calculator",
+      "impressions": 9
+    },
+    {
+      "path": "en/gosi-lump-sum-calculator",
+      "impressions": 4
+    },
+    {
+      "path": "en/kuwait-leave-calculator",
+      "impressions": 8
+    },
+    {
+      "path": "en/kuwait-maternity-leave-calculator",
+      "impressions": 7
+    },
+    {
+      "path": "en/kuwait-national-day-countdown",
+      "impressions": 6
+    },
+    {
+      "path": "en/kuwait-national-labour-support-calculator",
+      "impressions": 4
+    },
+    {
+      "path": "en/kuwait-net-salary-calculator",
+      "impressions": 1
+    },
+    {
+      "path": "en/kuwait-notice-period-calculator",
+      "impressions": 4
+    },
+    {
+      "path": "en/kuwait-personal-loan-calculator",
+      "impressions": 0
+    },
+    {
+      "path": "en/kuwait-public-holidays",
+      "impressions": 8
+    },
+    {
+      "path": "en/oman-end-of-service-calculator",
+      "impressions": 9
+    },
+    {
+      "path": "en/oman-family-income-support-calculator",
+      "impressions": 3
+    },
+    {
+      "path": "en/oman-final-settlement-calculator",
+      "impressions": 7
+    },
+    {
+      "path": "en/oman-job-security-allowance-calculator",
+      "impressions": 6
+    },
+    {
+      "path": "en/oman-net-salary-calculator",
+      "impressions": 9
+    },
+    {
+      "path": "en/oman-notice-period-calculator",
+      "impressions": 3
+    },
+    {
+      "path": "en/percentage-calculator",
+      "impressions": 5
+    },
+    {
+      "path": "en/probation-period-calculator",
+      "impressions": 9
+    },
+    {
+      "path": "en/qatar-housemaid-recruitment-cost-calculator",
+      "impressions": 6
+    },
+    {
+      "path": "en/qatar-maternity-leave-calculator",
+      "impressions": 7
+    },
+    {
+      "path": "en/qatar-notice-period-calculator",
+      "impressions": 5
+    },
+    {
+      "path": "en/qatar-petrol-prices",
+      "impressions": 8
+    },
+    {
+      "path": "en/salik-toll-calculator",
+      "impressions": 5
+    },
+    {
+      "path": "en/saned-calculator",
+      "impressions": 7
+    },
+    {
+      "path": "en/saudi-500-riyal-allowance-2027",
+      "impressions": 2
+    },
+    {
+      "path": "en/saudi-article-77-compensation-calculator",
+      "impressions": 3
+    },
+    {
+      "path": "en/saudi-disability-allowance-payment-date",
+      "impressions": 0
+    },
+    {
+      "path": "en/saudi-domestic-worker-end-of-service-calculator",
+      "impressions": 4
+    },
+    {
+      "path": "en/saudi-employee-cost-calculator",
+      "impressions": 9
+    },
+    {
+      "path": "en/saudi-end-of-service-after-marriage-or-childbirth",
+      "impressions": 2
+    },
+    {
+      "path": "en/saudi-end-of-service-after-resignation",
+      "impressions": 6
+    },
+    {
+      "path": "en/saudi-end-of-service-calculator",
+      "impressions": 1
+    },
+    {
+      "path": "en/saudi-end-of-service-table",
+      "impressions": 3
+    },
+    {
+      "path": "en/saudi-final-settlement-calculator",
+      "impressions": 7
+    },
+    {
+      "path": "en/saudi-government-contractor-end-of-service",
+      "impressions": 4
+    },
+    {
+      "path": "en/saudi-hafiz-calculator",
+      "impressions": 5
+    },
+    {
+      "path": "en/saudi-housemaid-recruitment-cost-calculator",
+      "impressions": 3
+    },
+    {
+      "path": "en/saudi-housing-support-payment-date",
+      "impressions": 1
+    },
+    {
+      "path": "en/saudi-labor-law-article-80",
+      "impressions": 3
+    },
+    {
+      "path": "en/saudi-labor-law-article-81",
+      "impressions": 4
+    },
+    {
+      "path": "en/saudi-national-day-countdown",
+      "impressions": 3
+    },
+    {
+      "path": "en/saudi-notice-period-calculator",
+      "impressions": 1
+    },
+    {
+      "path": "en/saudi-reef-support",
+      "impressions": 1
+    },
+    {
+      "path": "en/saudi-resignation-gratuity-table",
+      "impressions": 0
+    },
+    {
+      "path": "en/saudi-sick-leave-calculator",
+      "impressions": 5
+    },
+    {
+      "path": "en/saudi-university-stipend",
+      "impressions": 8
+    },
+    {
+      "path": "en/saudi-work-injury-compensation-calculator",
+      "impressions": 9
+    },
+    {
+      "path": "en/uae-article-44-termination-without-notice",
+      "impressions": 3
+    },
+    {
+      "path": "en/uae-bereavement-parental-study-leave-calculator",
+      "impressions": 3
+    },
+    {
+      "path": "en/uae-corporate-tax-calculator",
+      "impressions": 0
+    },
+    {
+      "path": "en/uae-emiratisation-calculator",
+      "impressions": 2
+    },
+    {
+      "path": "en/uae-golden-visa-eligibility-checker",
+      "impressions": 8
+    },
+    {
+      "path": "en/uae-gratuity-after-resignation",
+      "impressions": 1
+    },
+    {
+      "path": "en/uae-gratuity-table",
+      "impressions": 1
+    },
+    {
+      "path": "en/uae-gratuity-unpaid-leave",
+      "impressions": 0
+    },
+    {
+      "path": "en/uae-iloe-calculator",
+      "impressions": 5
+    },
+    {
+      "path": "en/uae-maid-gratuity-calculator",
+      "impressions": 4
+    },
+    {
+      "path": "en/uae-maternity-leave-calculator",
+      "impressions": 0
+    },
+    {
+      "path": "en/uae-nafis-unemployment-support-calculator",
+      "impressions": 4
+    },
+    {
+      "path": "en/uae-net-salary-calculator",
+      "impressions": 5
+    },
+    {
+      "path": "en/uae-notice-period-pay-calculator",
+      "impressions": 0
+    },
+    {
+      "path": "en/uae-overstay-fine-calculator",
+      "impressions": 7
+    },
+    {
+      "path": "en/uae-overtime-calculator",
+      "impressions": 4
+    },
+    {
+      "path": "en/uae-pension-calculator",
+      "impressions": 6
+    },
+    {
+      "path": "en/uae-ramadan-working-hours",
+      "impressions": 2
+    },
+    {
+      "path": "en/uae-school-holidays-2026-2027",
+      "impressions": 1
+    },
+    {
+      "path": "en/uae-sick-leave-calculator",
+      "impressions": 1
+    },
+    {
+      "path": "en/uae-work-injury-compensation-calculator",
+      "impressions": 4
+    },
+    {
+      "path": "gcc-electricity-bill-comparison",
+      "impressions": 0
+    },
+    {
+      "path": "gcc-end-of-service-comparison",
+      "impressions": 1
+    },
+    {
+      "path": "gcc-labour-law-updates",
+      "impressions": 8
+    },
+    {
+      "path": "gcc-leave-comparison",
+      "impressions": 7
+    },
+    {
+      "path": "gcc-unemployment-comparison",
+      "impressions": 3
+    },
+    {
+      "path": "inheritance-calculation-guide",
+      "impressions": 2
+    },
+    {
+      "path": "ksa-annual-leave",
+      "impressions": 8
+    },
+    {
+      "path": "ksa-article-77-compensation",
+      "impressions": 0
+    },
+    {
+      "path": "ksa-article-80",
+      "impressions": 2
+    },
+    {
+      "path": "ksa-article-81",
+      "impressions": 5
+    },
+    {
+      "path": "ksa-domestic-recruitment-cost",
+      "impressions": 9
+    },
+    {
+      "path": "ksa-end-of-service",
+      "impressions": 1
+    },
+    {
+      "path": "ksa-eos-marriage-childbirth",
+      "impressions": 0
+    },
+    {
+      "path": "ksa-eos-table",
+      "impressions": 1
+    },
+    {
+      "path": "ksa-final-settlement",
+      "impressions": 9
+    },
+    {
+      "path": "ksa-gosi",
+      "impressions": 4
+    },
+    {
+      "path": "ksa-gov-contractor-eos",
+      "impressions": 6
+    },
+    {
+      "path": "ksa-inheritance-calculator",
+      "impressions": 7
+    },
+    {
+      "path": "ksa-mortgage",
+      "impressions": 6
+    },
+    {
+      "path": "ksa-notice-period",
+      "impressions": 2
+    },
+    {
+      "path": "ksa-personal-finance",
+      "impressions": 2
+    },
+    {
+      "path": "ksa-resignation-end-of-service",
+      "impressions": 3
+    },
+    {
+      "path": "ksa-resignation-loss-table",
+      "impressions": 1
+    },
+    {
+      "path": "ksa-sick-leave",
+      "impressions": 0
+    },
+    {
+      "path": "ksa-special-leave",
+      "impressions": 8
+    },
+    {
+      "path": "ksa-university-stipend",
+      "impressions": 0
+    },
+    {
+      "path": "kuwait-end-of-service",
+      "impressions": 2
+    },
+    {
+      "path": "kuwait-eos-table",
+      "impressions": 1
+    },
+    {
+      "path": "kuwait-final-settlement",
+      "impressions": 2
+    },
+    {
+      "path": "kuwait-leave",
+      "impressions": 7
+    },
+    {
+      "path": "kuwait-notice-period",
+      "impressions": 2
+    },
+    {
+      "path": "kuwait-overtime",
+      "impressions": 7
+    },
+    {
+      "path": "kuwait-personal-loan",
+      "impressions": 0
+    },
+    {
+      "path": "oman-end-of-service",
+      "impressions": 5
+    },
+    {
+      "path": "oman-final-settlement",
+      "impressions": 0
+    },
+    {
+      "path": "oman-income-tax",
+      "impressions": 9
+    },
+    {
+      "path": "oman-job-security",
+      "impressions": 6
+    },
+    {
+      "path": "oman-leave",
+      "impressions": 8
+    },
+    {
+      "path": "oman-net-salary",
+      "impressions": 5
+    },
+    {
+      "path": "oman-notice-period",
+      "impressions": 5
+    },
+    {
+      "path": "probation-period",
+      "impressions": 8
+    },
+    {
+      "path": "qatar-domestic-recruitment-cost",
+      "impressions": 7
+    },
+    {
+      "path": "qatar-eos-table",
+      "impressions": 7
+    },
+    {
+      "path": "qatar-final-settlement",
+      "impressions": 1
+    },
+    {
+      "path": "qatar-fuel-prices",
+      "impressions": 6
+    },
+    {
+      "path": "qatar-leave",
+      "impressions": 4
+    },
+    {
+      "path": "qatar-maternity-leave",
+      "impressions": 4
+    },
+    {
+      "path": "qatar-net-salary",
+      "impressions": 0
+    },
+    {
+      "path": "qatar-overtime",
+      "impressions": 3
+    },
+    {
+      "path": "ramadan-countdown",
+      "impressions": 1
+    },
+    {
+      "path": "salik-calculator",
+      "impressions": 1
+    },
+    {
+      "path": "uae-annual-leave",
+      "impressions": 0
+    },
+    {
+      "path": "uae-corporate-tax",
+      "impressions": 1
+    },
+    {
+      "path": "uae-dismissal-article-44",
+      "impressions": 0
+    },
+    {
+      "path": "uae-domestic-worker",
+      "impressions": 7
+    },
+    {
+      "path": "uae-final-settlement",
+      "impressions": 3
+    },
+    {
+      "path": "uae-fuel-prices",
+      "impressions": 4
+    },
+    {
+      "path": "uae-golden-visa",
+      "impressions": 0
+    },
+    {
+      "path": "uae-gratuity-resignation",
+      "impressions": 3
+    },
+    {
+      "path": "uae-gratuity-table",
+      "impressions": 0
+    },
+    {
+      "path": "uae-gratuity-unpaid-leave",
+      "impressions": 2
+    },
+    {
+      "path": "uae-leaving-without-notice-article-45",
+      "impressions": 1
+    },
+    {
+      "path": "uae-maternity-leave",
+      "impressions": 7
+    },
+    {
+      "path": "uae-net-salary",
+      "impressions": 2
+    },
+    {
+      "path": "uae-notice-pay",
+      "impressions": 3
+    },
+    {
+      "path": "uae-overtime",
+      "impressions": 5
+    },
+    {
+      "path": "uae-pension",
+      "impressions": 9
+    },
+    {
+      "path": "uae-ramadan-working-hours",
+      "impressions": 0
+    },
+    {
+      "path": "uae-sick-leave",
+      "impressions": 5
+    },
+    {
+      "path": "vat",
+      "impressions": 3
+    },
+    {
+      "path": "working-hours-calculator",
+      "impressions": 5
+    }
+  ]
+}
