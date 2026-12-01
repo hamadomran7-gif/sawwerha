@@ -175,6 +175,7 @@ def page():
     <p class="crumb"><a href="/">Emtithali</a> / In English</p>
     <h1 id="page-title">{esc(title)}</h1>
     <p class="lead">The <a href="{MOF_EN}" rel="noopener">Ministry of Finance list of eInvoicing Accredited Service Providers (ASPs)</a> has {n_all} providers, as we read it on {READ_ON}. These are the approved ASPs for e-invoicing in the UAE, as the Ministry lists them. Below, each provider’s name, accreditation number and website are copied as the Ministry’s English page shows them, with a link to the provider’s page in our Arabic directory.</p>
+    <p>Also searched as “approved ASPs” or “MoF-approved e-invoicing providers”: this is the Ministry of Finance list. It is not the FTA’s register of tax accounting software (TASR); <a href="/fta-approved-e-invoicing-software">how the two lists differ</a>.</p>
     <ul class="facts">
       <li><strong>{n_all}</strong> accredited providers</li>
       <li>Listed under Article 13 of <a href="{D168}" rel="noopener"><strong>Ministerial Decision 168 of 2026</strong></a></li>
@@ -245,6 +246,7 @@ def page():
     <ul class="more">
       <li><a href="/what-is-an-accredited-service-provider"><b>What is an Accredited Service Provider (ASP)?</b><span>What it does, why you need one, and its accreditation conditions, quoted from the Ministry’s documents</span></a></li>
       <li><a href="/uae-e-invoicing-cost"><b>UAE e-invoicing cost for small businesses</b><span>What TallyPrime, Wafeq and Zoho Books publish, the 100 free services a year, and what to ask before you sign</span></a></li>
+      <li><a href="/fta-approved-e-invoicing-software"><b>FTA-approved e-invoicing software?</b><span>The FTA’s software register (TASR) is not the Ministry’s ASP list: how the two differ, and the names on both</span></a></li>
       <li><a href="/e-invoicing-readiness-checker"><b>E-invoicing readiness checker</b><span>Your phase, deadline and next steps in five questions</span></a></li>
       <li><a href="/uae-tax-invoice-generator"><b>Tax invoice generator</b><span>A VAT invoice or quotation as a PDF, in Arabic and English</span></a></li>
     </ul>
