@@ -1216,7 +1216,7 @@ export function gccFuelCompare({ grade = "95", tank = 60 } = {}) {
     if (local === undefined) continue;
     const cur = rules[c].currency;
     const aed = local * fx.aedPer[cur];
-    rows.push({ country: c, key, local, cur, asOf: (F.g98 && key === "g98" && F.g98.month) || F.current || F.period || F.since || null, aed: r3(aed), usd: r3(aed / fx.usdAed), tankLocal: r3(local * t), tankAed: r2(aed * t), tankUsd: r2((aed * t) / fx.usdAed) });
+    rows.push({ country: c, key, local, cur, asOf: (F.g98 && key === "g98" && F.g98.month) || (F.dieselMonthly && key === "diesel" && F.dieselMonthly.month) || F.current || F.period || F.since || null, aed: r3(aed), usd: r3(aed / fx.usdAed), tankLocal: r3(local * t), tankAed: r2(aed * t), tankUsd: r2((aed * t) / fx.usdAed) });
   }
   rows.sort((a, b) => a.aed - b.aed);
   const max = rows.length ? rows[rows.length - 1].tankAed : 0;

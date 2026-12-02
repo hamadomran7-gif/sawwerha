@@ -2277,7 +2277,8 @@ test("gccFuelCost: عُمان أسعار ثابتة بثلاث خانات", () =
   assert.equal(r.tankCost, 13.145);
   assert.equal(r.litres, 135);
   assert.equal(r.monthly, 32.265);
-  assert.equal(r.all.diesel.tank, 14.19);
+  assert.equal(r.all.diesel.tank, 24.42);
+  assert.equal(r.all.diesel.price, 0.444);
   assert.equal(gccFuelCost({ country: "om", fuel: "g98" }), null);
   assert.equal(gccFuelCost({ country: "xx" }), null);
 });
@@ -2373,9 +2374,11 @@ test("gccFuelCompare: الكويت الأرخص والإمارات الأغلى 
   const kw = r.rows.find((x) => x.country === "kw");
   assert.equal(kw.aed, 1.252);
   const bh = r.rows.find((x) => x.country === "bh");
-  assert.equal(bh.asOf, "2026-11");
-  assert.equal(bh.local, 0.277);
-  assert.equal(bh.tankAed, 162.33);
+  assert.equal(bh.asOf, "2026-12");
+  assert.equal(bh.local, 0.238);
+  assert.equal(bh.tankAed, 139.48);
+  const om = r.rows.find((x) => x.country === "om");
+  assert.equal(om.asOf, "2021-10");
   const g98 = gccFuelCompare({ grade: "98" });
   assert.equal(g98.rows.length, 4);
   const sa98 = g98.rows.find((x) => x.country === "sa");
@@ -2383,6 +2386,9 @@ test("gccFuelCompare: الكويت الأرخص والإمارات الأغلى 
   assert.equal(sa98.aed, 4.985);
   assert.equal(sa98.asOf, "2026-11");
   assert.equal(gccFuelCompare({ grade: "diesel" }).cheapest.country, "kw");
+  const omd = gccFuelCompare({ grade: "diesel" }).rows.find((x) => x.country === "om");
+  assert.equal(omd.local, 0.444);
+  assert.equal(omd.asOf, "2026-12");
 });
 
 test("gccUtilityCompare: نفس الاستهلاك عند ست جهات", () => {
