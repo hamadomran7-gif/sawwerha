@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-امتثالي — البند 57 في «طابور البناء»: صفحة إنجليزية بقائمة مزوّدي خدمات الفوترة الإلكترونية المعتمدين (90 مزوّداً منذ البند 92).
+امتثالي — البند 57 في «طابور البناء»: صفحة إنجليزية بقائمة مزوّدي خدمات الفوترة الإلكترونية المعتمدين (91 مزوّداً منذ البند 121، و90 منذ البند 92).
 بلا اعتماديات: python3 emtithali/gen/asp_en.py [مجلد_الإخراج]   (الافتراضي emtithali/site)
 
 يكتب: uae-accredited-service-providers.html → https://emtithali.com/uae-accredited-service-providers
@@ -25,6 +25,9 @@
   (30 نوفمبر 2026، وكيل البناء، البند 110: أُعيدت قراءتها في تبويبه بالمتصفح المدمج 05:58:43Z: جدول واحد، 90 صفاً، ومقطع البصمة
   يعطي 5,444 بايتاً وEN_SHA256 نفسها، فلا تغيير في الأعمدة الأربعة، وREAD_ON صار 30 November 2026؛ وعنوانها h1
   «eInvoicing Accredited Service Providers (ASPs)».)
+  (2 ديسمبر 2026، وكيل البناء، البند 121: أُعيدت قراءتها في تبويبه بالمتصفح المدمج 05:55:06Z: جدول واحد، 91 صفاً بترتيب العربية نفسه،
+  ومقطع البصمة يعطي 5,493 بايتاً وEN_SHA256 الجديدة؛ والجديد الصف 50 «MARS IT Solutions LLC» (104786، www.marsgroup.ae) ولا تغيير
+  في غيره، فالفرق عن ROWS باقٍ في الصفوف 15 و72 (الشرطة) و32 («LLC»)؛ وREAD_ON صار 2 December 2026.)
 - موعد من إيرادهم دون 50 مليون درهم: المادة 5 (1) (ب) من القرار الوزاري 244 لسنة 2025 (D244_EN)، قُرئت في التشغيل نفسه:
   التعيين حتى 31 مارس 2027 والتطبيق حتى 1 يوليو 2027. (القرار 66 لسنة 2026 يستبدل الفقرة (أ) وحدها.)
 - حقول النموذج ونص الموافقة والملاحظة التجريبية من site/index.html ‏(#lead-form، و CONFIG.staging = true)،
@@ -51,8 +54,8 @@ PATH = "/uae-accredited-service-providers"
 URL = SITE + PATH
 MOF_EN = "https://mof.gov.ae/en/about-us/initiatives/einvoicing/einvoicing-accredited-service-providers-asps/"
 D244_EN = "https://mof.gov.ae/wp-content/uploads/2025/09/Ministerial-Decision-No.-244-of-2025-on-the-Implementation-of-the-Electronic-Invoicing-System.pdf"
-EN_SHA256 = "f9272acbe92b39126778a579571d3b560a2dac4c73166922ceea03449df1a913"
-READ_ON = "30 November 2026"  # تاريخ قراءتنا للقائمة (البند 110، وقبله 27 نوفمبر للبند 92 و24 نوفمبر للبند 70)؛ لا تاريخ تذييل mof.gov.ae
+EN_SHA256 = "4bf04e24a3d1811fc64649fba99f9fd72eae2523f59e7f472e50dee27e84a5ee"
+READ_ON = "2 December 2026"  # تاريخ قراءتنا للقائمة (البند 121، وقبله 30 نوفمبر للبند 110 و27 نوفمبر للبند 92 و24 نوفمبر للبند 70)؛ لا تاريخ تذييل mof.gov.ae
 NOLINK_ON = "18 November 2026"  # تاريخ فحص الروابط الستة في providers.py
 SRC = "asp-en"
 
