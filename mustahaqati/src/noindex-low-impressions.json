@@ -37,16 +37,8 @@
       "impressions": 9
     },
     {
-      "path": "dewa-bill-calculator",
-      "impressions": 4
-    },
-    {
       "path": "dubai-mortgage-fees",
       "impressions": 4
-    },
-    {
-      "path": "due-date-maternity-leave",
-      "impressions": 5
     },
     {
       "path": "en/bahrain-cost-of-living-allowance-calculator",
@@ -429,10 +421,6 @@
       "impressions": 5
     },
     {
-      "path": "ksa-domestic-recruitment-cost",
-      "impressions": 9
-    },
-    {
       "path": "ksa-end-of-service",
       "impressions": 1
     },
@@ -455,10 +443,6 @@
     {
       "path": "ksa-gov-contractor-eos",
       "impressions": 6
-    },
-    {
-      "path": "ksa-inheritance-calculator",
-      "impressions": 7
     },
     {
       "path": "ksa-mortgage",
@@ -487,10 +471,6 @@
     {
       "path": "ksa-special-leave",
       "impressions": 8
-    },
-    {
-      "path": "ksa-university-stipend",
-      "impressions": 0
     },
     {
       "path": "kuwait-end-of-service",
@@ -589,10 +569,6 @@
       "impressions": 1
     },
     {
-      "path": "salik-calculator",
-      "impressions": 1
-    },
-    {
       "path": "uae-annual-leave",
       "impressions": 0
     },
@@ -611,10 +587,6 @@
     {
       "path": "uae-final-settlement",
       "impressions": 3
-    },
-    {
-      "path": "uae-fuel-prices",
-      "impressions": 4
     },
     {
       "path": "uae-golden-visa",
@@ -672,5 +644,45 @@
       "path": "working-hours-calculator",
       "impressions": 5
     }
-  ]
+  ],
+  "reindexed": {
+    "_doc": "البند 128 (الوكيل المفوَّض 3 ديسمبر 2026): ما تعرضه الرئيسية أولاً يُفهرس. هذه الصفحات أهداف بطاقات «الأكثر طلباً الآن» في الرئيسية العربية (src/pages/index.html)، أُخرجت من pages فتُبنى بلا وسم robots وتدخل sitemap.xml بـlastmod هو on (تاريخ إخراجها) أو updated أيهما أحدث، وتعود روابط hreflang بينها وبين نظيرتها إن لم تكن النظيرة في pages؛ ولا يتغيّر نص أي صفحة. وtests/home-cards-indexable.test.js يُفشل npm test إن قادت بطاقة مكتوبة في src/pages/index.html إلى صفحة noindex. التراجع: أعد عناصرها إلى pages واحذف هذا القسم، ثم أعد البناء والنشر.",
+    "pages": [
+      {
+        "path": "ksa-inheritance-calculator",
+        "impressions": 7,
+        "on": "2026-12-03"
+      },
+      {
+        "path": "due-date-maternity-leave",
+        "impressions": 5,
+        "on": "2026-12-03"
+      },
+      {
+        "path": "dewa-bill-calculator",
+        "impressions": 4,
+        "on": "2026-12-03"
+      },
+      {
+        "path": "uae-fuel-prices",
+        "impressions": 4,
+        "on": "2026-12-03"
+      },
+      {
+        "path": "salik-calculator",
+        "impressions": 1,
+        "on": "2026-12-03"
+      },
+      {
+        "path": "ksa-university-stipend",
+        "impressions": 0,
+        "on": "2026-12-03"
+      },
+      {
+        "path": "ksa-domestic-recruitment-cost",
+        "impressions": 9,
+        "on": "2026-12-03"
+      }
+    ]
+  }
 }

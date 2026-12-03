@@ -32,9 +32,10 @@ const layoutEmbed = fs.readFileSync(path.join(SRC, "layout-embed.html"), "utf8")
 const layoutEn = fs.readFileSync(path.join(SRC, "layout-en.html"), "utf8");
 // البند 120: صفحات قليلة الظهور تُخرج من الفهرس (noindex,follow) وتُحذف من الخريطة وروابط hreflang، ونصها وروابطها كما هي
 const LOW_NOINDEX_FILE = path.join(SRC, "noindex-low-impressions.json");
-const LOW_NOINDEX = new Set(
-  fs.existsSync(LOW_NOINDEX_FILE) ? JSON.parse(fs.readFileSync(LOW_NOINDEX_FILE, "utf8")).pages.map((p) => p.path) : []
-);
+const LOW_NOINDEX_DATA = fs.existsSync(LOW_NOINDEX_FILE) ? JSON.parse(fs.readFileSync(LOW_NOINDEX_FILE, "utf8")) : { pages: [] };
+const LOW_NOINDEX = new Set(LOW_NOINDEX_DATA.pages.map((p) => p.path));
+// البند 128: صفحات أُعيدت إلى الفهرس (أهداف بطاقات «الأكثر طلباً الآن» في الرئيسية)؛ lastmod في الخريطة = on أو updated أيهما أحدث
+const REINDEXED = new Map(((LOW_NOINDEX_DATA.reindexed && LOW_NOINDEX_DATA.reindexed.pages) || []).map((p) => [p.path, p.on]));
 
 const COUNTRY_NAMES = { ae: "الإمارات", sa: "السعودية", gcc: "الخليج", qa: "قطر", kw: "الكويت", om: "عُمان", bh: "البحرين", all: "عام" };
 const CURRENCY = { ae: "AED", sa: "SAR", qa: "QAR", kw: "KWD", om: "OMR", bh: "BHD", gcc: "AED" };
@@ -1217,7 +1218,17 @@ async function build({ check = false, preview = false } = {}) {
     if (m.slug === "index" || m.home || m.hub || m.noindex || m.embedOf || m.slug === "404")
       throw new Error(`noindex-low-impressions.json: ${p} رئيسية أو فهرس أو مستبعدة من الفهرس أصلاً`);
   }
+  // البند 128: كل مسار معاد إلى الفهرس صفحة قائمة خارج pages، وتاريخ إعادته YYYY-MM-DD
+  for (const [p, on] of REINDEXED) {
+    if (!byPath.has(p)) throw new Error(`noindex-low-impressions.json: reindexed: لا صفحة بالمسار ${p}`);
+    if (LOW_NOINDEX.has(p)) throw new Error(`noindex-low-impressions.json: ${p} في pages وفي reindexed معاً`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(on || "")) throw new Error(`noindex-low-impressions.json: reindexed ${p}: on ليس تاريخاً YYYY-MM-DD`);
+  }
   const lowNoindex = (m) => !!m && LOW_NOINDEX.has(pagePath(m));
+  const sitemapLastmod = (m) => {
+    const on = REINDEXED.get(pagePath(m));
+    return on && on > m.updated ? on : m.updated;
+  };
 
   for (const p of pages) {
     const { meta } = p;
@@ -1323,7 +1334,7 @@ async function build({ check = false, preview = false } = {}) {
     fs.writeFileSync(path.join(outDir, "index.html"), out);
     if (!meta.noindex && !lowNoindex(meta)) {
       const priority = isHome ? "1.0" : meta.home ? "0.9" : meta.tool || meta.hub ? "0.8" : isContent(meta) ? "0.7" : "0.3";
-      urls.push({ loc: abs, lastmod: meta.updated, priority, alt: other && !other.noindex && !lowNoindex(other) ? { ar: absOf(arM), en: absOf(enM) } : null });
+      urls.push({ loc: abs, lastmod: sitemapLastmod(meta), priority, alt: other && !other.noindex && !lowNoindex(other) ? { ar: absOf(arM), en: absOf(enM) } : null });
     }
   }
 
