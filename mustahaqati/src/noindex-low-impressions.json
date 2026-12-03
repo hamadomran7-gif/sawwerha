@@ -93,10 +93,6 @@
       "impressions": 0
     },
     {
-      "path": "en/gcc-housemaid-recruitment-cost-comparison",
-      "impressions": 2
-    },
-    {
       "path": "en/gcc-leave-comparison",
       "impressions": 2
     },
@@ -197,16 +193,8 @@
       "impressions": 8
     },
     {
-      "path": "en/salik-toll-calculator",
-      "impressions": 5
-    },
-    {
       "path": "en/saned-calculator",
       "impressions": 7
-    },
-    {
-      "path": "en/saudi-500-riyal-allowance-2027",
-      "impressions": 2
     },
     {
       "path": "en/saudi-article-77-compensation-calculator",
@@ -251,10 +239,6 @@
     {
       "path": "en/saudi-hafiz-calculator",
       "impressions": 5
-    },
-    {
-      "path": "en/saudi-housemaid-recruitment-cost-calculator",
-      "impressions": 3
     },
     {
       "path": "en/saudi-housing-support-payment-date",
@@ -367,10 +351,6 @@
     {
       "path": "en/uae-ramadan-working-hours",
       "impressions": 2
-    },
-    {
-      "path": "en/uae-school-holidays-2026-2027",
-      "impressions": 1
     },
     {
       "path": "en/uae-sick-leave-calculator",
@@ -646,7 +626,7 @@
     }
   ],
   "reindexed": {
-    "_doc": "البند 128 (الوكيل المفوَّض 3 ديسمبر 2026): ما تعرضه الرئيسية أولاً يُفهرس. هذه الصفحات أهداف بطاقات «الأكثر طلباً الآن» في الرئيسية العربية (src/pages/index.html)، أُخرجت من pages فتُبنى بلا وسم robots وتدخل sitemap.xml بـlastmod هو on (تاريخ إخراجها) أو updated أيهما أحدث، وتعود روابط hreflang بينها وبين نظيرتها إن لم تكن النظيرة في pages؛ ولا يتغيّر نص أي صفحة. وtests/home-cards-indexable.test.js يُفشل npm test إن قادت بطاقة مكتوبة في src/pages/index.html إلى صفحة noindex. التراجع: أعد عناصرها إلى pages واحذف هذا القسم، ثم أعد البناء والنشر.",
+    "_doc": "البند 128 (الوكيل المفوَّض 3 ديسمبر 2026)، وتكملته البند 132 للرئيسية الإنجليزية (3 ديسمبر 2026): ما تعرضه الرئيسية أولاً يُفهرس. هذه الصفحات أهداف بطاقات «الأكثر طلباً الآن» في الرئيسية العربية (src/pages/index.html) و«Popular right now» في الرئيسية الإنجليزية (src/pages/en-index.html)، أُخرجت من pages فتُبنى بلا وسم robots وتدخل sitemap.xml بـlastmod هو on (تاريخ إخراجها) أو updated أيهما أحدث، وتعود روابط hreflang بينها وبين نظيرتها إن لم تكن النظيرة في pages؛ ولا يتغيّر نص أي صفحة. وtests/home-cards-indexable.test.js يُفشل npm test إن قادت بطاقة مكتوبة في src/pages/index.html، أو في قسمي الرئيسية الإنجليزية قبل ‎#all‎، إلى صفحة noindex. التراجع: أعد عناصرها إلى pages واحذف هذا القسم، ثم أعد البناء والنشر.",
     "pages": [
       {
         "path": "ksa-inheritance-calculator",
@@ -681,6 +661,31 @@
       {
         "path": "ksa-domestic-recruitment-cost",
         "impressions": 9,
+        "on": "2026-12-03"
+      },
+      {
+        "path": "en/saudi-500-riyal-allowance-2027",
+        "impressions": 2,
+        "on": "2026-12-03"
+      },
+      {
+        "path": "en/salik-toll-calculator",
+        "impressions": 5,
+        "on": "2026-12-03"
+      },
+      {
+        "path": "en/uae-school-holidays-2026-2027",
+        "impressions": 1,
+        "on": "2026-12-03"
+      },
+      {
+        "path": "en/saudi-housemaid-recruitment-cost-calculator",
+        "impressions": 3,
+        "on": "2026-12-03"
+      },
+      {
+        "path": "en/gcc-housemaid-recruitment-cost-comparison",
+        "impressions": 2,
         "on": "2026-12-03"
       }
     ]

@@ -1,6 +1,8 @@
 // البند 128: ما تعرضه الرئيسية أولاً يُفهرس. كل بطاقة مكتوبة باليد في src/pages/index.html (قسم «الأكثر طلباً الآن»)
 // تقود إلى صفحة مبنية بلا وسم robots ‏noindex؛ أما أقسام الرئيسية المولّدة ({{home_sections}}) فتسرد كل الحاسبات، ومنها
-// صفحات البند 120، عمداً. والرئيسية الإنجليزية خارج هذا الفحص لأن أقسامها كلها مكتوبة باليد وتسرد صفحات البند 120.
+// صفحات البند 120، عمداً. والرئيسية الإنجليزية (src/pages/en-index.html) أقسامها كلها مكتوبة باليد، فيُفحص منها ما قبل
+// <div id="all"> وحده، أي قسما «Start with your country» و«Popular right now» (البند 132)؛ أما أقسام البلدان بعده فتسرد كل
+// الحاسبات، ومنها صفحات البند 120، عمداً.
 // والصفحات المعادة إلى الفهرس (reindexed في src/noindex-low-impressions.json) في الخريطة بـlastmod لا يسبق تاريخ إعادتها،
 // وروابط hreflang في كل الصفحات وفي الخريطة متبادلة بين الصفحة ونظيرتها، ولا تشير إلى صفحة noindex.
 // يقرأ dist/ بعد البناء: node build.js --check && npm test (وهكذا يعمل الفحص في CI).
@@ -16,6 +18,15 @@ const site = JSON.parse(fs.readFileSync(path.join(ROOT, "site.json"), "utf8"));
 const list = JSON.parse(fs.readFileSync(path.join(ROOT, "src", "noindex-low-impressions.json"), "utf8"));
 const reindexed = (list.reindexed && list.reindexed.pages) || [];
 const HOME_SRC = fs.readFileSync(path.join(ROOT, "src", "pages", "index.html"), "utf8");
+const HOME_EN_SRC = fs.readFileSync(path.join(ROOT, "src", "pages", "en-index.html"), "utf8");
+
+// البند 132: ما تعرضه الرئيسية الإنجليزية أولاً = ما قبل <div id="all"></div> (قسما البلدان المختصر و«Popular right now»)
+const ALL_MARK = '<div id="all"></div>';
+function enHomeTop(src) {
+  const i = src.indexOf(ALL_MARK);
+  if (i < 0) throw new Error(`en-index.html: لا ${ALL_MARK}`);
+  return src.slice(0, i);
+}
 
 // مسارات البطاقات المكتوبة في مصدر صفحة: <a class="card" href="{{root}}<المسار>/{{ix}}">
 function cardTargets(src) {
@@ -93,6 +104,30 @@ test("بطاقة مزروعة إلى صفحة noindex أو صفحة غير مو�
   assert.deepEqual(cardTargets(planted), [bad, good, "no-such-page"]);
   assert.deepEqual(noindexCards(planted), [`${bad}: ${robots}`, "no-such-page: لا صفحة مبنية"]);
   assert.deepEqual(noindexCards(`<a class="card" href="{{root}}${good}/{{ix}}"><strong>x</strong></a>`), []);
+});
+
+test("كل بطاقة في الرئيسية الإنجليزية قبل #all (البلدان و«Popular right now») تقود إلى صفحة مبنية بلا noindex", () => {
+  const top = enHomeTop(HOME_EN_SRC);
+  // حارس: 6 بطاقات للبلدان و18 في «Popular right now» يوم البند 132
+  assert.ok(cardTargets(top).length >= 20, `بطاقات الرئيسية الإنجليزية قبل #all ${cardTargets(top).length} فقط`);
+  assert.match(top, /<h2 id="popular">Popular right now<\/h2>/, "قسم Popular right now خارج ما يُفحص");
+  assert.deepEqual(noindexCards(top), [], "أخرج الصفحة من pages في src/noindex-low-impressions.json أو استبدل البطاقة");
+});
+
+test("الرئيسية الإنجليزية: بطاقة مزروعة قبل #all إلى صفحة noindex أو غير موجودة تفشل، وبعد #all لا تُفحص", () => {
+  // صفحة إنجليزية مبنية بوسم noindex: أول صفحة en/ في pages، أو صفحة التضمين إن خلت القائمة منها
+  const enLow = list.pages.find((p) => p.path.startsWith("en/"));
+  const bad = enLow ? enLow.path : "embed/uae-gratuity";
+  const robots = robotsOf(bad);
+  assert.match(robots || "", /noindex/, `${bad} يُفترض أنها noindex في البناء`);
+  const enRe = reindexed.find((p) => p.path.startsWith("en/"));
+  const good = enRe ? enRe.path : "en/about";
+  const card = (p) => `<a class="card" href="{{root}}${p}/{{ix}}"><span class="chip chip-ae">UAE</span><strong>${p}</strong></a>`;
+  const planted = `<section class="group" aria-labelledby="popular">\n  <h2 id="popular">Popular right now</h2>\n${[bad, good, "en/no-such-page"].map(card).join("\n")}\n</section>\n${ALL_MARK}\n${card(bad)}\n`;
+  assert.deepEqual(cardTargets(enHomeTop(planted)), [bad, good, "en/no-such-page"]);
+  assert.deepEqual(noindexCards(enHomeTop(planted)), [`${bad}: ${robots}`, "en/no-such-page: لا صفحة مبنية"]);
+  assert.deepEqual(noindexCards(enHomeTop(`${card(good)}\n${ALL_MARK}\n${card(bad)}`)), []);
+  assert.throws(() => enHomeTop(card(good)), /لا <div id="all">/);
 });
 
 test("المعادة إلى الفهرس: خارج pages، بلا وسم robots، وفي الخريطة بـlastmod لا يسبق تاريخ إعادتها", () => {
