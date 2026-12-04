@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://emtithali.com/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://emtithali.com/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://emtithali.com/deadlines</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://emtithali.com/penalties</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://emtithali.com/scope</loc><lastmod>2026-12-02</lastmod></url>
@@ -27,7 +27,7 @@
   <url><loc>https://emtithali.com/uae-e-invoicing-cost</loc><lastmod>2026-12-02</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://emtithali.com/prices"/><xhtml:link rel="alternate" hreflang="en" href="https://emtithali.com/uae-e-invoicing-cost"/><xhtml:link rel="alternate" hreflang="x-default" href="https://emtithali.com/prices"/></url>
   <url><loc>https://emtithali.com/fta-approved-e-invoicing-software</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://emtithali.com/uae-e-invoicing-foreign-companies</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://emtithali.com/mandatory-fields</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://emtithali.com/mandatory-fields</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://emtithali.com/exports</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://emtithali.com/foreign-currency</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://emtithali.com/proforma-invoice</loc><lastmod>2026-11-29</lastmod></url>
@@ -144,7 +144,7 @@
   <url><loc>https://emtithali.com/providers/young-global</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://emtithali.com/providers/zennovate</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://emtithali.com/providers/zoho</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://emtithali.com/credit-notes</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://emtithali.com/credit-notes</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://emtithali.com/invoice-types</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://emtithali.com/e-invoice-retention</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://emtithali.com/system-failure</loc><lastmod>2026-11-29</lastmod></url>
@@ -165,4 +165,5 @@
   <url><loc>https://emtithali.com/fatoorati</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://emtithali.com/tax-invoice-from-phone</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://emtithali.com/free-invoice-software</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://emtithali.com/invoice-numbering</loc><lastmod>2026-12-05</lastmod></url>
 </urlset>
