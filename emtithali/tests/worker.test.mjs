@@ -220,3 +220,42 @@ test("‎/api/pint-check‎: خطأ الكتابة لا يصل إلى الزائ
   // المحاولة المرمية الأولى تُحتسب، فيبقى 29 في الساعة نفسها (إلا إن عبر الاختبار رأس الساعة)
   assert.ok(checks.m.size === 29 || checks.m.size === 30, String(checks.m.size));
 });
+
+// ---- البند 133: الحجز المسبق «فاتورتك عبر واتساب» (‎/whatsapp-e-invoicing‎) ----
+const waReq = {
+  name: "اختبار", company: "شركة اختبار", trn: "100123456700003", phone: "0500000000",
+  invoices_per_month: "من 10 إلى 50", current_system: "برنامج محاسبة",
+  consent: "نعم: التواصل بشأن إطلاق الفوترة عبر واتساب وحده، بلا إحالة إلى أي مزوّد",
+  source: "?src=whatsapp-e-invoicing&utm_source=google", sent_at: "2026-12-04T10:00:00.000Z", kind: "preorder-wa",
+};
+
+test("حجز preorder-wa يُحفظ والرقم الضريبي في القيمة وحدها، وmetadata ‏{src, inv}، والبريد اختياري", async () => {
+  const store = kv();
+  const r = await worker.fetch(post(waReq), { LEADS: store, ASSETS: assets });
+  assert.equal(r.status, 200);
+  assert.deepStrictEqual(await r.json(), { success: true });
+  assert.equal(store.m.size, 1);
+  const [k, v] = [...store.m][0];
+  const rec = JSON.parse(v);
+  assert.deepEqual(Object.keys(rec), ["name", "company", "phone", "invoices_per_month", "current_system", "consent", "source", "sent_at", "kind", "trn", "received_at", "site"]);
+  assert.equal(rec.trn, waReq.trn);
+  assert.deepStrictEqual(store.o.get(k).metadata, { src: waReq.source, inv: waReq.invoices_per_month });
+  assert.equal(JSON.stringify(store.o.get(k).metadata).includes(waReq.trn), false);
+  const r2 = await worker.fetch(post({ ...waReq, email: "a@example.com" }), { LEADS: store, ASSETS: assets });
+  assert.equal(r2.status, 200);
+  assert.equal(store.m.size, 2);
+});
+
+test("preorder-wa برقم ضريبي غير 15 رقماً أو بلا اسم أو جوال أو موافقة أو ببريد معطوب، وtrn خارج هذا النوع: 400 دون حفظ", async () => {
+  const store = kv();
+  for (const bad of [
+    { ...waReq, trn: "" }, { ...waReq, trn: "12345" }, { ...waReq, trn: "1001234567000031" }, { ...waReq, trn: "10012345670000a" },
+    { ...waReq, name: "" }, { ...waReq, phone: " " }, { ...waReq, consent: "" }, { ...waReq, email: "bad" },
+    { ...lead, trn: "100123456700003" }, { ...apiReq, trn: "100123456700003" },
+  ]) {
+    const r = await worker.fetch(post(bad), { LEADS: store, ASSETS: assets });
+    assert.equal(r.status, 400, JSON.stringify(bad));
+    assert.equal((await r.json()).success, false);
+  }
+  assert.equal(store.m.size, 0);
+});

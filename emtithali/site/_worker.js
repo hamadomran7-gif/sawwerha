@@ -12,12 +12,15 @@ const HEADERS = { "content-type": "application/json; charset=utf-8", "cache-cont
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: HEADERS });
 
 // بترتيب ما يرسله النموذج، ثم يُضاف received_at وsite كما في السجلات المحفوظة
-const FIELDS = ["name", "company", "phone", "invoices_per_month", "current_system", "consent", "source", "sent_at", "email", "kind"];
-const LIMITS = { name: 200, company: 200, phone: 40, invoices_per_month: 100, current_system: 100, consent: 200, source: 300, sent_at: 40, email: 200, kind: 40 };
+// trn (رقم التسجيل الضريبي) لحجز «فاتورتك عبر واتساب» وحده (البند 133)، ويبقى في القيمة لا في metadata.
+const FIELDS = ["name", "company", "phone", "invoices_per_month", "current_system", "consent", "source", "sent_at", "email", "kind", "trn"];
+const LIMITS = { name: 200, company: 200, phone: 40, invoices_per_month: 100, current_system: 100, consent: 200, source: 300, sent_at: 40, email: 200, kind: 40, trn: 40 };
 const REQUIRED = ["name", "company", "phone"];
-// أنواع الطلب غير طلب العروض، وإلزاميّ كلٍّ منها؛ ونوع غير معروف يُرفض
-const KINDS = { "validator-api": ["company", "email", "consent"] };
+// أنواع الطلب غير طلب العروض، وإلزاميّ كلٍّ منها؛ ونوع غير معروف يُرفض.
+// preorder-wa: الحجز المسبق من ‎/whatsapp-e-invoicing‎ (البند 133)، لا يُحال إلى أي مزوّد، والبريد فيه اختياري.
+const KINDS = { "validator-api": ["company", "email", "consent"], "preorder-wa": ["name", "company", "trn", "phone", "consent"] };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const TRN = /^\d{15}$/;
 const MAX_BODY = 20000;
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -42,7 +45,8 @@ async function submit(request, env, url) {
   }
   if (rec.kind && !Object.prototype.hasOwnProperty.call(KINDS, rec.kind)) return json({ success: false, message: "Invalid field: kind" }, 400);
   for (const f of rec.kind ? KINDS[rec.kind] : REQUIRED) if (!rec[f]) return json({ success: false, message: `Missing field: ${f}` }, 400);
-  if (rec.kind && !EMAIL.test(rec.email)) return json({ success: false, message: "Invalid field: email" }, 400);
+  if (rec.kind && (KINDS[rec.kind].includes("email") || rec.email) && !EMAIL.test(rec.email)) return json({ success: false, message: "Invalid field: email" }, 400);
+  if (rec.trn !== undefined && (rec.kind !== "preorder-wa" || !TRN.test(rec.trn))) return json({ success: false, message: "Invalid field: trn" }, 400);
   const now = new Date();
   rec.received_at = now.toISOString();
   rec.site = url.hostname;
