@@ -249,7 +249,7 @@ test("حجز preorder-wa يُحفظ والرقم الضريبي في القيم�
 test("preorder-wa برقم ضريبي غير 15 رقماً أو بلا اسم أو جوال أو موافقة أو ببريد معطوب، وtrn خارج هذا النوع: 400 دون حفظ", async () => {
   const store = kv();
   for (const bad of [
-    { ...waReq, trn: "" }, { ...waReq, trn: "12345" }, { ...waReq, trn: "1001234567000031" }, { ...waReq, trn: "10012345670000a" },
+    { ...waReq, trn: "12345" }, { ...waReq, trn: "1001234567000031" }, { ...waReq, trn: "10012345670000a" },
     { ...waReq, name: "" }, { ...waReq, phone: " " }, { ...waReq, consent: "" }, { ...waReq, email: "bad" },
     { ...lead, trn: "100123456700003" }, { ...apiReq, trn: "100123456700003" },
   ]) {
@@ -257,5 +257,53 @@ test("preorder-wa برقم ضريبي غير 15 رقماً أو بلا اسم أ
     assert.equal(r.status, 400, JSON.stringify(bad));
     assert.equal((await r.json()).success, false);
   }
+  assert.equal(store.m.size, 0);
+});
+
+// ---- البند 134: «فاتورتي» — الرقم الضريبي اختياري، ورمز المسجّل ref، وعدّاد ‎/api/fatoorati/use‎ ----
+test("preorder-wa بلا رقم ضريبي يُحفظ، وref الصحيح يُحفظ في القيمة وحدها، وref المعطوب أو خارج النوع 400", async () => {
+  const store = kv();
+  const { trn, ...noTrn } = waReq;
+  const r1 = await worker.fetch(post({ ...noTrn, ref: "0123456789abcdef0123456789abcdef" }), { LEADS: store, ASSETS: assets });
+  assert.equal(r1.status, 200);
+  const [k, v] = [...store.m][0];
+  const rec = JSON.parse(v);
+  assert.equal(rec.trn, undefined);
+  assert.equal(rec.ref, "0123456789abcdef0123456789abcdef");
+  assert.deepStrictEqual(store.o.get(k).metadata, { src: waReq.source, inv: waReq.invoices_per_month });
+  for (const bad of [{ ...noTrn, ref: "XYZ" }, { ...noTrn, ref: "0123" }, { ...lead, ref: "0123456789abcdef" }, { ...apiReq, ref: "0123456789abcdef" }]) {
+    const r = await worker.fetch(post(bad), { LEADS: store, ASSETS: assets });
+    assert.equal(r.status, 400, JSON.stringify(bad));
+  }
+  assert.equal(store.m.size, 1);
+});
+
+const kvm = () => { const m = new Map(), md = new Map(); return { m, md,
+  getWithMetadata: async (k) => m.has(k) ? { value: m.get(k), metadata: md.get(k) } : { value: null, metadata: null },
+  put: async (k, v, opts) => { m.set(k, v); md.set(k, opts && opts.metadata); } }; };
+const use = (body, headers = {}, method = "POST") => new Request("https://emtithali.com/api/fatoorati/use", {
+  method, headers: { "content-type": "application/json", ...headers }, body: method === "GET" ? undefined : typeof body === "string" ? body : JSON.stringify(body),
+});
+
+test("‎/api/fatoorati/use‎: يزيد عدّاد use:<الرمز> ويرد 204، بلا محتوى فاتورة", async () => {
+  const store = kvm(), t = "a1b2c3d4e5f60718";
+  for (let i = 0; i < 3; i++) {
+    const r = await worker.fetch(use({ t }), { LEADS: store, ASSETS: assets });
+    assert.equal(r.status, 204);
+  }
+  assert.equal(store.m.get("use:" + t), "3");
+  assert.deepStrictEqual(store.md.get("use:" + t), { n: 3 });
+  assert.equal(store.m.size, 1);
+});
+
+test("‎/api/fatoorati/use‎: حقل زائد أو رمز معطوب 400، وGET ‏405، وx-dry-run وبلا ربط 204 دون حفظ", async () => {
+  const store = kvm();
+  for (const bad of [{ t: "a1b2c3d4e5f60718", total: 500 }, { t: "short" }, { t: 5 }, { x: "a1b2c3d4e5f60718" }, ["a1b2c3d4e5f60718"], "x"]) {
+    const r = await worker.fetch(use(bad), { LEADS: store, ASSETS: assets });
+    assert.equal(r.status, 400, JSON.stringify(bad));
+  }
+  assert.equal((await worker.fetch(use(null, {}, "GET"), { LEADS: store, ASSETS: assets })).status, 405);
+  assert.equal((await worker.fetch(use({ t: "a1b2c3d4e5f60718" }, { "x-dry-run": "1" }), { LEADS: store, ASSETS: assets })).status, 204);
+  assert.equal((await worker.fetch(use({ t: "a1b2c3d4e5f60718" }), { ASSETS: assets })).status, 204);
   assert.equal(store.m.size, 0);
 });

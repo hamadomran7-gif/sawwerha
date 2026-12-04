@@ -63,6 +63,16 @@ const ORIGIN = "https://emtithali.test";
   if (store.size !== 1) fail(`المحفوظ ${store.size}`);
   const rec = JSON.parse([...store.values()][0]);
   if (rec.trn !== "100123456700003" || rec.kind !== "preorder-wa") fail(`السجل: ${JSON.stringify(rec)}`);
+  if (!/^[a-f0-9]{32}$/.test(body.ref || "")) fail(`ref: ${body.ref}`);
+  const go = await page.getAttribute("#wa-go", "href");
+  if (go !== "/fatoorati?t=" + body.ref) fail(`رابط الأداة: ${go}`);
+
+  // (2ب) بلا رقم ضريبي: يُقبل (اختياري منذ البند 134)
+  await page.goto(`${ORIGIN}/whatsapp-e-invoicing`);
+  await fill("");
+  await page.click("#wa-submit");
+  await page.waitForSelector("#wa-done:not([hidden])", { timeout: 5000 });
+  if (sent.length !== 2 || "trn" in JSON.parse(sent[1])) fail("التسجيل بلا رقم ضريبي");
 
   // (3) الحقل الخفي المملوء: لا طلب
   await page.goto(`${ORIGIN}/whatsapp-e-invoicing`);
@@ -70,8 +80,8 @@ const ORIGIN = "https://emtithali.test";
   await page.evaluate(() => { document.getElementById("wa-website").value = "bot"; });
   await page.click("#wa-submit");
   await page.waitForSelector("#wa-done:not([hidden])", { timeout: 5000 });
-  if (sent.length !== 1) fail("أُرسل طلب من برنامج آلي");
+  if (sent.length !== 2) fail("أُرسل طلب من برنامج آلي");
 
   await browser.close();
-  if (!process.exitCode) console.log("OK: نموذج الحجز المسبق (3 حالات)");
+  if (!process.exitCode) console.log("OK: نموذج التسجيل في «فاتورتي» (4 حالات)");
 })().catch((e) => { console.error(e); process.exit(1); });

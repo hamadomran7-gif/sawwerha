@@ -12,15 +12,17 @@ const HEADERS = { "content-type": "application/json; charset=utf-8", "cache-cont
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: HEADERS });
 
 // بترتيب ما يرسله النموذج، ثم يُضاف received_at وsite كما في السجلات المحفوظة
-// trn (رقم التسجيل الضريبي) لحجز «فاتورتك عبر واتساب» وحده (البند 133)، ويبقى في القيمة لا في metadata.
-const FIELDS = ["name", "company", "phone", "invoices_per_month", "current_system", "consent", "source", "sent_at", "email", "kind", "trn"];
-const LIMITS = { name: 200, company: 200, phone: 40, invoices_per_month: 100, current_system: 100, consent: 200, source: 300, sent_at: 40, email: 200, kind: 40, trn: 40 };
+// trn (رقم التسجيل الضريبي، اختياري) وref (رمز المسجّل في «فاتورتي» يربط تسجيله بعدّاد فواتيره) لنوع preorder-wa وحده
+// (البندان 133 و134)، ويبقيان في القيمة لا في metadata.
+const FIELDS = ["name", "company", "phone", "invoices_per_month", "current_system", "consent", "source", "sent_at", "email", "kind", "trn", "ref"];
+const LIMITS = { name: 200, company: 200, phone: 40, invoices_per_month: 100, current_system: 100, consent: 200, source: 300, sent_at: 40, email: 200, kind: 40, trn: 40, ref: 40 };
 const REQUIRED = ["name", "company", "phone"];
 // أنواع الطلب غير طلب العروض، وإلزاميّ كلٍّ منها؛ ونوع غير معروف يُرفض.
-// preorder-wa: الحجز المسبق من ‎/whatsapp-e-invoicing‎ (البند 133)، لا يُحال إلى أي مزوّد، والبريد فيه اختياري.
-const KINDS = { "validator-api": ["company", "email", "consent"], "preorder-wa": ["name", "company", "trn", "phone", "consent"] };
+// preorder-wa: التسجيل في «فاتورتي» من ‎/whatsapp-e-invoicing‎ (البندان 133 و134)، لا يُحال إلى أي مزوّد، والبريد والرقم الضريبي فيه اختياريان.
+const KINDS = { "validator-api": ["company", "email", "consent"], "preorder-wa": ["name", "company", "phone", "consent"] };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const TRN = /^\d{15}$/;
+const REF = /^[a-f0-9]{16,32}$/;
 const MAX_BODY = 20000;
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -47,6 +49,7 @@ async function submit(request, env, url) {
   for (const f of rec.kind ? KINDS[rec.kind] : REQUIRED) if (!rec[f]) return json({ success: false, message: `Missing field: ${f}` }, 400);
   if (rec.kind && (KINDS[rec.kind].includes("email") || rec.email) && !EMAIL.test(rec.email)) return json({ success: false, message: "Invalid field: email" }, 400);
   if (rec.trn !== undefined && (rec.kind !== "preorder-wa" || !TRN.test(rec.trn))) return json({ success: false, message: "Invalid field: trn" }, 400);
+  if (rec.ref !== undefined && (rec.kind !== "preorder-wa" || !REF.test(rec.ref))) return json({ success: false, message: "Invalid field: ref" }, 400);
   const now = new Date();
   rec.received_at = now.toISOString();
   rec.site = url.hostname;
@@ -100,11 +103,45 @@ async function pintCheck(request, env) {
   return noContent();
 }
 
+// عدّاد فواتير «فاتورتي» (البند 134): تُرسل ‎/fatoorati‎ بعد كل فاتورة نُزّلت POST ‎/api/fatoorati/use‎ بجسم {"t":"<رمز المسجّل>"} لا غير،
+// فيُزاد عدّاد المفتاح use:<الرمز> في «dalil-leads» (القيمة العدد نصاً، وmetadata ‏{n}) لقياس شرط المجلس «10 مسجّلين يصدرون 3 فواتير فأكثر».
+// لا يصل محتوى الفاتورة ولا اسم العميل ولا مبلغ. بلا ربط LEADS أو مع x-dry-run يرد 204 دون حفظ. حدّ الكتابة لكل نسخة عامل يحمي حصة كتابة KV المشتركة.
+const USE_CAP = { hour: 60, day: 300 };
+const useCount = { hour: "", inHour: 0, day: "", inDay: 0 };
+function underUseCap(now) {
+  const day = stamp(now).slice(0, 8), hour = stamp(now).slice(0, 10);
+  if (useCount.day !== day) { useCount.day = day; useCount.inDay = 0; }
+  if (useCount.hour !== hour) { useCount.hour = hour; useCount.inHour = 0; }
+  if (useCount.inHour >= USE_CAP.hour || useCount.inDay >= USE_CAP.day) return false;
+  useCount.inHour++; useCount.inDay++;
+  return true;
+}
+
+async function fatooratiUse(request, env) {
+  if (request.method !== "POST") return json({ success: false, message: "Use POST" }, 405);
+  const text = await request.text();
+  if (text.length > 100) return json({ success: false, message: "Request too large" }, 413);
+  let body;
+  try { body = JSON.parse(text); } catch (e) { return json({ success: false, message: "Bad JSON" }, 400); }
+  const ok = body && typeof body === "object" && !Array.isArray(body) && Object.keys(body).join(",") === "t" && typeof body.t === "string" && REF.test(body.t);
+  if (!ok) return json({ success: false, message: "Bad event" }, 400);
+  if (request.headers.get("x-dry-run") === "1" || !env.LEADS) return noContent();
+  if (!underUseCap(new Date())) return noContent();
+  const key = `use:${body.t}`;
+  try {
+    const cur = await env.LEADS.getWithMetadata(key);
+    const n = (cur && cur.metadata && Number.isInteger(cur.metadata.n) ? cur.metadata.n : 0) + 1;
+    await env.LEADS.put(key, String(n), { metadata: { n } });
+  } catch (e) { /* العدّاد قياس لا خدمة */ }
+  return noContent();
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/submit") return submit(request, env, url);
     if (url.pathname === "/api/pint-check") return pintCheck(request, env);
+    if (url.pathname === "/api/fatoorati/use") return fatooratiUse(request, env);
     return env.ASSETS.fetch(request);
   },
 };
