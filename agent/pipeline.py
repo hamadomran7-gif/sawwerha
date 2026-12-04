@@ -11,6 +11,11 @@ HERE = Path(__file__).resolve().parent
 PROMPTS = json.loads((HERE / "prompts.json").read_text(encoding="utf-8-sig"))
 WORKFLOW_PATH = HERE.parent / "workflows" / "qwen_image_edit_api.json"
 LIGHTNING_WORKFLOW_PATH = HERE.parent / "workflows" / "qwen_image_edit_lightning_api.json"
+# وضع المنتج في لوحة المشهد بحسب الفئة (يُمرَّر إلى placement، وما لم يُذكر يبقى على الافتراضي).
+# الأزياء: القطعة على مانيكان أو معلّقة تُكبَّر إلى 80% من ارتفاع اللوحة بهامش سفلي 10%. في العيّنة W10
+# (عباية مفتوحة على مانيكان، 4 ديسمبر 2026) رسم النموذج عباية ثانية على علّاقة خلف القطعة المقفلة في مشهد
+# الجدار الرملي والقطعة بارتفاع 58%، وبارتفاع 80% وهامش 10% لم يرسمها بالبذرة والبرومبت أنفسهما (docs/03).
+PLACEMENT_BY_CATEGORY = {"fashion": {"height_frac": 0.80, "bottom": 0.10, "wide_bottom": 0.10}}
 
 
 # ---------------------------------------------------------------- القصّ
@@ -157,7 +162,7 @@ def edit_scene(comfy, cut: Image.Image, category: str, variant: int, size: int, 
     path = LIGHTNING_WORKFLOW_PATH if use_lightning else WORKFLOW_PATH
     wf = json.loads(path.read_text(encoding="utf-8-sig"))
     wf.pop("_about", None)
-    png, layer = placement(cut, canvas=canvas)
+    png, layer = placement(cut, canvas=canvas, **PLACEMENT_BY_CATEGORY.get(category, {}))
     place_path = str(Path(work_dir or ".") / f"{prefix}_place.png")
     png.save(place_path, "PNG")
     name = comfy.upload_image(place_path)

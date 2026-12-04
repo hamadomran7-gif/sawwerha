@@ -34,4 +34,18 @@ assert abs((1024 - wy1) - int(1024 * 0.20)) <= 3, wy1             # 20% bottom m
 assert (wy1 - wy0) <= int(1024 * 0.58) + 2, (wy0, wy1)            # height cap still applies
 # a tall piece keeps the old placement (bottom margin 14%, height-limited)
 assert abs((1024 - y1) - int(1024 * 0.14)) <= 3, bbox
+# fashion (garment on a mannequin or hanger): 80% of the canvas height with a 10% bottom margin (sample W10, docs/03)
+fa = pipeline.PLACEMENT_BY_CATEGORY["fashion"]
+fpng, flayer = pipeline.placement(cut, canvas=1024, **fa)
+fx0, fy0, fx1, fy1 = fpng.getchannel("A").getbbox()
+assert abs((fy1 - fy0) - int(1024 * 0.80)) <= 3, (fy0, fy1)        # 80% of the height
+assert abs((1024 - fy1) - int(1024 * 0.10)) <= 3, fy1              # 10% bottom margin
+assert abs((fx0 + fx1) / 2 - 512) <= 2, (fx0, fx1)                 # centred
+assert fpng.getpixel((5, 5))[:3] == (128, 128, 128)
+# a wide garment (sleeves spread) is width-limited at 88% and keeps the 10% bottom margin inside the canvas
+fw, _ = pipeline.placement(wide, canvas=1024, **fa)
+gx0, gy0, gx1, gy1 = fw.getchannel("A").getbbox()
+assert abs((gx1 - gx0) - int(1024 * 0.88)) <= 3 and abs((1024 - gy1) - int(1024 * 0.10)) <= 3 and gy0 > 0, (gx0, gy0, gx1, gy1)
+# other categories are unchanged
+assert all(c not in pipeline.PLACEMENT_BY_CATEGORY for c in ("perfume", "beauty", "jewelry", "home", "food", "kids", "other"))
 print("placement/restore tests passed")
