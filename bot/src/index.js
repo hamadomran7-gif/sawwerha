@@ -6,6 +6,7 @@ import * as db from "./db.js";
 import { createPaymentLink, isPaid } from "./payments.js";
 import { putMedia, getMedia } from "./media.js";
 import { handleWeb, isWebPhone } from "./web.js";
+import * as fatoorati from "./fatoorati-wa.js";
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8" } });
 const unauthorized = () => json({ error: "unauthorized" }, 401);
@@ -274,6 +275,8 @@ async function processMessages(env, messages) {
         await wa.sendText(env, m.from, reply);
         continue;
       }
+      // «فاتورتي» عبر واتساب (البند 136): خلف FATOORATI_WA="on"؛ بدونه لا استعلام ولا تغيير في مسار صوّرها
+      if (fatoorati.enabled(env) && (await fatoorati.route(env, m))) continue;
       const customer = await db.ensureCustomer(env.DB, m.from, m.name);
       const order = await db.activeOrder(env.DB, customer);
       const paused = (await db.getMeta(env.DB, "paused")) === "1";

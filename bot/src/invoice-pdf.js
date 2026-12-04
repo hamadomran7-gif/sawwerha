@@ -119,8 +119,34 @@ class Page {
   line(x1, y1, x2, y2, gray = 0.78, lw = 0.6) { this.ops.push(`${gray} G ${lw} w ${f(x1)} ${f(y1)} m ${f(x2)} ${f(y2)} l S`); }
 }
 
-const money = (x) => Number(x || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const qtyText = (x) => Number(x || 0).toLocaleString("en-US", { maximumFractionDigits: 3 });
+// تنسيق en-US بلا toLocaleString: أول استدعاء له يهيّئ ICU (نحو 11 مللي ثانية في Node 22)، وحد CPU للطلب في
+// خطة Workers المجانية 10 مللي ثانية، والعزلة الباردة تتكرر في بوت قليل الحركة. الناتج مطابق (فحص في fatoorati.test.js).
+// والتقريب كـIntl: نصف لأعلى على التمثيل العشري الأقصر (String) لا على القيمة الثنائية، فـ1.005 ← 1.01 لا 1.00 كـtoFixed.
+const group = (i) => i.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+function round(abs, dp) {
+  const s = String(abs);
+  if (/e/i.test(s)) return abs.toFixed(dp); // أصغر من 1e-6 أو أكبر من 1e21: لا يقع في فاتورة
+  let [i, d = ""] = s.split(".");
+  if (d.length > dp) {
+    const up = d.charCodeAt(dp) >= 53; // الرقم التالي 5 فأكثر
+    d = d.slice(0, dp);
+    if (up) {
+      const all = (BigInt(i + d) + 1n).toString().padStart(dp + 1, "0");
+      i = all.slice(0, all.length - dp);
+      d = all.slice(all.length - dp);
+    }
+  }
+  return dp ? i + "." + d.padEnd(dp, "0") : i;
+}
+function fmt(x, dp, trim) {
+  const n = Number(x || 0);
+  let s = round(Math.abs(n), dp);
+  if (trim) s = s.replace(/\.?0+$/, "") || "0";
+  const [i, d] = s.split(".");
+  return (n < 0 || Object.is(n, -0) ? "-" : "") + group(i) + (d ? "." + d : "");
+}
+export const money = (x) => fmt(x, 2, false);
+export const qtyText = (x) => fmt(x, 3, true);
 const day = (s) => { const p = String(s || "").split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : String(s || ""); };
 
 // d بشكل read() في مولّد امتثالي: { s:{name,addr,trn}, b:{name,addr,trn}, no, date, supply, items:[{desc,qty,price,rate,disc}], notes }

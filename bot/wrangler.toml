@@ -50,3 +50,5 @@ WA_API_VERSION = "v21.0"
 # قناة الموقع ‎/web/*‎ (اختيارية، القيم الافتراضية في src/web.js): WEB_UPLOADS=off لإغلاق الرفع،
 # WEB_DAILY_CAP=30 عيّنة يومياً، WEB_IP_DAILY_CAP=2 لكل IP، WEB_QUEUE_CAP=20، WEB_MAX_MB=10، WEB_ORIGINS لأصول إضافية.
 # MEDIA_TTL_DAYS=90: مدة بقاء الصور في KV قبل حذفها تلقائياً (سياسة الخصوصية وسقف 1 GB المجاني).
+# FATOORATI_WA=on: يفعّل «فاتورتي» عبر واتساب (src/fatoorati-wa.js، البند 136) بعد الشرط 1 وتوثيق رقم الأعمال،
+# وبعد تطبيق migrations/003_fatoorati.sql على D1. بلا هذا المتغير يبقى البوت كما هو (لا استعلام ولا رد).

@@ -68,6 +68,16 @@ export async function sendImageFromR2(env, to, key, caption = "") {
   return send(env, to, { type: "image", image: { id: up.id, ...(caption ? { caption } : {}) } });
 }
 
+/** يرفع بايتات ملف (PDF افتراضياً) إلى واتساب ثم يرسله مستنداً باسم ملفه، كما تُرفع الصور أعلاه. */
+export async function sendDocument(env, to, bytes, filename, caption = "", mime = "application/pdf") {
+  const form = new FormData();
+  form.append("messaging_product", "whatsapp");
+  form.append("type", mime);
+  form.append("file", new Blob([bytes], { type: mime }), filename);
+  const up = await graph(env, `${env.WA_PHONE_ID}/media`, { method: "POST", body: form });
+  return send(env, to, { type: "document", document: { id: up.id, filename, ...(caption ? { caption } : {}) } });
+}
+
 /** ينزّل وسائط واردة (صورة) ويعيد البايتات ونوعها. */
 export async function downloadMedia(env, mediaId) {
   const meta = await graph(env, mediaId);

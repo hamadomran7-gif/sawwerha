@@ -142,7 +142,8 @@
     const fd = new FormData();
     fd.append("metadata", new Blob([JSON.stringify(md)], { type: "application/json" }));
     const base = `https://raw.githubusercontent.com/${REPO}/${rev}/bot/src/`;
-    for (const f of ["index.js", "flow.js", "wa.js", "payments.js", "media.js", "db.js", "social.js", "web.js"]) {
+    // كل وحدة يستوردها index.js مباشرة أو بواسطة؛ يفحص القائمة bot/test/fatoorati-wa.test.js (البند 136)
+    for (const f of ["index.js", "flow.js", "wa.js", "payments.js", "media.js", "db.js", "social.js", "web.js", "fatoorati-wa.js", "fatoorati-core.js", "invoice-pdf.js", "invoice-font.js"]) {
       const r = await fetch(base + f, { cache: "no-store" });
       if (!r.ok) throw new Error(f + " " + r.status);
       fd.append(f, new Blob([await r.text()], { type: "application/javascript+module" }), f);
