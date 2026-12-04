@@ -123,7 +123,8 @@
     if (!$('ig-b-name').value) need.push('اسم العميل');
     if (!$('ig-b-addr').value) need.push('عنوان العميل');
     if (p.items.some(function(it){ return !it.price; })) need.push('سعر كل بند');
-    msg.textContent = msg2.textContent = 'ملأنا ' + p.items.length + (p.items.length === 1 ? ' بنداً' : ' بنود') + (p.buyer ? ' للعميل «' + p.buyer + '»' : '') + '. راجعها أدناه' + (need.length ? '، وأكمل: ' + need.join('، ') + '.' : '، ثم نزّل الفاتورة.');
+    var k = p.items.length, cnt = k === 1 ? 'بنداً واحداً' : k === 2 ? 'بندين' : k <= 10 ? k + ' بنود' : k + ' بنداً';
+    msg.textContent = msg2.textContent = 'ملأنا ' + cnt + (p.buyer ? ' للعميل «' + p.buyer + '»' : '') + '. راجعها أدناه' + (need.length ? '، وأكمل: ' + need.join('، ') + '.' : '، ثم نزّل الفاتورة.');
     $('ig-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
