@@ -19,7 +19,14 @@ const LIMITS = { name: 200, company: 200, phone: 40, invoices_per_month: 100, cu
 const REQUIRED = ["name", "company", "phone"];
 // أنواع الطلب غير طلب العروض، وإلزاميّ كلٍّ منها؛ ونوع غير معروف يُرفض.
 // preorder-wa: التسجيل في «فاتورتي» من ‎/whatsapp-e-invoicing‎ (البندان 133 و134)، لا يُحال إلى أي مزوّد، والبريد والرقم الضريبي فيه اختياريان.
-const KINDS = { "validator-api": ["company", "email", "consent"], "preorder-wa": ["name", "company", "phone", "consent"] };
+// partner-join وpartner-referral: نموذجا ‎/accountant-partners‎. في الانضمام company اسم المكتب وname المسؤول فيه؛
+// وفي الإحالة email بريد المحاسب، وcompany شركة العميل، وname المسؤول فيها، وphone جواله أو بريده. وكلاهما يشترط بريداً صحيحاً.
+const KINDS = {
+  "validator-api": ["company", "email", "consent"], "preorder-wa": ["name", "company", "phone", "consent"],
+  "partner-join": ["company", "name", "email", "phone", "consent"], "partner-referral": ["email", "company", "name", "phone", "consent"],
+};
+// حدّ خاص بنوع: phone في الإحالة قد يكون بريد العميل، فحدّه حدّ البريد لا 40 حتى لا يُقص.
+const KIND_LIMITS = { "partner-referral": { phone: LIMITS.email } };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const TRN = /^\d{15}$/;
 const REF = /^[a-f0-9]{16,32}$/;
@@ -38,11 +45,13 @@ async function submit(request, env, url) {
   try { body = JSON.parse(text); } catch (e) { return json({ success: false, message: "Bad JSON" }, 400); }
   if (!body || typeof body !== "object" || Array.isArray(body)) return json({ success: false, message: "Bad JSON" }, 400);
   const rec = {};
+  const kindName = typeof body.kind === "string" ? body.kind.trim() : "";
+  const lim = Object.prototype.hasOwnProperty.call(KIND_LIMITS, kindName) ? KIND_LIMITS[kindName] : {};
   for (const f of FIELDS) {
     const v = body[f];
     if (v === undefined || v === null || v === "") continue;
     if (typeof v !== "string") return json({ success: false, message: `Invalid field: ${f}` }, 400);
-    const t = v.trim().slice(0, LIMITS[f]);
+    const t = v.trim().slice(0, lim[f] || LIMITS[f]);
     if (t) rec[f] = t;
   }
   if (rec.kind && !Object.prototype.hasOwnProperty.call(KINDS, rec.kind)) return json({ success: false, message: "Invalid field: kind" }, 400);

@@ -307,3 +307,68 @@ test("‎/api/fatoorati/use‎: حقل زائد أو رمز معطوب 400، وG
   assert.equal((await worker.fetch(use({ t: "a1b2c3d4e5f60718" }), { ASSETS: assets })).status, 204);
   assert.equal(store.m.size, 0);
 });
+
+// ---- صفحة مكاتب المحاسبة ‎/accountant-partners‎: الانضمام شريكاً (partner-join) وإحالة عميل (partner-referral) ----
+const joinReq = {
+  company: "مكتب محاسبة اختبار", name: "اختبار", email: "partner@example.com", phone: "0500000000",
+  consent: "I agree that Emtithali may keep these details and contact me about the partnership.",
+  source: "?src=accountant-partners", sent_at: "2026-12-08T08:00:00.000Z", kind: "partner-join",
+};
+const referralReq = {
+  email: "accountant@example.com", company: "شركة العميل", name: "مسؤول العميل", phone: "0500000001",
+  invoices_per_month: "10 to 50", current_system: "Accounting software",
+  consent: "The client agreed that Emtithali may contact them about an e-invoicing provider.",
+  source: "?src=accountant-partners&utm_source=linkedin", sent_at: "2026-12-08T08:00:00.000Z", kind: "partner-referral",
+};
+
+test("partner-join وpartner-referral يُحفظان بالحقل kind، وmetadata ‏{src, inv} بلا بيانات شخصية", async () => {
+  const store = kv();
+  for (const req of [joinReq, referralReq]) {
+    const r = await worker.fetch(post(req), { LEADS: store, ASSETS: assets });
+    assert.equal(r.status, 200, req.kind);
+    assert.deepStrictEqual(await r.json(), { success: true });
+  }
+  assert.equal(store.m.size, 2);
+  const recs = [...store.m].map(([k, v]) => [k, JSON.parse(v)]);
+  const [jk, join] = recs.find(([, rec]) => rec.kind === "partner-join");
+  const [rk, ref] = recs.find(([, rec]) => rec.kind === "partner-referral");
+  for (const k of [jk, rk]) assert.match(k, /^lead:\d{14}-[0-9a-f]{8}$/);
+  assert.deepEqual(Object.keys(join), ["name", "company", "phone", "consent", "source", "sent_at", "email", "kind", "received_at", "site"]);
+  assert.deepEqual(Object.keys(ref), ["name", "company", "phone", "invoices_per_month", "current_system", "consent", "source", "sent_at", "email", "kind", "received_at", "site"]);
+  assert.equal(join.email, joinReq.email);
+  assert.equal(ref.email, referralReq.email);
+  assert.deepStrictEqual(store.o.get(jk).metadata, { src: joinReq.source });
+  assert.deepStrictEqual(store.o.get(rk).metadata, { src: referralReq.source, inv: referralReq.invoices_per_month });
+  for (const k of [jk, rk]) for (const s of [joinReq.email, joinReq.phone, joinReq.name, referralReq.email, referralReq.phone, referralReq.name])
+    assert.equal(JSON.stringify(store.o.get(k).metadata).includes(s), false);
+});
+
+test("partner-join وpartner-referral بحقل إلزامي ناقص أو ببريد معطوب، أو بـtrn وref: 400 دون حفظ", async () => {
+  const store = kv();
+  const { email, ...noEmail } = referralReq;
+  for (const bad of [
+    ...["company", "name", "email", "phone", "consent"].map((f) => ({ ...joinReq, [f]: " " })),
+    ...["email", "company", "name", "phone", "consent"].map((f) => ({ ...referralReq, [f]: "" })),
+    noEmail, { ...joinReq, email: "not-an-email" }, { ...referralReq, email: "a@b" }, { ...referralReq, email: "two words@example.com" },
+    { ...joinReq, trn: "100123456700003" }, { ...referralReq, ref: "0123456789abcdef" },
+  ]) {
+    const r = await worker.fetch(post(bad), { LEADS: store, ASSETS: assets });
+    assert.equal(r.status, 400, JSON.stringify(bad));
+    assert.equal((await r.json()).success, false);
+  }
+  assert.equal(store.m.size, 0);
+});
+
+test("partner-referral: بريد العميل في phone يُحفظ كاملاً حتى 200 محرف، وحدّ 40 باقٍ في الأنواع الأخرى", async () => {
+  const store = kv();
+  const contact = `accounts.department@${"a".repeat(40)}.example.ae`;
+  assert.ok(contact.length > 40 && contact.length <= 200);
+  for (const req of [{ ...referralReq, phone: contact }, { ...joinReq, phone: "1".repeat(60) }, { ...lead, phone: "2".repeat(60) }]) {
+    const r = await worker.fetch(post(req), { LEADS: store, ASSETS: assets });
+    assert.equal(r.status, 200, JSON.stringify(req));
+  }
+  assert.deepEqual([...store.m.values()].map((v) => JSON.parse(v).phone), [contact, "1".repeat(40), "2".repeat(40)]);
+  const r = await worker.fetch(post({ ...referralReq, phone: "x".repeat(250) }), { LEADS: store, ASSETS: assets });
+  assert.equal(r.status, 200);
+  assert.equal(JSON.parse([...store.m.values()].at(-1)).phone, "x".repeat(200));
+});
