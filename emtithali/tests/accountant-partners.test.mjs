@@ -17,7 +17,10 @@ const decode = (s) => s.replace(/&nbsp;/g, " ").replace(/&quot;/g, "\"").replace
   .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const script = page.match(/<script>([\s\S]*?)<\/script>/)[1];
 // ما يقرؤه الزائر ومحركات البحث: النص وقيم السمات وJSON-LD، بلا عناوين الروابط
-const noHref = page.replace(/\shref="[^"]*"/g, "");
+// سطر الإفصاح عن عمولة المزوّد للموقع مطلوب، ويُستثنى من حظر ألفاظ العمولة؛ والحظر لما سواه (لا وعد للمكتب بحصة)
+const DISCLOSURE = /<p class="note" id="fee-disclosure">Disclosure: some providers may pay Emtithali a commission when a client we introduce signs with them\. The client pays Emtithali nothing\.<\/p>/;
+const DISCLOSURE_AR = /<span id="fee-disclosure-ar">وللإفصاح: قد يدفع لنا بعض المزوّدين عمولة حين يتعاقد معهم عميل عرّفناه بهم، ولا يدفع العميل لامتثالي شيئاً\.<\/span>/;
+const noHref = page.replace(DISCLOSURE, " ").replace(DISCLOSURE_AR, " ").replace(/\shref="[^"]*"/g, "");
 const readable = decode(noHref.replace(/<script>[\s\S]*?<\/script>/g, " ").replace(/\s(?:content|alt|title|aria-label|placeholder)="([^"]*)"/g, "> $1 <").replace(/<[^>]+>/g, " "));
 
 test("العنوان والرابط الأساسي ولغة الصفحة، وجملة شروط الشراكة، والملخص العربي", () => {
@@ -32,6 +35,12 @@ test("العنوان والرابط الأساسي ولغة الصفحة، وج�
   assert.ok(ar && /[؀-ۿ]/.test(ar[1]) && ar[1].includes("شروط الشراكة"), "ملخص عربي");
   assert.equal(/<script[^>]*\ssrc=/.test(page), false, "لا سكربت خارجي");
   assert.equal(/https?:/.test(script), false, "لا طلب إلى نطاق آخر");
+});
+
+test("سطر الإفصاح عن عمولة المزوّد موجود مرة واحدة بالإنجليزية والعربية", () => {
+  assert.equal(page.split('id="fee-disclosure"').length, 2);
+  assert.match(page, DISCLOSURE);
+  assert.match(page, DISCLOSURE_AR);
 });
 
 test("لا عمولة ولا نسبة ولا حصة بالدرهم ولا وعد بدفع، ولا اسم مزوّد معتمد", () => {
