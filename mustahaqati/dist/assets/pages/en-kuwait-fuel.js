@@ -23,6 +23,6 @@ bind(form, result, (v) => {
   );
   html += table(Object.entries(r.all).map(([k, x]) => [`${NAME[k]}: ${fils(x.price)}`, kd(x.tank), k === r.fuel ? { strong: true } : {}]), `A ${numEn(v.tank || 0)}-litre tank with each fuel`);
   if (r.fuel === "ultra98") html += note("Ultra 98 is repriced every quarter; this is the Q3 2026 decision (275 fils) and we found no published Q4 decision.", "warn");
-  else html += note("Premium 91, Super 95 and diesel prices have been fixed since the September 2016 reform, and Kuwait has no VAT.", "info");
+  else html += note("Premium 91, Super 95 and diesel prices are the same in the Q4 2024, Q1 2026 and Q3 2026 decisions we read, and Kuwait has no VAT.", "info");
   return html;
 });

@@ -840,7 +840,9 @@ const TABLES = {
       const d = F.decimals || 2;
       const k = (g) => calc.GCC_FUEL_GRADES[c][g];
       const v = (g) => (k(g) && P[k(g)] !== undefined ? (aedMode ? fxd(P[k(g)] * calc.rules.gcc.fx.aedPer[cur], 2) : fxd(P[k(g)], d)) : "—");
-      const label = c === "sa" ? (en ? "since Jan 2026; 98: Nov 2026" : "منذ يناير 2026، و98 لنوفمبر 2026") : c === "om" ? (F.dieselMonthly ? (en ? `M91/M95: Oct 2021 cap; diesel: ${mf.format(new Date(`${F.dieselMonthly.month}-01T00:00:00Z`))}` : `M91 وM95: سقف أكتوبر 2021؛ الديزل: ${mf.format(new Date(`${F.dieselMonthly.month}-01T00:00:00Z`))}`) : en ? "cap since Oct 2021" : "سقف منذ أكتوبر 2021") : asOf(c, F);
+      const M = (ym) => mf.format(new Date(`${ym}-01T00:00:00Z`));
+      const o98 = c === "om" && F.g98 ? (en ? `; 98: ${F.g98.brand} at ${F.g98.seller}, ${M(F.g98.month)}` : `؛ 98: ‏${F.g98.brand} لدى ${F.g98.seller}، ${M(F.g98.month)}`) : "";
+      const label = c === "sa" ? (en ? `per Aramco's page, ${M(F.aramcoMonth)}` : `بحسب صفحة أرامكو، ${M(F.aramcoMonth)}`) : c === "om" ? (F.dieselMonthly ? (en ? `M91/M95: Oct 2021 cap; diesel: ${M(F.dieselMonthly.month)}${o98}` : `M91 وM95: سقف أكتوبر 2021؛ الديزل: ${M(F.dieselMonthly.month)}${o98}`) : en ? `cap since Oct 2021${o98}` : `سقف منذ أكتوبر 2021${o98}`) : asOf(c, F);
       return [`<strong>${N[c][en ? 1 : 0]}</strong>`, v("91"), v("95"), v("98"), v("diesel"), aedMode ? label : `${CUR[cur][en ? 1 : 0]} · ${label}`];
     });
     const head = en ? ["Country", "91", "95", "98", "Diesel", aedMode ? "Price date" : "Currency · date"] : ["الدولة", "91", "95", "98", "ديزل", aedMode ? "تاريخ السعر" : "العملة · التاريخ"];

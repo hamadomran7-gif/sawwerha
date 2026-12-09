@@ -2380,7 +2380,10 @@ test("gccFuelCompare: الكويت الأرخص والإمارات الأغلى 
   const om = r.rows.find((x) => x.country === "om");
   assert.equal(om.asOf, "2021-10");
   const g98 = gccFuelCompare({ grade: "98" });
-  assert.equal(g98.rows.length, 4);
+  assert.equal(g98.rows.length, 5);
+  const om98 = g98.rows.find((x) => x.country === "om");
+  assert.equal(om98.local, 0.399);
+  assert.equal(om98.asOf, "2026-12");
   const sa98 = g98.rows.find((x) => x.country === "sa");
   assert.equal(sa98.local, 5.09);
   assert.equal(sa98.aed, 4.985);
