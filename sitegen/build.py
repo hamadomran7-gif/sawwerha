@@ -16,7 +16,7 @@ WEB = ROOT / "web"
 DOMAIN = "https://sawwerha.app"
 WA = "971507241548"
 UPDATED = "2026-11-22"
-HOME_UPDATED = "2026-11-28"  # lastmod الرئيسية web/index.html (مكتوبة يدوياً): يُحدَّث مع كل تعديل لها
+HOME_UPDATED = "2026-12-09"  # lastmod الرئيسية web/index.html (مكتوبة يدوياً): يُحدَّث مع كل تعديل لها
 INDEXNOW_KEY = "ec5ef46e66ec1963d22dd5b18c6f09e4"  # IndexNow (Bing/Yandex): يُنشر ملف <key>.txt في الجذر
 
 # لا رقم لشرط منصة بلا مصدر وتاريخ قراءة (البند 98). «85%» نسبة أمازون للصورة الرئيسية، و«هامش 10%» هامش نون.
