@@ -42,6 +42,7 @@ emtithali/tests/mof-dates.test.mjs (البند 76). لا نشر إن لم تطا
 Search Console للصفحة (21–27 نوفمبر) بهذه الصيغة (e invoicing provider، وe invoice service provider، وe-invoicing service
 provider uae …) والعنوان كان بصيغة الوزارة المدمجة. والمصطلح الرسمي «eInvoicing Accredited Service Providers» باقٍ حرفياً في
 الوصف وفي أول جملة من المقدمة مربوطاً بـMOF_EN. ولا تغيير للقائمة ولا ItemList ولا hreflang (البند 102).
+اختبار نسبة النقر (شرط المجلس 2، 10 ديسمبر 2026): title وog:title والوصف تبدأ بموعد 31 March 2027، وH1 باقٍ بصيغة البند 110.
 """
 import hashlib, html, json, os, sys
 
@@ -101,9 +102,10 @@ CONSENT_EN = "I agree to send my details above to up to three accredited service
 def page():
     rows = load_rows()
     n_all = len(rows)
-    title = f"UAE e-invoicing service providers: the {n_all} Accredited Service Providers (ASPs) on the Ministry of Finance list"
-    desc = (f"UAE e-invoicing service providers: the {n_all} eInvoicing Accredited Service Providers (ASPs) on the Ministry of "
-            f"Finance list, with their accreditation numbers and websites as the Ministry shows them. Read on {READ_ON}.")
+    h1 = f"UAE e-invoicing service providers: the {n_all} Accredited Service Providers (ASPs) on the Ministry of Finance list"
+    title = f"Deadline 31 March 2027: the {n_all} UAE e-invoicing ASPs"
+    desc = (f"Revenue under AED 50 million? Appoint an ASP by 31 March 2027. The {n_all} eInvoicing Accredited Service Providers "
+            "on the Ministry of Finance list.")
     faqs = [
         ("How many eInvoicing Accredited Service Providers are there in the UAE?",
          f"{n_all} on the Ministry of Finance list, as we read it on {READ_ON}. The Ministry says it updates the list "
@@ -176,7 +178,7 @@ def page():
 <main class="wrap">
   <section class="hero" aria-labelledby="page-title">
     <p class="crumb"><a href="/">Emtithali</a> / In English</p>
-    <h1 id="page-title">{esc(title)}</h1>
+    <h1 id="page-title">{esc(h1)}</h1>
     <p class="lead">The <a href="{MOF_EN}" rel="noopener">Ministry of Finance list of eInvoicing Accredited Service Providers (ASPs)</a> has {n_all} providers, as we read it on {READ_ON}. These are the approved ASPs for e-invoicing in the UAE, as the Ministry lists them. Below, each provider’s name, accreditation number and website are copied as the Ministry’s English page shows them, with a link to the provider’s page in our Arabic directory.</p>
     <p>Also searched as “approved ASPs” or “MoF-approved e-invoicing providers”: this is the Ministry of Finance list. It is not the FTA’s register of tax accounting software (TASR); <a href="/fta-approved-e-invoicing-software">how the two lists differ</a>.</p>
     <ul class="facts">
