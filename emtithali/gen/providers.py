@@ -176,8 +176,21 @@ NUM = {r[4]: r[0] for r in ROWS}  # الترتيب في القائمة لكل sl
 def by_slug(*slugs):
     return {NUM[x] for x in slugs}
 
-# روابط لم تفتح من المتصفح في 18 نوفمبر 2026 (طلبان متتاليان): تُعرض نصاً كما طُبعت بلا رابط.
-NOLINK = by_slug("accqrate", "dp-world", "invoiceq", "pact", "samsotech", "taxlabs")
+# روابط المواقع مصدرها واحد للصفحتين (هذا الملف وgen/asp_en.py): site_url() وsite_html() هنا، وNOLINK وLINKS_ON وBRAND.
+# في 18 نوفمبر 2026 لم تفتح ستة روابط جُرِّبت بـhttps:// + النص المطبوع (طلبان متتاليان) فعُرضت نصاً بلا رابط (NOLINK).
+# البند 144 (وكيل البناء، 10 ديسمبر 2026، تبويب في المتصفح المدمج): href الوزارة لهذه الستة قُرئ حرفياً من القائمة العربية
+# (06:03:13Z، بصمتها LIST_SHA256 نفسها) والإنجليزية (06:04:39Z، بصمتها EN_SHA256 نفسها) وهو واحد في القائمتين، وفتح كلٌّ منها
+# بالانتقال إليه نحو 06:04Z؛ أما https:// + النص المطبوع فلم يفتح بطلب no-cors إلا لـPACT (06:03:43Z)، لأن «www» المطبوع ليس
+# في هدف الرابط في خمسة منها. فهدف الرابط href الوزارة (HREF)، والنص المعروض كما طُبع، ولا صف في NOLINK.
+HREF = {NUM["accqrate"]: "https://bbit-accqrate.com/ae/en", NUM["dp-world"]: "https://einvoicing.dpworld.com/home",
+        NUM["invoiceq"]: "https://ae.invoiceq.com/", NUM["pact"]: "https://pactsoft.com",
+        NUM["samsotech"]: "https://samsotech-id.com/", NUM["taxlabs"]: "https://www.taxlab.ai/",
+        # والصفان 15 و72: النص المطبوع في القائمة العربية بلا الشرطة المائلة الأخيرة وفي الإنجليزية بها، وhref الوزارة واحد في
+        # القائمتين (06:07:32Z و06:04:39Z)، فيُربطان به في الصفحتين بدل https:// + النص المطبوع في كلٍّ منهما.
+        NUM["comarch"]: "https://www.comarch.com/trade-and-services/data-management/e-invoicing/",
+        NUM["suntech"]: "https://www.suntech-global.com/"}
+NOLINK = by_slug()
+LINKS_ON = ("10 ديسمبر 2026", "10 December 2026")  # آخر فحص للروابط أعلاه؛ تاريخ ملاحظة «لم يفتح» في الصفحتين إن عاد صف إلى NOLINK
 
 # اسم تجاري يظهر بجانب الاسم الرسمي: من موقع المزوّد المسجّل في القائمة.
 BRAND = {NUM["aiverix"]: "Aiverix", NUM["fatorly"]: "Fatorly"}
@@ -310,10 +323,14 @@ def disp(n, name):
     b = BRAND.get(n)
     return f"{name} ({b})" if b else name
 
+def site_url(n, site):
+    """هدف رابط موقع المزوّد في الصفحتين العربية والإنجليزية: href الوزارة إن قُرئ (HREF)، وإلا https:// + النص كما طُبع."""
+    return HREF.get(n, "https://" + site)
+
 def site_html(n, site):
     if n in NOLINK:
-        return f'{ltr(site)} <span class="note">(الرابط كما طُبع في القائمة لم يفتح عند فحصنا في {AS_OF})</span>'
-    return f'<a href="https://{esc(site)}" rel="nofollow noopener" dir="ltr">{esc(site)}</a>'
+        return f'{ltr(site)} <span class="note">(الرابط كما طُبع في القائمة لم يفتح عند فحصنا في {LINKS_ON[0]})</span>'
+    return f'<a href="{esc(site_url(n, site))}" rel="nofollow noopener" dir="ltr">{esc(site)}</a>'
 
 def price_short(n):
     if n in SHEET: return SHEET[n]["short"]()
@@ -549,7 +566,7 @@ def index_page():
     rows = []
     for (n, name, acc, site, slug) in ROWS:
         rows.append(f'        <tr><td class="num">{n}</td><td><a href="/providers/{slug}" dir="ltr">{esc(disp(n, name))}</a></td>'
-                    f'<td class="num">{acc}</td><td>{site_html(n, site) if n not in NOLINK else ltr(site)}</td><td>{price_short(n)}</td></tr>')
+                    f'<td class="num">{acc}</td><td>{site_html(n, site)}</td><td>{price_short(n)}</td></tr>')
     pub = []
     for n in sorted(PUBLIC):
         r = ROWS[n - 1]
@@ -571,7 +588,7 @@ def index_page():
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
         {"@type": "ItemList", "name": "مزوّدو خدمات الفوترة الإلكترونية المعتمدون في الإمارات (قائمة وزارة المالية)", "numberOfItems": N,
-         "itemListElement": [dict({"@type": "ListItem", "position": n, "name": name}, **({} if n in NOLINK else {"url": "https://" + site}))
+         "itemListElement": [dict({"@type": "ListItem", "position": n, "name": name}, **({} if n in NOLINK else {"url": site_url(n, site)}))
                              for (n, name, acc, site, slug) in ROWS]}]}
     qa = "\n".join(f"      <div>\n        <h3>{esc(q)}</h3>\n        <p>{esc(a)}</p>\n      </div>" for q, a in faqs)
     return f"""<!doctype html>

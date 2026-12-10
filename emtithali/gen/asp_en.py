@@ -48,7 +48,7 @@ import hashlib, html, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from providers import ROWS, NOLINK, D168  # noqa: E402
+from providers import ROWS, NOLINK, LINKS_ON, BRAND, D168, site_url  # noqa: E402  (مصدر الروابط والعلامات واحد: البند 144)
 
 SITE = "https://emtithali.com"
 PATH = "/uae-accredited-service-providers"
@@ -57,7 +57,6 @@ MOF_EN = "https://mof.gov.ae/en/about-us/initiatives/einvoicing/einvoicing-accre
 D244_EN = "https://mof.gov.ae/wp-content/uploads/2025/09/Ministerial-Decision-No.-244-of-2025-on-the-Implementation-of-the-Electronic-Invoicing-System.pdf"
 EN_SHA256 = "4bf04e24a3d1811fc64649fba99f9fd72eae2523f59e7f472e50dee27e84a5ee"
 READ_ON = "2 December 2026"  # تاريخ قراءتنا للقائمة (البند 121، وقبله 30 نوفمبر للبند 110 و27 نوفمبر للبند 92 و24 نوفمبر للبند 70)؛ لا تاريخ تذييل mof.gov.ae
-NOLINK_ON = "18 November 2026"  # تاريخ فحص الروابط الستة في providers.py
 SRC = "asp-en"
 
 
@@ -82,8 +81,14 @@ def load_rows():
 def site_cell(n, site):
     if n in NOLINK:
         return (f'<span dir="ltr">{esc(site)}</span> <span class="note">(as printed; it did not open when we checked on '
-                f'{NOLINK_ON})</span>')
-    return f'<a href="https://{esc(site)}" rel="nofollow noopener">{esc(site)}</a>'
+                f'{LINKS_ON[1]})</span>')
+    return f'<a href="{esc(site_url(n, site))}" rel="nofollow noopener">{esc(site)}</a>'
+
+
+def name_cell(n, name):
+    """الاسم كما في القائمة الإنجليزية، والعلامة التجارية من BRAND في providers.py ملاحظةً منفصلة كما في الصفحة العربية."""
+    b = BRAND.get(n)
+    return esc(name) + (f' <span class="note">(website brand: {esc(b)})</span>' if b else "")
 
 
 FIELDS = [
@@ -121,10 +126,10 @@ def page():
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
         {"@type": "ItemList", "name": "UAE eInvoicing Accredited Service Providers (Ministry of Finance list)", "numberOfItems": n_all,
-         "itemListElement": [dict({"@type": "ListItem", "position": n, "name": name}, **({} if n in NOLINK else {"url": "https://" + site}))
+         "itemListElement": [dict({"@type": "ListItem", "position": n, "name": name}, **({} if n in NOLINK else {"url": site_url(n, site)}))
                              for (n, name, acc, site, slug) in rows]}]}
     trs = "\n".join(
-        f'        <tr><td class="num">{n}</td><td>{esc(name)}</td><td class="num">{acc}</td>'
+        f'        <tr><td class="num">{n}</td><td>{name_cell(n, name)}</td><td class="num">{acc}</td>'
         f'<td>{site_cell(n, site)}</td><td><a href="/providers/{slug}">Arabic page</a></td></tr>'
         for (n, name, acc, site, slug) in rows)
     fields = "\n".join(
