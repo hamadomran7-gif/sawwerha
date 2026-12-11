@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فشل التحقق من الفاتورة الإلكترونية في الإمارات: ماذا تعني رسالة الخطأ وكيف تصلحها قبل الإرسال | امتثالي</title>
+<meta name="description" content="ماذا يحدث إن فشل التحقق من فاتورتك الإلكترونية في الإمارات؟ بنص إرشادات وزارة المالية 2.1: يرسل مزوّد المشتري تأكيداً بالفشل إلى مزوّدك وإلى الهيئة ولا يبلّغها بالبيانات الضريبية. ومعنى 15 قاعدة من قواعد PINT AE الرسمية وإصلاح كلٍّ منها، وما لم نجد له نصاً في التصحيح ومهلته.">
+<link rel="canonical" href="https://emtithali.com/e-invoice-validation-errors">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f1a38">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AE">
+<meta property="og:site_name" content="امتثالي">
+<meta property="og:title" content="فشل التحقق من الفاتورة الإلكترونية في الإمارات: معنى رسالة الخطأ وإصلاحها">
+<meta property="og:description" content="ماذا يحدث إن فشل التحقق من فاتورتك الإلكترونية في الإمارات؟ بنص إرشادات وزارة المالية 2.1: يرسل مزوّد المشتري تأكيداً بالفشل إلى مزوّدك وإلى الهيئة ولا يبلّغها بالبيانات الضريبية. ومعنى 15 قاعدة من قواعد PINT AE الرسمية وإصلاح كلٍّ منها، وما لم نجد له نصاً في التصحيح ومهلته.">
+<meta property="og:url" content="https://emtithali.com/e-invoice-validation-errors">
+<meta property="og:image" content="https://emtithali.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="امتثالي: قارن مزوّدي الفوترة الإلكترونية المعتمدين في الإمارات">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://emtithali.com/og-image.png">
+<link rel="preload" href="/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<style>.en{unicode-bidi:isolate;text-align:left;font-size:.92em;overflow-wrap:anywhere}</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"امتثالي","item":"https://emtithali.com/"},{"@type":"ListItem","position":2,"name":"الدليل","item":"https://emtithali.com/#guides"},{"@type":"ListItem","position":3,"name":"فشل التحقق من الفاتورة الإلكترونية","item":"https://emtithali.com/e-invoice-validation-errors"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ماذا يحدث إن فشل التحقق من فاتورتي الإلكترونية في الإمارات؟","acceptedAnswer":{"@type":"Answer","text":"بحسب إرشادات وزارة المالية (الإصدار 2.1، القسم 5.1، الخطوة 7)، إن لم ينجح التحقق من الفاتورة عند مزوّد المشتري يؤكد ذلك إلكترونياً لمزوّد البائع وللهيئة الاتحادية للضرائب، ولا يبلّغ الهيئة بالبيانات الضريبية لتلك الفاتورة. ويمرّر مزوّد البائع التأكيدات التي يتسلّمها إلى البائع (الخطوة 10)."}},{"@type":"Question","name":"ما معنى رسالة الخطأ IBR-132-AE؟","acceptedAnswer":{"@type":"Answer","text":"قاعدة في مواصفة PINT AE نصها: «VAT identifier [IBT-031, IBT-048, IBT-063, BTAE-14] should be TRN [VAT registration number] and must be 15 digits, starting with 1, ending with 03.»، أي أن الرقم الضريبي في هذه الحقول يكون رقم التسجيل في ضريبة القيمة المضافة من 15 رقماً يبدأ بالرقم 1 وينتهي بـ03. ودرجتها في ملف Schematron الرسمي fatal."}},{"@type":"Question","name":"هل في قواعد PINT AE تحذيرات فقط؟","acceptedAnswer":{"@type":"Answer","text":"لا. في ملفات Schematron الرسمية للإصدار 1.0.4 كل القواعد بدرجة fatal: 302 قاعدة للفاتورة (132 خاصة بالإمارات و170 مشتركة)، ومثلها للإشعار الدائن بالمعرّفات نفسها، ولا قاعدة بدرجة warning. ولا تقول إرشادات وزارة المالية أي القواعد يطبّقها المزوّد في كل ركن."}},{"@type":"Question","name":"من يصحّح الفاتورة التي فشل التحقق منها، وفي كم من الوقت؟","acceptedAnswer":{"@type":"Answer","text":"لم نجد في إرشادات وزارة المالية (الإصدار 2.1) نصاً يحدد إجراء التصحيح ولا مهلته. وتقول الإرشادات (القسم 5.2، ص 11) إن الالتزام يبقى على المورّد وإن كلّف مزوّده المعتمد بالعمل، وتنصّ (القسم 13.4، ص 43) على أنه ينبغي أن يتفق مع مزوّده على نموذج حوكمة لحل الأخطاء أثناء الإطلاق وبعده."}},{"@type":"Question","name":"كيف أفحص فاتورتي قبل إرسالها؟","acceptedAnswer":{"@type":"Answer","text":"إن كان عندك ملف الفاتورة بصيغة XML فافحصه في مدقق PINT AE المجاني في امتثالي: يعمل في متصفحك دون رفع الملف ويفحص 218 قاعدة من 302. وهو فحص أولي غير رسمي لا يحل محل مزوّد الخدمة المعتمد ولا وزارة المالية، ونجاحه لا يعني أن الفاتورة مقبولة."}}]}
+</script>
+<meta name="google-site-verification" content="fyD6TpguzHdZdrTBret4iJY0QTGLJTJINWPAkpEWC54">
+</head>
+<body>
+<div class="ribbon" data-nosnippet>نسخة تجريبية قبل الإطلاق.</div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><path d="M6.5 12.5l3.6 3.7L17.5 8"/></svg>امتثالي<small>منصة مستقلة، غير حكومية</small></a>
+    <nav class="nav" aria-label="أقسام الموقع">
+      <a href="/#compare">المزوّدون</a>
+      <a href="/#calc">الموعد والغرامة</a>
+      <a href="/#method">المنهجية</a>
+      <a href="/#guides">الدليل</a>
+      <a href="/#faq">الأسئلة</a>
+    </nav>
+    <a class="btn sm" href="/?src=e-invoice-validation-errors#quote">اطلب عروض الأسعار</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="page-title">
+    <p class="crumb"><a href="/">امتثالي</a> / <a href="/#guides">الدليل</a></p>
+    <h1 id="page-title">فشل التحقق من الفاتورة الإلكترونية في الإمارات: ماذا تعني رسالة الخطأ وكيف تصلحها قبل الإرسال</h1>
+    <p class="lead">إن لم ينجح التحقق من فاتورتك الإلكترونية عند مزوّد خدمة المشتري، فبحسب إرشادات وزارة المالية (الإصدار 2.1، القسم 5.1) يؤكد ذلك إلكترونياً لمزوّدك وللهيئة الاتحادية للضرائب، ولا يبلّغ الهيئة بالبيانات الضريبية لتلك الفاتورة. والإرشادات تسمّي قواعد مواصفة PINT AE «<bdi dir="ltr">validation rules</bdi>»، ولكل قاعدة معرّف مثل <bdi dir="ltr">IBR-132-AE</bdi> ونص رسمي، وكلها في ملفات المواصفة بدرجة «<bdi dir="ltr">fatal</bdi>». أما من يصحّح الفاتورة وفي كم من الوقت فلم نجد له نصاً رسمياً، وتنصّ الإرشادات على أنه ينبغي أن تتفق مع مزوّدك على طريقة حل الأخطاء.</p>
+    <ul class="facts">
+      <li>عند الفشل: <strong>لا يبلّغ مزوّد المشتري الهيئة</strong> بالبيانات الضريبية (القسم 5.1)</li>
+      <li>قواعد الفاتورة في PINT AE 1.0.4: <strong>302، كلها بدرجة fatal</strong></li>
+      <li>مدقّقنا المجاني يفحص <strong>218 قاعدة من 302</strong></li>
+      <li>مهلة التصحيح وإجراؤه: <strong>لم نجد نصاً</strong></li>
+    </ul>
+    <p class="note">ليست استشارة ضريبية ولا قانونية: ننقل نص الإرشادات وقواعد المواصفة كما قرأناها يوم 11 ديسمبر 2026. آخر مراجعة للنص: 11 ديسمبر 2026.</p>
+  </section>
+
+  <section aria-labelledby="s-where">
+    <h2 id="s-where">أين يجري التحقق؟ ومن يخبرك بالنتيجة؟</h2>
+    <p>تصف <a href="https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoicing-Guidelines_En.pdf" rel="noopener">إرشادات الفوترة الإلكترونية</a> (وزارة المالية، الإصدار 2.1) نموذج الأركان الخمسة: الركن 1 المورّد، والركن 2 مزوّده المعتمد، والركن 3 مزوّد المشتري، والركن 4 المشتري، والركن 5 الهيئة الاتحادية للضرائب (قائمة المصطلحات في القسم 3، ص 3 و4). وفي خطوات القسم 5.1 (ص 10 و11) تحقّقان:</p>
+    <div class="panel">
+      <p class="en" lang="en" dir="ltr">“Corner 2 validates the Electronic Invoice data received from Corner 1”</p>
+      <p>وترجمتنا (الخطوة 2): يتحقق مزوّد البائع من بيانات الفاتورة التي تسلّمها من البائع، ثم يحوّلها إلى الفاتورة الإماراتية القياسية بصيغة XML إن تسلّمها بصيغة أخرى.</p>
+      <p class="en" lang="en" dir="ltr">“Upon validating the Electronic Invoice, Corner 3 sends electronic confirmation to Corner 2.”</p>
+      <p>وترجمتنا (الخطوة 5): بعد أن يتحقق مزوّد المشتري من الفاتورة الإلكترونية يرسل تأكيداً إلكترونياً إلى مزوّد البائع.</p>
+    </div>
+    <p>وتعود التأكيدات إليك عبر مزوّدك، بنص الخطوة 10: <bdi dir="ltr">“Corner 2 forwards the electronic confirmations received to Corner 1.”</bdi>، أي يمرّر مزوّد البائع إلى البائع التأكيدات التي تسلّمها. ولم نجد في الإرشادات صيغة لرسالة التأكيد ولا قائمة بما تحتويه.</p>
+  </section>
+
+  <section aria-labelledby="s-tax">
+    <h2 id="s-tax">ماذا يحدث للبيانات الضريبية إن فشل التحقق؟</h2>
+    <p>في الخطوة 7 من القسم 5.1 (ص 10)، إن لم ينجح التحقق من الفاتورة («<bdi dir="ltr">If the validation of the Electronic Invoice was unsuccessful</bdi>»):</p>
+    <div class="panel">
+      <p class="en" lang="en" dir="ltr">“Corner 3 confirms electronically to Corner 2 as well as to Corner 5.”</p>
+      <p class="en" lang="en" dir="ltr">“In this scenario, there will be no reporting of Tax Data to Corner 5 by Corner 3.”</p>
+      <p>وترجمتنا: يؤكد مزوّد المشتري الفشلَ إلكترونياً لمزوّد البائع وللهيئة، ولا يبلّغ مزوّد المشتري الهيئة في هذه الحالة بالبيانات الضريبية.</p>
+    </div>
+    <p>وعند النجاح يبلّغ مزوّد المشتري الهيئة بالبيانات الضريبية (الخطوة 7)، وترسل الهيئة تأكيداً بالإبلاغ الناجح إلى المزوّدين (الخطوتان 8 و9). وتقول الخطوة 4 إن مزوّد البائع يبلّغ الهيئة بالبيانات الضريبية بالتوازي: <bdi dir="ltr">“In parallel, Corner 2 reports Tax Data to Corner 5.”</bdi>. <strong>ولم نجد نصاً</strong> في الإرشادات يقول ماذا يحدث لما أبلغه مزوّد البائع إن فشل التحقق عند مزوّد المشتري، ولا ماذا يحدث إن فشل التحقق عند مزوّد البائع نفسه في الخطوة 2.</p>
+  </section>
+
+  <section aria-labelledby="s-confirm">
+    <h2 id="s-confirm">ما الذي يلزم مزوّدك أن يخبرك به؟</h2>
+    <p>تطلب الإرشادات في خطوة الاختبار (القسم 13.3 (أ)، ص 42) أن تتفق مع مزوّدك على الطريقة التي:</p>
+    <div class="panel">
+      <p class="en" lang="en" dir="ltr">“They will receive confirmation messages regarding the success or failure of the Electronic Invoice exchange and reporting.”</p>
+      <p>وترجمتنا: يتلقون بها رسائل التأكيد بنجاح تبادل الفاتورة الإلكترونية والإبلاغ عنها أو بفشلهما.</p>
+    </div>
+    <p>وتعدّ (القسم 13.3 (ج)، ص 42 و43) مما يُختبر قبل الإطلاق تلقّي رسالة التأكيد من المزوّد بنجاح تبادل الفاتورة أو فشله، وبنجاح إبلاغ البيانات الضريبية أو فشله. وفي ملحق الحفظ (القسم 16.2.4 «<bdi dir="ltr">Transmission Confirmation</bdi>»، ص 50) على المزوّدين المعتمدين أن يُعلموا الأشخاص <bdi dir="ltr">“on an event-driven basis and without undue delay”</bdi>، أي عند كل حدث ودون تأخير لا مبرر له، بأن الفواتير الإلكترونية ووثائق البيانات الضريبية أُرسلت بنجاح إلى الهيئة. وهذا النص عن الإرسال الناجح، ولم نجد مثله عن إبلاغك بالفشل غير ما في القسمين 5.1 و13.3.</p>
+  </section>
+
+  <section aria-labelledby="s-rules">
+    <h2 id="s-rules">القواعد: من أين تأتي رسالة الخطأ؟</h2>
+    <p>مواصفة الفاتورة الإلكترونية الإماراتية «<bdi dir="ltr">PINT AE Billing version 1.0.4</bdi>» في <a href="https://docs.peppol.eu/poac/ae/" rel="noopener">موقع المواصفات</a> فيها مجموعتا قواعد للفاتورة: <a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/PINT-jurisdiction-aligned-rules/" rel="noopener">«<bdi dir="ltr">AE specific PINT rules</bdi>»</a> الخاصة بالإمارات (132 قاعدة) و<a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/PINT-UBL-validation-preprocessed/" rel="noopener">«<bdi dir="ltr">Shared PINT rules</bdi>»</a> المشتركة (170 قاعدة)، ولكل قاعدة معرّف ونص. والإرشادات نفسها تحيل إلى بعضها: إلى <bdi dir="ltr">IBR-177-AE</bdi> في القسم 18.1.1 (ص 55)، وإلى «<bdi dir="ltr">PINT AE validation rules IBR-158-AE and IBR-001-AE</bdi>» في القسم 18.3.5 (ص 59).</p>
+    <p>وفي ملفات Schematron الرسمية داخل <a href="https://docs.peppol.eu/poac/ae/pint-ae/resources.zip" rel="noopener">حزمة الموارد</a> كل القواعد بدرجة <bdi dir="ltr">fatal</bdi>: ‏302 للفاتورة (132 و170)، ومثلها للإشعار الدائن بالمعرّفات نفسها، ولا قاعدة بدرجة <bdi dir="ltr">warning</bdi>. ونص كل قاعدة في الملف يبدأ بمعرّفها بحروف صغيرة بين معقوفين، مثل «<bdi dir="ltr">[ibr-132-ae]-VAT identifier …</bdi>»؛ فإن رأيت هذه الصيغة في رسالة فابحث عن المعرّف في القوائم أدناه أو في صفحتي المواصفة. ولا تقول الإرشادات أي القواعد يطبّقها المزوّد في كل ركن، ولا شكل رسالة الخطأ عنده.</p>
+    <p>اخترنا أدناه 15 قاعدة تمسّ حقولاً يملؤها البائع أو برنامجه: الرقم الضريبي، وحساب الضريبة، والإشعار الدائن، والعملة، ووحدة القياس، والتاريخ. وليست ترتيباً بالشيوع: لم نجد مصدراً رسمياً يرتّب أسباب الفشل بتكرارها. النص الإنجليزي منقول حرفياً من صفحة كل قاعدة، والمعنى والإصلاح بصياغتنا.</p>
+  </section>
+
+  <section aria-labelledby="s-ids">
+    <h2 id="s-ids">الرقم الضريبي ورقم التعريف الضريبي</h2>
+    <div class="panel" id="ibr-132-ae">
+      <h3><a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/ibr-132-ae/" rel="noopener"><bdi dir="ltr">IBR-132-AE</bdi></a>: صيغة الرقم الضريبي TRN</h3>
+      <p class="en" lang="en" dir="ltr">“VAT identifier [IBT-031, IBT-048, IBT-063, BTAE-14] should be TRN [VAT registration number] and must be 15 digits, starting with 1, ending with 03.”</p>
+      <p><strong>معناها:</strong> الرقم الضريبي في الحقول الأربعة التي تسمّيها القاعدة، ومنها رقم البائع الضريبي <bdi dir="ltr">IBT-031</bdi>، يكون رقم التسجيل في ضريبة القيمة المضافة (TRN): 15 رقماً يبدأ بالرقم 1 وينتهي بـ03. وسياقها في ملف Schematron الرسمي رقمُ ضريبة القيمة المضافة لطرف عنوانه في الإمارات (رمز الدولة <bdi dir="ltr">AE</bdi>)، واختبارها أرقام فقط بطول 15.</p>
+      <p><strong>الإصلاح:</strong> انقل الرقم كما في شهادة التسجيل، أرقاماً فقط، وتحقق من رقم عميلك قبل كتابته كما في <a href="/trn-verification">التحقق من الرقم الضريبي TRN أو TIN</a>.</p>
+      <p class="note">مدقّقنا المجاني: <strong>لا يفحصها</strong> (تحتاج الدالتين <bdi dir="ltr">ends-with()</bdi> و<bdi dir="ltr">matches()</bdi> من <bdi dir="ltr">XPath 2.0</bdi>).</p>
+    </div>
+    <div class="panel" id="ibr-148-ae">
+      <h3><a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/ibr-148-ae/" rel="noopener"><bdi dir="ltr">IBR-148-AE</bdi></a>: صيغة رقم التعريف الضريبي TIN</h3>
+      <p class="en" lang="en" dir="ltr">“The Seller VAT registration identifier (IBT-032) should be TIN (tax identification number) and must be 10 numeric digits and should be of the format 1XXXXXXXXX.”</p>
+      <p><strong>معناها:</strong> إن ملأت حقل البائع <bdi dir="ltr">IBT-032</bdi> فقيمته رقم التعريف الضريبي (TIN): عشرة أرقام بصيغة <bdi dir="ltr">1XXXXXXXXX</bdi>. وتقول الإرشادات (القسم 13.2، ص 42): <bdi dir="ltr">“For those Persons already registered with the FTA, the TIN is the first 10 digits of their TRN.”</bdi>، أي أن رقم TIN لمن سجّل لدى الهيئة هو أول عشرة أرقام من رقمه TRN.</p>
+      <p><strong>الإصلاح:</strong> إن ملأت <bdi dir="ltr">IBT-032</bdi> فاجعله رقم TIN من عشرة أرقام، لا رقم TRN كاملاً (15 رقماً). والبائع المسجل في ضريبة القيمة المضافة يضع رقمه TRN في <bdi dir="ltr">IBT-031</bdi> (القسم 18.1.1، ص 55).</p>
+      <p class="note">مدقّقنا المجاني: <strong>لا يفحصها</strong> (تحتاج الدالة <bdi dir="ltr">matches()</bdi> من <bdi dir="ltr">XPath 2.0</bdi>).</p>
+    </div>
+    <div class="panel" id="ibr-177-ae">
+      <h3><a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/ibr-177-ae/" rel="noopener"><bdi dir="ltr">IBR-177-AE</bdi></a>: رقم البائع: أحد الحقلين على الأقل</h3>
+      <p class="en" lang="en" dir="ltr">“Either Seller tax registration identifier (IBT-032) or Seller VAT identifier (IBT-031) MUST be provided”</p>
+      <p><strong>معناها:</strong> لا بد من أحد رقمي البائع: الرقم الضريبي <bdi dir="ltr">IBT-031</bdi> أو رقم التسجيل الضريبي <bdi dir="ltr">IBT-032</bdi>. وفي الإرشادات (القسم 18.1.1، ص 55): <bdi dir="ltr">“Either IBT-031 or IBT-032 shall be provided, as applicable, in accordance with PINT AE rule IBR-177-AE”</bdi>، وفيه أن البائع المسجل في ضريبة القيمة المضافة يملأ <bdi dir="ltr">IBT-031</bdi> برقمه TRN المكوّن من 15 رقماً، وغير المسجل يملأ <bdi dir="ltr">IBT-032</bdi> برقمه TIN المكوّن من 10 أرقام، و<bdi dir="ltr">“A Corporate Tax TRN or any other tax-type-specific TRN shall not be populated in IBT-031.”</bdi>، أي لا يوضع في <bdi dir="ltr">IBT-031</bdi> رقم تسجيل ضريبة الشركات ولا رقم تسجيل ضريبة أخرى. وفي ملف Schematron الرسمي لا يُختبر شرط القاعدة إلا إذا كان رمز نوع المعاملة <bdi dir="ltr">BTAE-02</bdi> بالنمط <bdi dir="ltr">XXXXX1XX</bdi>، وهو بنص القاعدة <bdi dir="ltr">IBR-176-AE</bdi> «<bdi dir="ltr">Disclosed agent billing</bdi>» (فوترة الوكيل المفصَح عنه)؛ أما الإلزام بأحد الحقلين في كل فاتورة فنصه في الإرشادات (القسم 18.1.1).</p>
+      <p><strong>الإصلاح:</strong> املأ الحقل الذي يناسب تسجيلك في ضريبة القيمة المضافة، ولا تتركهما فارغين.</p>
+      <p class="note">مدقّقنا المجاني: <strong>لا يفحصها</strong> (تحتاج الدالة <bdi dir="ltr">matches()</bdi> من <bdi dir="ltr">XPath 2.0</bdi>).</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-vat">
+    <h2 id="s-vat">حساب الضريبة في جدول تفصيلها</h2>
+    <div class="panel" id="aligned-ibrp-s-09">
+      <h3><a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/aligned-ibrp-s-09/" rel="noopener"><bdi dir="ltr">ALIGNED-IBRP-S-09</bdi></a>: ضريبة الفئة الأساسية = المبلغ الخاضع × النسبة</h3>
+      <p class="en" lang="en" dir="ltr">“The VAT category tax amount (ibt-117) in a VAT breakdown (ibg-23) where VAT category code (ibt-118) is "Standard rated" MUST equal the VAT category taxable amount (ibt-116) multiplied by the VAT category rate (ibt-119).”</p>
+      <p><strong>معناها:</strong> في تفصيل الضريبة لكل فئة <bdi dir="ltr">(ibg-23)</bdi>، مبلغ ضريبة فئة «<bdi dir="ltr">Standard rated</bdi>» يساوي المبلغ الخاضع لها مضروباً في نسبتها. وفي ملف Schematron الرسمي يقبل الاختبار فرقاً حتى 0.02 بين مبلغ الضريبة وحاصل الضرب مقرّباً إلى منزلتين عشريتين (الدالة <bdi dir="ltr">u:slack</bdi>).</p>
+      <p><strong>الإصلاح:</strong> راجع في برنامجك مبلغ الضريبة لكل فئة في جدول التفصيل، لا ضريبة كل بند وحده: يجب أن يطابق المبلغ الخاضع للفئة مضروباً في نسبتها.</p>
+      <p class="note">مدقّقنا المجاني: <strong>لا يفحصها</strong> (تحتاج <bdi dir="ltr">xs:decimal()</bdi> والدالة الخاصة <bdi dir="ltr">u:slack</bdi> من <bdi dir="ltr">XPath 2.0</bdi>).</p>
+    </div>
+    <div class="panel" id="aligned-ibrp-z-09">
+      <h3><a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/aligned-ibrp-z-09/" rel="noopener"><bdi dir="ltr">ALIGNED-IBRP-Z-09</bdi></a>: ضريبة الفئة صفرية النسبة صفر</h3>
+      <p class="en" lang="en" dir="ltr">“The VAT category tax amount (ibt-117) in a VAT breakdown (ibg-23) where VAT category code (ibt-118) is "Zero rated" MUST equal 0 (zero).”</p>
+      <p><strong>معناها:</strong> مبلغ ضريبة فئة «<bdi dir="ltr">Zero rated</bdi>» في جدول التفصيل صفر.</p>
+      <p><strong>الإصلاح:</strong> إن ظهر مبلغ ضريبة في هذه الفئة فراجع فئة الضريبة على البنود: بند بنسبة صفرية لا تُحسب عليه ضريبة.</p>
+      <p class="note">مدقّقنا المجاني: <strong>لا يفحصها</strong> (تحتاج <bdi dir="ltr">xs:decimal()</bdi> من <bdi dir="ltr">XPath 2.0</bdi>).</p>
+    </div>
+    <div class="panel" id="aligned-ibrp-e-09">
+      <h3><a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/aligned-ibrp-e-09/" rel="noopener"><bdi dir="ltr">ALIGNED-IBRP-E-09</bdi></a>: ضريبة الفئة المعفاة صفر</h3>
+      <p class="en" lang="en" dir="ltr">“The VAT category tax amount (ibt-117) In a VAT breakdown (ibg-23) where the VAT category code (ibt-118) equals "Exempt from VAT" MUST equal 0 (zero).”</p>
+      <p><strong>معناها:</strong> مبلغ ضريبة فئة «<bdi dir="ltr">Exempt from VAT</bdi>» في جدول التفصيل صفر.</p>
+      <p><strong>الإصلاح:</strong> راجع فئة الضريبة على البنود المعفاة: لا ضريبة عليها.</p>
+      <p class="note">مدقّقنا المجاني: <strong>لا يفحصها</strong> (تحتاج <bdi dir="ltr">xs:decimal()</bdi> من <bdi dir="ltr">XPath 2.0</bdi>).</p>
+    </div>
+    <div class="panel" id="aligned-ibrp-o-09">
+      <h3><a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/aligned-ibrp-o-09/" rel="noopener"><bdi dir="ltr">ALIGNED-IBRP-O-09</bdi></a>: ضريبة الفئة غير الخاضعة صفر</h3>
+      <p class="en" lang="en" dir="ltr">“The VAT category tax amount (ibt-117) in a VAT breakdown (ibg-23) where the VAT category code (ibt-118) is "Not subject to VAT" MUST be 0 (zero).”</p>
+      <p><strong>معناها:</strong> مبلغ ضريبة فئة «<bdi dir="ltr">Not subject to VAT</bdi>» في جدول التفصيل صفر.</p>
+      <p><strong>الإصلاح:</strong> راجع فئة الضريبة على البنود غير الخاضعة. والفئات الضريبية الست ورموزها في <a href="/invoice-types">أنواع الفواتير الإلكترونية</a>.</p>
+      <p class="note">مدقّقنا المجاني: <strong>لا يفحصها</strong> (تحتاج <bdi dir="ltr">xs:decimal()</bdi> من <bdi dir="ltr">XPath 2.0</bdi>).</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-cn">
+    <h2 id="s-cn">الإشعار الدائن</h2>
+    <div class="panel" id="ibr-055-ae">
+      <h3><a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/ibr-055-ae/" rel="noopener"><bdi dir="ltr">IBR-055-AE</bdi></a>: الإحالة إلى الفاتورة السابقة</h3>
+      <p class="en" lang="en" dir="ltr">“Preceding invoice reference (IBG-03) is must when invoice type code (IBT-003) is 381 (Credit note) or 81 (Credit note related to goods or services) except when the [BTAE-03] Credit note reason code is 'VD'.”</p>
+      <p><strong>معناها:</strong> الإشعار الدائن برمز النوع <bdi dir="ltr">381</bdi> أو <bdi dir="ltr">81</bdi> يلزمه مرجع الفاتورة السابقة <bdi dir="ltr">(IBG-03)</bdi>، إلا إذا كان رمز سبب الإشعار <bdi dir="ltr">[BTAE-03]</bdi> هو <bdi dir="ltr">VD</bdi>. واختبارها في ملف Schematron الرسمي أصرم من نصها: مع السبب <bdi dir="ltr">VD</bdi> يفشل إن وُجد المرجع، ومع غيره يفشل إن غاب.</p>
+      <p><strong>الإصلاح:</strong> أضف رقم الفاتورة الأصلية في مرجع الفاتورة السابقة، إلا مع السبب <bdi dir="ltr">VD</bdi> فلا تضعه. والأسباب ورموزها في <a href="/credit-notes">الإشعار الدائن في الفوترة الإلكترونية</a>.</p>
+      <p class="note">مدقّقنا المجاني: <strong>يفحصها</strong>.</p>
+    </div>
+    <div class="panel" id="ibr-158-ae">
+      <h3><a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/ibr-158-ae/" rel="noopener"><bdi dir="ltr">IBR-158-AE</bdi></a>: رمز سبب الإشعار الدائن</h3>
+      <p class="en" lang="en" dir="ltr">“Where the Invoice type code [IBT-003] is 'Credit note', Credit note reason code [BTAE-03] MUST be there .”</p>
+      <p><strong>معناها:</strong> الإشعار الدائن (نوعه «<bdi dir="ltr">Credit note</bdi>») يلزمه رمز سبب <bdi dir="ltr">[BTAE-03]</bdi>.</p>
+      <p><strong>الإصلاح:</strong> اختر سبب الإشعار في برنامجك قبل إصداره.</p>
+      <p class="note">مدقّقنا المجاني: <strong>يفحصها</strong>.</p>
+    </div>
+    <div class="panel" id="ibr-001-ae">
+      <h3><a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/ibr-001-ae/" rel="noopener"><bdi dir="ltr">IBR-001-AE</bdi></a>: رمز السبب من القائمة الرسمية</h3>
+      <p class="en" lang="en" dir="ltr">“Credit note reason code [BTAE-03] value should be from the Reasons for credit note code list.”</p>
+      <p><strong>معناها:</strong> قيمة رمز السبب <bdi dir="ltr">[BTAE-03]</bdi> من قائمة «<bdi dir="ltr">Reasons for credit note</bdi>». وتذكر الإرشادات القاعدتين معاً في حالة إشعار دائن عن مبلغ محتجز (القسم 18.3.5، ص 59): رمز السبب <bdi dir="ltr">“mandatory in accordance with PINT AE validation rules IBR-158-AE and IBR-001-AE”</bdi>.</p>
+      <p><strong>الإصلاح:</strong> استعمل رمزاً من القائمة كما هو، لا وصفاً حراً للسبب.</p>
+      <p class="note">مدقّقنا المجاني: <strong>يفحصها</strong>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-cur">
+    <h2 id="s-cur">العملة</h2>
+    <div class="panel" id="ibr-cl-04">
+      <h3><a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/ibr-cl-04/" rel="noopener"><bdi dir="ltr">IBR-CL-04</bdi></a>: رمز العملة</h3>
+      <p class="en" lang="en" dir="ltr">“Invoice currency code (ibt-005) MUST be coded using ISO code list 4217 alpha-3”</p>
+      <p><strong>معناها:</strong> رمز عملة الفاتورة <bdi dir="ltr">(ibt-005)</bdi> من قائمة ISO 4217 بثلاثة أحرف.</p>
+      <p><strong>الإصلاح:</strong> اكتب رمز العملة بأحرفه الثلاثة كما في القائمة، لا اسمها ولا رمزها المختصر.</p>
+      <p class="note">مدقّقنا المجاني: <strong>يفحصها</strong>.</p>
+    </div>
+    <div class="panel" id="ibr-159-ae">
+      <h3><a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/ibr-159-ae/" rel="noopener"><bdi dir="ltr">IBR-159-AE</bdi></a>: سعر الصرف لغير الدرهم</h3>
+      <p class="en" lang="en" dir="ltr">“Currency exchange rate [BTAE-04] is MUST when then Invoice currency code [IBT-005] is different from 'AED'.”</p>
+      <p><strong>معناها:</strong> إن كانت عملة الفاتورة <bdi dir="ltr">[IBT-005]</bdi> غير الدرهم <bdi dir="ltr">AED</bdi> فيلزم سعر الصرف <bdi dir="ltr">[BTAE-04]</bdi>.</p>
+      <p><strong>الإصلاح:</strong> أضف سعر الصرف لكل فاتورة بعملة أجنبية. وتفصيل الفاتورة بغير الدرهم في <a href="/foreign-currency">الفاتورة الإلكترونية بعملة غير الدرهم</a>.</p>
+      <p class="note">مدقّقنا المجاني: <strong>يفحصها</strong>.</p>
+    </div>
+    <div class="panel" id="ibr-175-ae">
+      <h3><a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/ibr-175-ae/" rel="noopener"><bdi dir="ltr">IBR-175-AE</bdi></a>: المجاميع بالدرهم</h3>
+      <p class="en" lang="en" dir="ltr">“When Invoice currency code [IBT-005] is other than 'AED' and Tax accounting currency [IBT-006] is 'AED', then the value in Invoice total VAT amount in tax accounting currency [IBT-111] and Invoice (or CreditNote) total amount with VAT in AED [BTAE-20] MUST be present.”</p>
+      <p><strong>معناها:</strong> إن كانت عملة الفاتورة غير الدرهم وعملة المحاسبة الضريبية <bdi dir="ltr">[IBT-006]</bdi> الدرهم، فيلزم مجموع الضريبة بعملة المحاسبة الضريبية <bdi dir="ltr">[IBT-111]</bdi> ومجموع الفاتورة مع الضريبة بالدرهم <bdi dir="ltr">[BTAE-20]</bdi>.</p>
+      <p><strong>الإصلاح:</strong> تأكد أن برنامجك يكتب المجموعين بالدرهم في الفاتورة بالعملة الأجنبية، لا مجموعها بعملتها وحده.</p>
+      <p class="note">مدقّقنا المجاني: <strong>يفحصها</strong>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-unit">
+    <h2 id="s-unit">وحدة القياس والتاريخ</h2>
+    <div class="panel" id="ibr-cl-23">
+      <h3><a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/ibr-cl-23/" rel="noopener"><bdi dir="ltr">IBR-CL-23</bdi></a>: رمز وحدة القياس</h3>
+      <p class="en" lang="en" dir="ltr">“Unit code (ibt-130), (ibt-150) MUST be coded according to the UN/ECE Recommendation 20 with Rec 21 extension”</p>
+      <p><strong>معناها:</strong> رمز وحدة القياس في الحقلين <bdi dir="ltr">(ibt-130)</bdi> و<bdi dir="ltr">(ibt-150)</bdi> من قائمة توصية الأمم المتحدة رقم 20 مع امتدادها رقم 21.</p>
+      <p><strong>الإصلاح:</strong> استعمل رمز الوحدة من القائمة الرسمية، لا اختصاراً من عندك.</p>
+      <p class="note">مدقّقنا المجاني: <strong>يفحصها</strong>.</p>
+    </div>
+    <div class="panel" id="ibr-141-ae">
+      <h3><a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/ibr-141-ae/" rel="noopener"><bdi dir="ltr">IBR-141-AE</bdi></a>: تاريخ التوريد الضريبي قبل تاريخ الإصدار</h3>
+      <p class="en" lang="en" dir="ltr">“When, VAT point date [IBT-007] is present, it should be before the Invoice issue date [IBT-002].”</p>
+      <p><strong>معناها:</strong> إن ذكرت «<bdi dir="ltr">VAT point date</bdi>» <bdi dir="ltr">[IBT-007]</bdi> فيجب أن يكون قبل تاريخ إصدار الفاتورة <bdi dir="ltr">[IBT-002]</bdi>. وفي ملف Schematron الرسمي الاختبار «أصغر من» (<bdi dir="ltr">&lt;</bdi>)، فلا يقبل التاريخ نفسه.</p>
+      <p><strong>الإصلاح:</strong> راجع التاريخين، أو اترك الحقل الاختياري فارغاً إن لم يلزمك.</p>
+      <p class="note">مدقّقنا المجاني: <strong>لا يفحصها</strong> (مقارنة ترتيب بين تاريخين نصّيين).</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-check">
+    <h2 id="s-check">كيف تفحص ملفك قبل الإرسال؟</h2>
+    <p>إن كان عندك ملف الفاتورة بصيغة XML (UBL) فافحصه في <a href="/pint-ae-validator">مدقق PINT AE المجاني</a>: يعمل في متصفحك دون رفع الملف، ويفحص 218 قاعدة من 302، ويسرد القواعد الـ84 التي لا يفحصها وسبب كلٍّ منها. ومن القواعد أعلاه لا يفحص: <bdi dir="ltr">IBR-132-AE</bdi>، و<bdi dir="ltr">IBR-148-AE</bdi>، و<bdi dir="ltr">IBR-177-AE</bdi>، و<bdi dir="ltr">ALIGNED-IBRP-S-09</bdi>، و<bdi dir="ltr">ALIGNED-IBRP-Z-09</bdi>، و<bdi dir="ltr">ALIGNED-IBRP-E-09</bdi>، و<bdi dir="ltr">ALIGNED-IBRP-O-09</bdi>، و<bdi dir="ltr">IBR-141-AE</bdi>.</p>
+    <p>وهو فحص أولي غير رسمي: لا يحل محل مزوّد الخدمة المعتمد ولا وزارة المالية، ولا يفحص بنية الملف بمخطط UBL (XSD)، ونجاحه لا يعني أن الفاتورة مقبولة. والحقول الإلزامية للفاتورة في <a href="/mandatory-fields">الحقول الإلزامية للفاتورة الإلكترونية</a>.</p>
+  </section>
+
+  <section aria-labelledby="s-fix">
+    <h2 id="s-fix">من يصحّح الفاتورة؟ وفي كم من الوقت؟</h2>
+    <p>في جدول المسؤوليات العامة (القسم 5.2، ص 11) نشاط «<bdi dir="ltr">Exchange and reporting of Electronic Invoices including receiving confirmation messages</bdi>» على المورّد، وعلى المشتري في الفاتورة الذاتية وحدها، لا على المزوّد. وفي الحاشية أن المزوّدين يتولّون هذه الأعمال عملياً بتكليف من المورّدين <bdi dir="ltr">“although the compliance obligation remains with the supplier (or buyer in the case of self-billed invoices)”</bdi>، أي أن الالتزام يبقى على المورّد (أو المشتري في الفاتورة الذاتية).</p>
+    <p>وتنصّ الإرشادات (القسم 13.4 (أ)، ص 43) على أنه ينبغي قبل الإطلاق أن تضع مع مزوّدك نموذج حوكمة («<bdi dir="ltr">should establish</bdi>»): <bdi dir="ltr">“establish a governance model with the ASP on how to resolve errors that may arise during and after the go-live”</bdi>، أي طريقة متفق عليها لحل الأخطاء أثناء الإطلاق وبعده. ومثله في الخطوة 4 من مخطط الاستعداد (القسم 9، ص 23): <bdi dir="ltr">“Agree roles and responsibilities with ASP for invoice transmission oversight and error resolution.”</bdi>، وفي قائمة التحقق (القسم 14، ص 45).</p>
+    <p><strong>لم نجد نصاً</strong> في الإرشادات (الإصدار 2.1) يحدد إجراء تصحيح الفاتورة التي فشل التحقق منها، ولا مهلة لإعادة إرسالها، ولا يقول هل تُعدّ صادرة قبل نجاح التحقق. والمهلة النظامية لإصدار الفاتورة نفسها في <a href="/invoice-issue-deadline">مهلة إصدار الفاتورة الإلكترونية</a>، ولا نقول إنها تنطبق على إعادة الإرسال أو لا تنطبق.</p>
+    <p>وتقول الإرشادات عن العقوبات (القسم 11.2، ص 34): <bdi dir="ltr">“Specific penalties may apply for failing to meet Electronic Invoice compliance obligations.”</bdi>، أي قد تُطبَّق عقوبات محددة عند الإخلال بالتزامات الفوترة الإلكترونية. ولا نقول في هذه الصفحة هل يترتب على فشل التحقق غرامة؛ ما يقوله قرار المخالفات في <a href="/penalties">غرامات الفوترة الإلكترونية</a> و<a href="/tax-invoice-penalty">غرامة عدم إصدار الفاتورة الضريبية</a>.</p>
+  </section>
+
+  <section aria-labelledby="s-mls">
+    <h2 id="s-mls">مصطلحات من خارج الإرشادات: MLS وAB وAP وRE</h2>
+    <p>لا ترد في إرشادات وزارة المالية (الإصدار 2.1) عبارة «<bdi dir="ltr">MLS</bdi>» ولا «<bdi dir="ltr">Message Level Status</bdi>» ولا كلمة «<bdi dir="ltr">reject</bdi>» ولا «<bdi dir="ltr">resubmit</bdi>»: بحثنا في نصها الكامل (59 صفحة). فإن وصلتك من مزوّدك رسالة بهذه المصطلحات أو برموز مثل <bdi dir="ltr">AB</bdi> و<bdi dir="ltr">AP</bdi> و<bdi dir="ltr">RE</bdi> فاسأله عن معنى كلٍّ منها في نظامه وماذا يطلب منك عندها.</p>
+  </section>
+
+  <section aria-labelledby="s-ask">
+    <h2 id="s-ask">ماذا تسأل مزوّدك؟</h2>
+    <ul class="bul">
+      <li>كيف تصلني رسالة فشل التحقق، ومتى؟ وهل تذكر معرّف القاعدة الرسمي (مثل <bdi dir="ltr">IBR-132-AE</bdi>) ونصها؟</li>
+      <li>هل تتحقق من الفاتورة قبل إرسالها إلى مزوّد المشتري (الخطوة 2)، وهل تخبرني بالفشل عندها؟</li>
+      <li>من يصحّح الفاتورة ويعيد إرسالها، وفي كم من الوقت؟ وهل يُحتسب الإرسال الثاني بسعر إضافي؟</li>
+      <li>كيف أعرف أن الهيئة تسلّمت البيانات الضريبية (الخطوات 8 و9 و10)؟</li>
+      <li>ما نموذج الحوكمة لحل الأخطاء الذي تقترحه (القسم 13.4)؟ ومعايير اختيار المزوّد كلها في <a href="/choose-provider">كيف أختار مزوّد الفوترة الإلكترونية؟</a></li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="cta-title">
+    <h2 id="cta-title">قارن عروض المزوّدين قبل موعدك</h2>
+    <p>أدخل بيانات منشأتك مرة واحدة، فنحفظ طلبك ونتواصل معك عند بدء الإحالة، قبل إرساله إلى ما يصل إلى ثلاثة مزوّدين معتمدين يقدّم كلٌّ منهم عرضه لك مباشرة. الخدمة مجانية لك ودون التزام.</p>
+    <div class="cta-row">
+      <a class="btn" href="/?src=e-invoice-validation-errors#quote">اطلب 3 عروض من مزوّدين معتمدين</a>
+      <a class="btn ghost" href="/pint-ae-validator">افحص ملف فاتورتك بمدقق PINT AE</a>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="s-faq">
+    <h2 id="s-faq">أسئلة شائعة</h2>
+    <div class="qa">
+      <div>
+        <h3>ماذا يحدث إن فشل التحقق من فاتورتي الإلكترونية في الإمارات؟</h3>
+        <p>بحسب إرشادات وزارة المالية (الإصدار 2.1، القسم 5.1، الخطوة 7)، إن لم ينجح التحقق من الفاتورة عند مزوّد المشتري يؤكد ذلك إلكترونياً لمزوّد البائع وللهيئة الاتحادية للضرائب، ولا يبلّغ الهيئة بالبيانات الضريبية لتلك الفاتورة. ويمرّر مزوّد البائع التأكيدات التي يتسلّمها إلى البائع (الخطوة 10).</p>
+      </div>
+      <div>
+        <h3>ما معنى رسالة الخطأ IBR-132-AE؟</h3>
+        <p>قاعدة في مواصفة PINT AE نصها: «VAT identifier [IBT-031, IBT-048, IBT-063, BTAE-14] should be TRN [VAT registration number] and must be 15 digits, starting with 1, ending with 03.»، أي أن الرقم الضريبي في هذه الحقول يكون رقم التسجيل في ضريبة القيمة المضافة من 15 رقماً يبدأ بالرقم 1 وينتهي بـ03. ودرجتها في ملف Schematron الرسمي fatal.</p>
+      </div>
+      <div>
+        <h3>هل في قواعد PINT AE تحذيرات فقط؟</h3>
+        <p>لا. في ملفات Schematron الرسمية للإصدار 1.0.4 كل القواعد بدرجة fatal: 302 قاعدة للفاتورة (132 خاصة بالإمارات و170 مشتركة)، ومثلها للإشعار الدائن بالمعرّفات نفسها، ولا قاعدة بدرجة warning. ولا تقول إرشادات وزارة المالية أي القواعد يطبّقها المزوّد في كل ركن.</p>
+      </div>
+      <div>
+        <h3>من يصحّح الفاتورة التي فشل التحقق منها، وفي كم من الوقت؟</h3>
+        <p>لم نجد في إرشادات وزارة المالية (الإصدار 2.1) نصاً يحدد إجراء التصحيح ولا مهلته. وتقول الإرشادات (القسم 5.2، ص 11) إن الالتزام يبقى على المورّد وإن كلّف مزوّده المعتمد بالعمل، وتنصّ (القسم 13.4، ص 43) على أنه ينبغي أن يتفق مع مزوّده على نموذج حوكمة لحل الأخطاء أثناء الإطلاق وبعده.</p>
+      </div>
+      <div>
+        <h3>كيف أفحص فاتورتي قبل إرسالها؟</h3>
+        <p>إن كان عندك ملف الفاتورة بصيغة XML فافحصه في مدقق PINT AE المجاني في امتثالي: يعمل في متصفحك دون رفع الملف ويفحص 218 قاعدة من 302. وهو فحص أولي غير رسمي لا يحل محل مزوّد الخدمة المعتمد ولا وزارة المالية، ونجاحه لا يعني أن الفاتورة مقبولة.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="more-title">
+    <h2 id="more-title">اقرأ أيضاً</h2>
+    <ul class="more">
+      <li><a href="/pint-ae-validator"><b>مدقق PINT AE المجاني</b><span>افحص ملف الفاتورة XML في متصفحك: رقم كل قاعدة مخالفة ونصها</span></a></li>
+      <li><a href="/credit-notes"><b>الإشعار الدائن</b><span>الأسباب ورمزا 381 و81، والإحالة إلى الفاتورة الأصلية</span></a></li>
+      <li><a href="/mandatory-fields"><b>الحقول الإلزامية للفاتورة الإلكترونية</b><span>ما يجب أن تحمله الفاتورة الضريبية والتجارية</span></a></li>
+      <li><a href="/foreign-currency"><b>الفاتورة بعملة غير الدرهم</b><span>سعر الصرف والمجاميع بالدرهم</span></a></li>
+      <li><a href="/system-failure"><b>تعطل نظام الفوترة الإلكترونية</b><span>إن تعطل نظامك أو نظام مزوّدك</span></a></li>
+      <li><a href="/invoice-issue-deadline"><b>مهلة إصدار الفاتورة الإلكترونية</b><span>14 يوماً أم 14 يوم عمل؟ ومن أي تاريخ تبدأ؟</span></a></li>
+      <li><a href="/penalties"><b>الغرامات</b><span>ما يقوله قرار المخالفات</span></a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p class="note">امتثالي منصة مستقلة غير حكومية. لا تتبع وزارة المالية ولا الهيئة الاتحادية للضرائب، وليست مزوّد خدمة معتمداً. المعلومات هنا إرشادية وليست استشارة ضريبية، فتحقق دائماً من المصدر الرسمي.</p>
+    <p class="note">بعض المزوّدين قد يدفع لنا عمولة إذا تعاقدت معه، ولا تدفع أنت شيئاً زائداً. <a href="/#privacy">الخصوصية</a></p>
+    <h2>المصادر</h2>
+    <ul class="links">
+      <li><a href="https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoicing-Guidelines_En.pdf" rel="noopener">إرشادات الفوترة الإلكترونية في الإمارات (UAE Electronic Invoicing Guidelines)، الإصدار 2.1، وزارة المالية (بالإنجليزية)</a>: القسم 3 (ص 3 و4)، والقسمان 5.1 و5.2 (ص 10 و11)، والقسم 9 (ص 23)، والقسم 11.2 (ص 34)، والأقسام 13.2 و13.3 و13.4 (ص 42 و43)، والقسم 14 (ص 45)، والقسم 16.2.4 (ص 50)، والقسم 18.1.1 (ص 54 و55)، والقسم 18.3.5 (ص 59)</li>
+      <li><a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/PINT-jurisdiction-aligned-rules/" rel="noopener">AE specific PINT rules، مواصفة PINT AE Billing 1.0.4 (بالإنجليزية)</a>: 132 قاعدة، ومنها نصوص القواعد الخاصة بالإمارات أعلاه</li>
+      <li><a href="https://docs.peppol.eu/poac/ae/pint-ae/trn-invoice/rule/PINT-UBL-validation-preprocessed/" rel="noopener">Shared PINT rules، مواصفة PINT AE Billing 1.0.4 (بالإنجليزية)</a>: 170 قاعدة، ومنها <bdi dir="ltr">IBR-CL-04</bdi> و<bdi dir="ltr">IBR-CL-23</bdi></li>
+      <li><a href="https://docs.peppol.eu/poac/ae/pint-ae/resources.zip" rel="noopener">حزمة موارد PINT AE (resources.zip)</a>: ملفات Schematron الأربعة للفاتورة والإشعار الدائن، ومنها درجة كل قاعدة</li>
+      <li><a href="https://docs.peppol.eu/poac/ae/" rel="noopener">مواصفات المستندات الإلكترونية في الإمارات</a>: PINT AE Billing وSelf-Billing ووثيقة البيانات الضريبية، الإصدار 1.0.4</li>
+    </ul>
+    <p class="note">قرأنا المصادر كلها يوم 11 ديسمبر 2026. ولم نقرأ لهذه الصفحة: قرار مجلس الوزراء رقم 173 لسنة 2026 (الغرامات)، ولا مواصفة Peppol لرسائل الحالة، ولا رسائل الفشل الفعلية عند أي مزوّد.</p>
+  </footer>
+</main>
+</body>
+</html>
