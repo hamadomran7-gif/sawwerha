@@ -30,7 +30,7 @@
   <url><loc>https://emtithali.com/mandatory-fields</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://emtithali.com/exports</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://emtithali.com/foreign-currency</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://emtithali.com/proforma-invoice</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://emtithali.com/proforma-invoice</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://emtithali.com/receive-e-invoices</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://emtithali.com/reverse-charge</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://emtithali.com/government-suppliers</loc><lastmod>2026-11-26</lastmod></url>
@@ -52,7 +52,7 @@
   <url><loc>https://emtithali.com/deemed-supply</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://emtithali.com/precious-metals-reverse-charge</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://emtithali.com/peppol-id</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://emtithali.com/pint-ae-validator</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://emtithali.com/pint-ae-validator</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://emtithali.com/providers</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://emtithali.com/providers/abcore</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://emtithali.com/providers/advintek</loc><lastmod>2026-12-02</lastmod></url>
@@ -145,8 +145,8 @@
   <url><loc>https://emtithali.com/providers/young-global</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://emtithali.com/providers/zennovate</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://emtithali.com/providers/zoho</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://emtithali.com/credit-notes</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://emtithali.com/invoice-types</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://emtithali.com/credit-notes</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://emtithali.com/invoice-types</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://emtithali.com/e-invoice-retention</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://emtithali.com/system-failure</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://emtithali.com/invoice-issue-deadline</loc><lastmod>2026-12-10</lastmod></url>
@@ -155,8 +155,9 @@
   <url><loc>https://emtithali.com/trn-verification</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://emtithali.com/branches</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://emtithali.com/revenue-threshold</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://emtithali.com/e-invoice-validation-errors</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://emtithali.com/e-invoice-validation-errors</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://emtithali.com/unit-codes</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://emtithali.com/debit-note</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://emtithali.com/contractors</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://emtithali.com/sa</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://emtithali.com/sa/readiness-check</loc><lastmod>2026-11-18</lastmod></url>
