@@ -27,7 +27,7 @@ from comfy import ComfyClient
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent  # C:\\Sawwerha
 IS_WINDOWS = os.name == "nt"
-AGENT_VERSION = "2026.11.25-9"
+AGENT_VERSION = "2026.12.13-10"
 DEFAULT_REPO = "hamadomran7-gif/sawwerha"
 LIGHTNING_LORA = "Qwen-Image-Edit-Lightning-8steps-V1.0-bf16.safetensors"
 LIGHTNING_URL = "https://huggingface.co/lightx2v/Qwen-Image-Lightning/resolve/main/" + LIGHTNING_LORA

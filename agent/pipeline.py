@@ -5,7 +5,7 @@ import os
 import random
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageStat
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageStat
 
 HERE = Path(__file__).resolve().parent
 PROMPTS = json.loads((HERE / "prompts.json").read_text(encoding="utf-8-sig"))
@@ -121,10 +121,33 @@ def scene_prompt(category: str, variant: int, revision_note: str | None = None) 
     return f"{base}{extra} {PROMPTS['keep']}"
 
 
+def enclosed_holes(alpha: Image.Image, thresh: int = 8):
+    """فتحات القطعة: البكسلات الشفافة التي لا تتصل بحافة اللوحة (داخل الخاتم أو السوار أو مقبض الحقيبة).
+    يعيد قناع L بقيمة 255 في الفتحات، أو None إن لم تكن فيها فتحات.
+    في العيّنة W12 (خاتم مفرّغ، 11 ديسمبر 2026) كانت الفتحة شفافة فدخلت قناع التوليد (LoadImage يجعل القناع 1 − alpha)،
+    فرسم النموذج فيها خاتماً ثانياً في المشاهد الأربعة (docs/03)."""
+    solid = alpha.point(lambda a: 0 if a <= thresh else 255)
+    box = solid.getbbox()
+    if box is None:
+        return None
+    # يكفي إطار القطعة بحاشية شفافة بكسلاً واحداً: كل ما خارج الإطار شفاف متصل بالحافة (والملء بلغة Python أبطأ على اللوحة كلها)
+    x0, y0, x1, y1 = box
+    pad = Image.new("L", (x1 - x0 + 2, y1 - y0 + 2), 255)
+    pad.paste(ImageChops.invert(solid.crop(box)), (1, 1))
+    ImageDraw.floodfill(pad, (0, 0), 0)  # الشفاف المتصل بالحاشية يصير 0، فلا يبقى 255 إلا في الفتحات
+    inner = pad.crop((1, 1, x1 - x0 + 1, y1 - y0 + 1))
+    if inner.getbbox() is None:
+        return None
+    holes = Image.new("L", alpha.size, 0)
+    holes.paste(inner, (x0, y0))
+    return holes
+
+
 def placement(cut: Image.Image, canvas: int = 1024, height_frac: float = 0.58, width_frac: float = 0.62, bottom: float = 0.14, grey: int = 128,
               wide_width_frac: float = 0.88, wide_bottom: float = 0.20):
     """يضع المنتج الحقيقي أسفل منتصف لوحة رمادية محايدة.
-    يعيد (png_rgba للنموذج: RGB = المنتج فوق الرمادي، alpha = المنتج) و(طبقة المنتج RGBA بالحجم نفسه).
+    يعيد (png_rgba للنموذج: RGB = المنتج فوق الرمادي، alpha = المنتج وفتحاته) و(طبقة المنتج RGBA بالحجم نفسه).
+    فتحات القطعة (enclosed_holes) معتمة رمادية في صورة النموذج فتخرج من قناع التوليد، وتملؤها fill_holes بعد التوليد.
     القطعة العريضة (يحدّها العرض لا الارتفاع، كالخاتم والسوار) تُكبَّر إلى wide_width_frac من عرض اللوحة بهامش سفلي wide_bottom:
     في الطلب التجريبي 8 (خاتم، 29 نوفمبر 2026) رسم النموذج خاتماً ثانياً خلف الخاتم المقفل في 3 مشاهد من 4 والخاتم بعرض 62%،
     وبعرض 88% وهامش 20% لم يرسمه في مشهدي المخمل والرخام بالبذور والبرومبت أنفسها (docs/03)."""
@@ -142,8 +165,82 @@ def placement(cut: Image.Image, canvas: int = 1024, height_frac: float = 0.58, w
     rgb = Image.new("RGB", (canvas, canvas), (grey, grey, grey))
     rgb.paste(prod, (x, y), prod)
     png = rgb.copy()
-    png.putalpha(layer.getchannel("A"))
+    alpha = layer.getchannel("A")
+    holes = enclosed_holes(alpha)
+    png.putalpha(ImageChops.lighter(alpha, holes) if holes else alpha)
     return png, layer
+
+
+def _grow(mask: Image.Image, px: int) -> Image.Image:
+    for _ in range(px):
+        mask = mask.filter(ImageFilter.MaxFilter(3))
+    return mask
+
+
+def _fill_pyramid(rgb: Image.Image, known: Image.Image, horizontal: bool = False):
+    """هرم دفع وسحب يملأ المجهول (known = 0) من متوسطات المعروف حوله. المستويات بقيم مضروبة في alpha ("RGBa")، والسحب بلا قسمة
+    (المعروف فوق المكبَّر من المستوى الأعلى)، والقسمة مرة واحدة في أعلى الهرم بمتوسطات عشرية من الدقة الكاملة، فلا يتضخم خطأ
+    التقريب حيث المعروف قليل. horizontal: من الصف نفسه وحده. يعيد (المملوء RGB، وقناع L بقيمة 255 حيث وُجد معروف يُملأ منه)."""
+    base = rgb.convert("RGBA")
+    base.putalpha(known)
+    pre = base.convert("RGBa")
+    levels = [pre]
+    while levels[-1].getchannel(3).getextrema()[0] < 255 and (levels[-1].width > 1 or (not horizontal and levels[-1].height > 1)):
+        w, h = levels[-1].size
+        levels.append(levels[-1].resize((max(1, (w + 1) // 2), h if horizontal else max(1, (h + 1) // 2)), Image.BOX))
+    size = levels[-1].size
+    means = [band.convert("F").resize(size, Image.BOX).load() for band in pre.split()]
+    filled = Image.new("RGB", size, (128, 128, 128))
+    covered = Image.new("L", size, 0)
+    dst, cov = filled.load(), covered.load()
+    for y in range(size[1]):
+        for x in range(size[0]):
+            a = means[3][x, y]
+            if a > 0.5:
+                dst[x, y] = tuple(min(255, int(means[i][x, y] * 255 / a + 0.5)) for i in range(3))
+                cov[x, y] = 255
+    for lev in reversed(levels[:-1]):
+        r, g, b, a = lev.split()
+        rest = ImageChops.invert(a)
+        up = filled.resize(lev.size, Image.BILINEAR)
+        filled = ImageChops.add(Image.merge("RGB", (r, g, b)), ImageChops.multiply(up, Image.merge("RGB", (rest, rest, rest))))
+    return filled, covered.resize(rgb.size, Image.NEAREST)
+
+
+def _push_pull_fill(rgb: Image.Image, known: Image.Image) -> Image.Image:
+    """ملء ناعم ثنائي الأبعاد يتصل بما حوله."""
+    return _fill_pyramid(rgb, known)[0]
+
+
+def _row_fill(rgb: Image.Image, known: Image.Image, smooth: int = 4) -> Image.Image:
+    """ملء من المعروف في الصف نفسه وحده، ثم تليين عمودي خفيف: طبقات مشهد المنتج أفقية في الغالب (سطح وخلفه جدار أو خضرة)،
+    فتمتد في الفتحة كما تمتد خلف القطعة. والصف الذي لا معروف فيه يُملأ ثنائياً."""
+    filled, covered = _fill_pyramid(rgb, known, horizontal=True)
+    w, h = rgb.size
+    if smooth > 1:
+        filled = filled.resize((w, max(1, h // smooth)), Image.BOX).resize((w, h), Image.BILINEAR)
+    if covered.getextrema()[0] == 0:
+        filled = Image.composite(filled, _push_pull_fill(rgb, known), covered)
+    return filled
+
+
+def fill_holes(generated: Image.Image, layer: Image.Image, grow: int = 3, margin: int = 8) -> Image.Image:
+    """يملأ فتحات القطعة من خلفية المشهد المولَّد حولها، لا من القطعة: تُحجب القطعة وفتحاتها معاً (وحافة margin بكسلات)
+    ثم تُملأ من المعروف في كل صف (_row_fill)، ويُستبدل الناتج في الفتحات وحدها (مع grow بكسلات داخل القطعة تغطيها restore_product).
+    بُني على العيّنة W12 على الكرت (11 و13 ديسمبر 2026، docs/03): الفتحة المعتمة لم يرسم فيها النموذج نسخة ثانية في المشاهد
+    الأربعة بالبذور التي رسمتها، والملء والخاتم ظاهر سحب لونه الذهبي إلى الفتحة؛ وفي مشهد الحجر البيج خلط الملء ثنائي الأبعاد
+    خضرة الخلفية ببيج الحجر فخرج بنياً معتماً، والملء بالصف أظهر الحجر وحافته والخضرة خلفها. القطعة بلا فتحات تعود كما هي."""
+    out = generated.convert("RGB")
+    if out.size != layer.size:
+        out = out.resize(layer.size, Image.LANCZOS)
+    alpha = layer.getchannel("A")
+    holes = enclosed_holes(alpha)
+    if holes is None:
+        return out
+    piece = ImageChops.lighter(alpha.point(lambda a: 255 if a > 8 else 0), holes)
+    filled = _row_fill(out, ImageChops.invert(_grow(piece, margin)))
+    out.paste(filled, (0, 0), ImageChops.multiply(_grow(holes, grow), piece))
+    return out
 
 
 def restore_product(generated: Image.Image, layer: Image.Image) -> Image.Image:
@@ -172,7 +269,7 @@ def edit_scene(comfy, cut: Image.Image, category: str, variant: int, size: int, 
     raw = raw.replace("{{IMAGE}}", name).replace("{{PROMPT}}", json.dumps(scene_prompt(category, variant, revision_note))[1:-1])
     raw = raw.replace("{{NEGATIVE}}", PROMPTS["negative"]).replace("\"{{SEED}}\"", str(seed)).replace("\"{{STEPS}}\"", str(steps)).replace("{{PREFIX}}", prefix)
     images = comfy.run(json.loads(raw))
-    img = restore_product(Image.open(io.BytesIO(images[0])), layer)
+    img = restore_product(fill_holes(Image.open(io.BytesIO(images[0])), layer), layer)
     if img.width != size:
         img = img.resize((size, int(img.height * size / img.width)), Image.LANCZOS)
     return img
