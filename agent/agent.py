@@ -27,7 +27,7 @@ from comfy import ComfyClient
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent  # C:\\Sawwerha
 IS_WINDOWS = os.name == "nt"
-AGENT_VERSION = "2026.12.13-10"
+AGENT_VERSION = "2026.12.16-11"
 DEFAULT_REPO = "hamadomran7-gif/sawwerha"
 LIGHTNING_LORA = "Qwen-Image-Edit-Lightning-8steps-V1.0-bf16.safetensors"
 LIGHTNING_URL = "https://huggingface.co/lightx2v/Qwen-Image-Lightning/resolve/main/" + LIGHTNING_LORA
@@ -488,6 +488,7 @@ def produce(job: dict, cfg: dict, worker: Worker, comfy) -> list:
             outputs.append(pipeline.save_jpeg(noon, str(work / f"p{idx}_white_noon.jpg")))
 
         # 2) المشاهد
+        tagged = {}
         n_scenes = per_product - len(outputs)
         seed_base = random.randint(1, 10**9)
         for v in range(n_scenes):
@@ -512,14 +513,20 @@ def produce(job: dict, cfg: dict, worker: Worker, comfy) -> list:
                 if conn_errors >= 3:
                     # لا نسلّم مشاهد بديلة ضعيفة لأن ComfyUI متوقف: يعود الطلب للطابور
                     raise RuntimeError("ComfyUI unavailable — job requeued")
+            # المشهد الذي ولّد النموذج خلفيته يُوسَم TrainedAlgorithmicMedia كما تطلب Google Merchant Center،
+            # والبديل المتدرّج بلا نموذج توليدي بلا وسم. التراجع: "iptc_ai_tag": false في config.json.
+            source = pipeline.AI_DIGITAL_SOURCE if scene is not None and cfg.get("iptc_ai_tag", True) else None
             if scene is None:
                 scene = pipeline.composite_scene(cut, life_size, seed)
-            outputs.append(pipeline.save_jpeg(scene, str(work / f"p{idx}_life_{v + 1}.jpg")))
+            path = pipeline.save_jpeg(scene, str(work / f"p{idx}_life_{v + 1}.jpg"), digital_source=source)
+            outputs.append(path)
+            if source:
+                tagged[path] = source
 
-        # 3) علامة مائية للعينات المجانية فقط
+        # 3) علامة مائية للعينات المجانية فقط (ويبقى الوسم في المشهد الموسوم)
         if is_sample and cfg.get("watermark_samples", True):
             for p in outputs:
-                pipeline.save_jpeg(pipeline.watermark(Image.open(p), cfg.get("watermark_text", "Sawwerha")), p)
+                pipeline.save_jpeg(pipeline.watermark(Image.open(p), cfg.get("watermark_text", "Sawwerha")), p, digital_source=tagged.get(p))
 
         for p in outputs:
             keys.append(worker.upload(job["id"], Path(p).name, Path(p)))

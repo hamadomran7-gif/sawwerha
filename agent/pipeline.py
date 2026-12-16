@@ -303,7 +303,72 @@ def watermark(img: Image.Image, text: str) -> Image.Image:
     return out.convert("RGB")
 
 
-def save_jpeg(img: Image.Image, path: str, quality: int = 92) -> str:
+# ---------------------------------------------------------------- وسم الذكاء الاصطناعي (IPTC)
+# صفحة «AI-generated content» في مركز مساعدة Google Merchant Center (قُرئت 15 ديسمبر 2026، البند 168):
+# «All images created using generative AI must contain meta data indicating that the image was AI-generated
+# by using the IPTC DigitalSourceType TrainedAlgorithmicMedia metadata tag.»
+# فالمشهد الذي يولّد النموذج خلفيته يُحفظ بهذا الوسم في XMP، والصورة البيضاء (قصّ المنتج الحقيقي) والمشهد
+# البديل المتدرّج (composite_scene، بلا نموذج توليدي) بلا وسم. القيمة رابط مفردات IPTC الرسمي.
+AI_DIGITAL_SOURCE = "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+XMP_HEADER = b"http://ns.adobe.com/xap/1.0/\x00"
+
+
+def xmp_packet(digital_source: str) -> bytes:
+    """حزمة XMP صغيرة فيها Iptc4xmpExt:DigitalSourceType وحدها."""
+    return (
+        '<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>'
+        '<x:xmpmeta xmlns:x="adobe:ns:meta/">'
+        '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
+        '<rdf:Description rdf:about="" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/" '
+        f'Iptc4xmpExt:DigitalSourceType="{digital_source}"/>'
+        '</rdf:RDF></x:xmpmeta><?xpacket end="w"?>'
+    ).encode("utf-8")
+
+
+def with_xmp(jpeg: bytes, packet: bytes) -> bytes:
+    """يضع مقطع APP1 للـXMP بعد SOI ومقطع JFIF ‏(APP0)، ويحذف أي XMP سابق. الصورة نفسها لا تتغير."""
+    if jpeg[:2] != b"\xff\xd8":
+        raise ValueError("not a JPEG")
+    payload = XMP_HEADER + packet
+    if len(payload) + 2 > 0xFFFF:
+        raise ValueError("XMP packet too large")
+    app0, others, pos = [], [], 2
+    while pos + 4 <= len(jpeg) and jpeg[pos] == 0xFF and (0xE0 <= jpeg[pos + 1] <= 0xEF or jpeg[pos + 1] == 0xFE):
+        n = int.from_bytes(jpeg[pos + 2:pos + 4], "big")
+        seg = jpeg[pos:pos + 2 + n]
+        if jpeg[pos + 1] == 0xE0:
+            app0.append(seg)
+        elif not (jpeg[pos + 1] == 0xE1 and seg[4:4 + len(XMP_HEADER)] == XMP_HEADER):
+            others.append(seg)
+        pos += 2 + n
+    xmp = b"\xff\xe1" + (len(payload) + 2).to_bytes(2, "big") + payload
+    return jpeg[:2] + b"".join(app0) + xmp + b"".join(others) + jpeg[pos:]
+
+
+def digital_source_type(path: str) -> str | None:
+    """قيمة IPTC DigitalSourceType في XMP ملف JPEG، أو None إن لم يكن فيه XMP بها."""
+    data = Path(path).read_bytes()
+    pos = 2
+    while pos + 4 <= len(data) and data[pos] == 0xFF and (0xE0 <= data[pos + 1] <= 0xEF or data[pos + 1] == 0xFE):
+        n = int.from_bytes(data[pos + 2:pos + 4], "big")
+        seg = data[pos + 4:pos + 2 + n]
+        if data[pos + 1] == 0xE1 and seg.startswith(XMP_HEADER):
+            text = seg[len(XMP_HEADER):].decode("utf-8", "replace")
+            key = 'Iptc4xmpExt:DigitalSourceType="'
+            i = text.find(key)
+            return text[i + len(key):text.index('"', i + len(key))] if i >= 0 else None
+        pos += 2 + n
+    return None
+
+
+def save_jpeg(img: Image.Image, path: str, quality: int = 92, digital_source: str | None = None) -> str:
+    """يحفظ JPEG؛ ومع digital_source يضيف وسم IPTC DigitalSourceType في XMP (للمشاهد المولّدة)."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    img.convert("RGB").save(path, "JPEG", quality=quality, optimize=True)
+    buf = io.BytesIO()
+    img.convert("RGB").save(buf, "JPEG", quality=quality, optimize=True)
+    data = buf.getvalue()
+    if digital_source:
+        data = with_xmp(data, xmp_packet(digital_source))
+    with open(path, "wb") as f:
+        f.write(data)
     return path
