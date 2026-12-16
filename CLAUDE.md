@@ -20,6 +20,7 @@
 4. لا تقرأ الملفات الضخمة كاملة (`mustahaqati/src/rules.json`، `mustahaqati/src/assets/rules.js`، `dist/`). ابحث فيها بـ grep.
 5. نظّف السياق بين المهام المختلفة (`/clear`)، واستخدم `/compact` حين تطول الجلسة.
 6. أي فكرة مشروع جديدة أو تحوّل جوهري يمر أولاً بمهارة `shark-tank-council`.
+7. أي نص يقرؤه الناس (صفحة، أو منشور، أو بريد، أو نص قصة) يمر بـ`/humanizer` قبل الشحن.
 
 ## الفحوص (يجب أن تنجح كلها قبل أي commit)
 - مستحقاتي: `cd mustahaqati && node build.js --check && npm test`
