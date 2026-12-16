@@ -2007,6 +2007,14 @@ test("بدل 500 ريال ومقارنة فواتير 2027", () => {
   assert.equal(ksaAllowance500({ category: "saned" }).amount, 0);
   assert.equal(ksaAllowance500({ category: "private" }).eligible, false);
   assert.equal(ksaAllowance500({ category: "retiree", kwh: 6000, m3: 60 }).net, 51.21);
+  // البند 170: «خدمة العداد» الحالية تستبدلها التعريفة الثابتة، فتُطرح إن أدخلها المستخدم (10 قيمة اختبار لا رقم منشور)
+  assert.equal(a.meterFee, null);
+  const f = ksaAllowance500({ category: "civil", income: 9000, kwh: 2000, m3: 30, oldFee: 10 });
+  assert.equal(f.meterFee, 10);
+  assert.equal(f.electricity.diff, 138);
+  assert.equal(f.billIncrease, r2t(138 + 83.67));
+  assert.equal(ksaAllowance500({ category: "civil", kwh: 2000, oldFee: "" }).electricity.diff, 149.5);
+  assert.equal(ksaAllowance500({ category: "civil", oldFee: 10 }).electricity.diff, 0);
 });
 
 test("مواعيد الرواتب والمعاشات في الإمارات (الدفعة 38)", () => {

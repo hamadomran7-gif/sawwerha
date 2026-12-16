@@ -11,7 +11,7 @@ form.category.addEventListener("change", sync);
 
 bind(form, result, (v) => {
   sync();
-  const s = ksaAllowance500({ category: v.category, income: v.income, survivors: v.survivors, kwh: v.kwh, amps: v.amps, m3: v.m3 });
+  const s = ksaAllowance500({ category: v.category, income: v.income, survivors: v.survivors, kwh: v.kwh, amps: v.amps, m3: v.m3, oldFee: v.oldFee });
   let html;
   if (!s.eligible) {
     html = big("بدل 500 ريال", "لا يشملك", NAMES[s.category]);
@@ -41,7 +41,12 @@ bind(form, result, (v) => {
       ],
       "البدل مقابل فواتير 2027"
     );
-    html += note("الفواتير شاملة ضريبة 15%، بتعرفة 2027 للمسكن، ولا تشمل رسم العداد الحالي غير المنشور، فقد تكون الزيادة الفعلية أقل قليلاً.", "info");
+    html += note(
+      s.meterFee !== null
+        ? "الفواتير شاملة ضريبة 15% بتعرفة 2027 للمسكن، والفاتورة الحالية فيها «خدمة العداد» التي أدخلتها، لأن التعريفة الثابتة تحل محلها من 2027."
+        : "الفواتير شاملة ضريبة 15% بتعرفة 2027 للمسكن. والتعريفة الثابتة تحل محل «خدمة العداد» في فاتورتك الحالية بحسب الشركة السعودية للطاقة، والحساب لا يطرحها ما لم تُدخل مبلغها؛ فأدخله من فاتورتك لتنقص الزيادة بقدره مع ضريبته.",
+      "info"
+    );
   }
   if (s.category === "survivors") html += note("أعلنت التأمينات أن البدل يُقسم بالتساوي بين المستحقين عن المتوفى.", "info");
   if (s.category === "retiree") html += note("للمتقاعدين تلقائياً بلا طلب من 1 يناير 2027، وبدل واحد لمن له أكثر من معاش. والمعاشات تُصرف يوم 1 من كل شهر.", "info");

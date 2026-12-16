@@ -4358,7 +4358,7 @@ export function omanElderlyBenefit({ birth = "", income = 0, disabled = false, a
   };
 }
 /** حاسبة بدل 500 ريال (الأمر الملكي 25/10/2026): الاستحقاق حسب الفئة، والدخل الجديد، ومقارنة زيادة فاتورتي الكهرباء والمياه في 2027. */
-export function ksaAllowance500({ category = "civil", income = 0, survivors = 1, kwh = 0, amps = 60, m3 = 0, meter = 20, sewer = true } = {}) {
+export function ksaAllowance500({ category = "civil", income = 0, survivors = 1, kwh = 0, amps = 60, m3 = 0, meter = 20, sewer = true, oldFee = null } = {}) {
   const A = rules.sa.allowance2027;
   const ok = A.categories[category] === 1;
   const n = Math.max(1, Math.floor(Number(survivors) || 1));
@@ -4367,7 +4367,11 @@ export function ksaAllowance500({ category = "civil", income = 0, survivors = 1,
   const inc = Math.max(0, Number(income) || 0);
   const k = Math.max(0, Number(kwh) || 0);
   const w = Math.max(0, Number(m3) || 0);
-  const eOld = k ? ksaElectricityBill({ kwh: k, tariff: "old" }).total : 0;
+  // «خدمة العداد» الحالية تستبدلها التعريفة الثابتة من 2027 (الأسئلة الشائعة للتعريفة المعدلة، الشركة السعودية للطاقة)،
+  // ومبلغها من فاتورة المستخدم قبل الضريبة إن أدخله؛ وبدونه لا تُطرح (البند 170).
+  const hasOld = oldFee !== null && oldFee !== undefined && oldFee !== "";
+  const meterFee = hasOld ? Math.max(0, Number(oldFee) || 0) : null;
+  const eOld = k ? ksaElectricityBill({ kwh: k, tariff: "old", fixedOverride: hasOld ? meterFee : 0 }).total : 0;
   const eNew = k ? ksaElectricityBill({ kwh: k, amps, tariff: "new" }).total : 0;
   const wOld = w ? ksaWaterBill({ m3: w, meter, sewer, tariff: "current" }).total : 0;
   const wNew = w ? ksaWaterBill({ m3: w, meter, sewer, tariff: "new" }).total : 0;
@@ -4376,7 +4380,7 @@ export function ksaAllowance500({ category = "civil", income = 0, survivors = 1,
     category, eligible: ok, amount, annual: r2(raw * 12), income: inc, newIncome: r2(inc + amount), pct: inc ? r2((amount / inc) * 100) : null,
     from: category === "socialSecurity" ? A.socialSecurityFrom : A.from, addedToBasic: A.addedToBasic,
     electricity: { old: eOld, new: eNew, diff: r2(eNew - eOld) }, water: { old: wOld, new: wNew, diff: r2(wNew - wOld) },
-    billIncrease, net: r2(amount - billIncrease), hasBills: Boolean(k || w),
+    billIncrease, net: r2(amount - billIncrease), hasBills: Boolean(k || w), meterFee,
   };
 }
 /** مكافأة الطالب الجامعي (م41 من اللائحة المالية للجامعات) بعد حسم صندوق الطلاب، ومكافأة التفوق السنوية. */

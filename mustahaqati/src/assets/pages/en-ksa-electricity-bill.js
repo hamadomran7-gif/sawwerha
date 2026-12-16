@@ -47,7 +47,7 @@ bind(form, result, (v) => {
       ],
       "Compared with the current tariff"
     );
-    if (!hasOld) html += note("The comparison leaves out the meter fee on your current bill because its schedule is not published in detail; enter it from your bill for an exact comparison.", "info");
+    if (!hasOld) html += note("The comparison leaves out the meter service fee on your current bill, which the fixed tariff replaces from 2027 according to the Saudi Energy Company; enter it from your bill for an exact comparison.", "info");
   } else {
     html += note(manual ? "The fixed fee you entered replaces the Saudi Energy Company table for this sector." : `Fixed fee of SAR ${numEn(n.fixedMonthly)} a month before VAT, from the Saudi Energy Company table for your account type and breaker capacity (see "Non-residential fixed fees" below); if your bill shows a different fee, enter it in the fixed-fee field to use it instead.`, "info");
   }

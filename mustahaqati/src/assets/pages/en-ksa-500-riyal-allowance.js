@@ -12,7 +12,7 @@ form.category.addEventListener("change", sync);
 
 bind(form, result, (v) => {
   sync();
-  const s = ksaAllowance500({ category: v.category, income: v.income, survivors: v.survivors, kwh: v.kwh, amps: v.amps, m3: v.m3 });
+  const s = ksaAllowance500({ category: v.category, income: v.income, survivors: v.survivors, kwh: v.kwh, amps: v.amps, m3: v.m3, oldFee: v.oldFee });
   let html;
   if (!s.eligible) {
     html = big("SAR 500 allowance", "Not covered", NAMES[s.category]);
@@ -42,7 +42,12 @@ bind(form, result, (v) => {
       ],
       "Allowance versus 2027 bills"
     );
-    html += note("Bills include 15% VAT at 2027 residential tariffs and exclude today's unpublished meter fee, so the real increase may be slightly lower.", "info");
+    html += note(
+      s.meterFee !== null
+        ? "Bills include 15% VAT at 2027 residential tariffs, and today's bill includes the meter service fee you entered, because the fixed charge replaces it from 2027."
+        : "Bills include 15% VAT at 2027 residential tariffs. The fixed charge replaces the meter service fee on your current bill, according to the Saudi Energy Company, and the sum leaves that fee out unless you enter it; enter it from your bill to lower the increase by it plus VAT.",
+      "info"
+    );
   }
   if (s.category === "survivors") html += note("GOSI said the allowance is split equally among the survivors of a deceased member.", "info");
   if (s.category === "retiree") html += note("Paid to retirees automatically from 1 January 2027, with one allowance for anyone with several pensions. Pensions are paid on the 1st of each month.", "info");

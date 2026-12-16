@@ -13,7 +13,7 @@
   "tool": true,
   "script": "en-ksa-500-riyal-allowance.js",
   "published": "2026-11-03",
-  "updated": "2026-11-29",
+  "updated": "2026-12-16",
   "related": ["en-ksa-electricity-bill", "en-ksa-water-bill", "en-ksa-civil-salary-scale", "en-ksa-pension-date", "en-ksa-social-security", "en-ksa-nitaqat"],
   "faq": [
     {"q": "When will the SAR 500 allowance be paid?", "a": "From January 2027. GOSI announced it will be paid automatically to retirees from 1 January 2027, the press reported the same start for military staff, and employees are expected to get it with the January salary. Social security families get SAR 500 a month per family from the January 2027 pension, as the Ministry of Human Resources announced on 25 October 2026."},
@@ -21,7 +21,7 @@
     {"q": "Is the SAR 500 allowance added to basic salary?", "a": "No. The press reported it as a separate allowance not added to basic salary, so no pension is deducted from it and it does not count toward pensions or the annual increment."},
     {"q": "Does the SAR 500 allowance cover private-sector employees?", "a": "No. It covers state employees, retirees and social security families. In the private sector, the minimum wage for a Saudi to count fully in Nitaqat rises to SAR 5,000 and then 6,000."},
     {"q": "Does someone with more than one pension get more than one allowance?", "a": "No. GOSI said a person with several pensions gets one allowance, that it is split equally among the survivors of a deceased member, and that it does not cover Saned beneficiaries."},
-    {"q": "Does the SAR 500 allowance cover higher electricity and water bills?", "a": "It depends on use. Under the electricity tariff from 1 January 2027, a home using 2,000 kWh a month with a breaker under 100 amps pays about SAR 149.50 more including VAT, and one using 6,000 kWh about 287.50 more; the water tariff is revised from the same date too. Use the calculator for your case. Source: the revised and current electricity tariff pages of the Saudi Energy Company, read on 29 November 2026."}
+    {"q": "Does the SAR 500 allowance cover higher electricity and water bills?", "a": "It depends on use. Under the electricity tariff from 1 January 2027, a home using 2,000 kWh a month with a breaker under 100 amps pays about SAR 149.50 more including VAT, and one using 6,000 kWh about 287.50 more, before you subtract the meter service fee on your current bill plus its VAT, because the fixed charge replaces it. The water tariff is revised from the same date too. Use the calculator for your case. Source: the revised and current electricity tariff pages of the Saudi Energy Company, read on 29 November 2026, and its FAQ on the revised tariff, read on 16 December 2026."}
   ],
   "sources": [
     {"t": "SPA — King Salman directs supportive measures and a SAR 500 allowance (25/10/2026)", "u": "https://www.spa.gov.sa/N2709796"},
@@ -34,6 +34,7 @@
     {"t": "Ajel — HRSD: SAR 500 a month per family, whatever its size, from the January 2027 pension (26 Oct 2026, Arabic)", "u": "https://ajel.sa/thehour/jhtykc07v"},
     {"t": "Saudi Energy Company — revised electricity tariff from 1 January 2027 (Arabic, read 29 Nov 2026)", "u": "https://www.se.com.sa/ar-SA/ourservices/columnc/bills-and-consumption/consumptiontariffs/ct2/ct2"},
     {"t": "Saudi Energy Company — electricity consumption tariff currently applied (Arabic, read 29 Nov 2026)", "u": "https://www.se.com.sa/ar-SA/Ourservices/ColumnC/Bills-and-Consumption/ConsumptionTariffs/CT1/"},
+    {"t": "Saudi Energy Company — FAQ on the revised electricity tariff: the fixed tariff replaces the meter service fee (Arabic, read 16 Dec 2026)", "u": "https://www.se.com.sa/ar-SA/Ourservices/ColumnC/Bills-and-Consumption/ConsumptionTariffs/CT2/FAQs/"},
     {"t": "ZATCA — About Value Added Tax: 15% since 1 July 2020 (read 29 Nov 2026)", "u": "https://zatca.gov.sa/en/RulesRegulations/VAT/Pages/About-Vat.aspx"},
     {"t": "SPA — National Water Company announces a revised water and wastewater tariff from 1 January 2027 (25 Oct 2026, Arabic)", "u": "https://www.spa.gov.sa/N2709803"}
   ]
@@ -79,6 +80,11 @@
         </select>
       </div>
       <div class="field">
+        <label for="oldFee">Meter service fee on your current electricity bill (SAR, optional)</label>
+        <input type="number" id="oldFee" name="oldFee" inputmode="decimal" min="0" step="1" value="">
+        <span class="hint">As shown on your bill before VAT; the fixed charge replaces it from 2027, so it comes off the increase.</span>
+      </div>
+      <div class="field">
         <label for="m3">Monthly water use (m³, optional)</label>
         <input type="number" id="m3" name="m3" inputmode="decimal" min="0" step="1" value="30">
       </div>
@@ -108,10 +114,10 @@
 </ul>
 
 <h2>How much do bills rise in 2027?</h2>
-<p>From 1 January 2027 the residential electricity tariff rises from 18 to 21 halalas per kWh up to 6,000 kWh a month and from 30 to 33 halalas above that, plus a fixed monthly charge of SAR 70 to 100 by breaker capacity, all before VAT. The National Water Company announced a revised water and wastewater tariff from the same date. The table shows the electricity increase alone, including 15% VAT, for a home with a breaker under 100 amps:</p>
+<p>From 1 January 2027 the residential electricity tariff rises from 18 to 21 halalas per kWh up to 6,000 kWh a month and from 30 to 33 halalas above that, plus a fixed monthly charge of SAR 70 to 100 by breaker capacity, all before VAT. The National Water Company announced a revised water and wastewater tariff from the same date. The table shows the electricity increase alone, including 15% VAT, for a home with a breaker under 100 amps, before subtracting the meter service fee on your current bill:</p>
 <div class="table-scroll">
 <table class="data">
-  <thead><tr><th scope="col">Monthly use</th><th scope="col">Electricity bill increase (SAR)</th></tr></thead>
+  <thead><tr><th scope="col">Monthly use</th><th scope="col">Increase before subtracting the meter service fee (SAR)</th></tr></thead>
   <tbody>
     <tr><th scope="row">1,500 kWh</th><td>132.25</td></tr>
     <tr><th scope="row">2,000 kWh</th><td>149.50</td></tr>
@@ -121,7 +127,8 @@
   </tbody>
 </table>
 </div>
-<p>How it is worked out: increase = (3-halala tariff difference × use + SAR 70 fixed charge) × 1.15, so for 2,000 kWh: (60 + 70) × 1.15 = SAR 149.50. A breaker of 100 amps or more raises the fixed charge to SAR 80, 90 or 100. Nothing is subtracted for a fixed charge on today's bill because the current tariff page lists none, so the real increase may be slightly lower.</p>
+<p>How it is worked out: increase = (3-halala tariff difference × use + SAR 70 fixed charge − the meter service fee on your current bill) × 1.15. For 2,000 kWh before subtracting the meter service fee: (60 + 70) × 1.15 = SAR 149.50; then subtract your bill's meter service fee × 1.15, or enter it in the calculator above. A breaker of 100 amps or more raises the fixed charge to SAR 80, 90 or 100.</p>
+<p>The meter service fee comes off because the Saudi Energy Company's <a href="https://www.se.com.sa/ar-SA/Ourservices/ColumnC/Bills-and-Consumption/ConsumptionTariffs/CT2/FAQs/" target="_blank" rel="noopener">FAQ on the revised electricity tariff</a> (Arabic) says that the meter reading, maintenance and bill preparation tariff, shown on today's bills as meter service (خدمة العداد), will be replaced by the fixed tariff once the revision applies, and that both can appear only once, on a bill whose consumption period starts before 1 January 2027 and ends after it; we read it on 16 December 2026. The company's page on <a href="https://www.se.com.sa/ar-SA/Ourservices/ColumnC/Bills-and-Consumption/HowToReadYourBill/" target="_blank" rel="noopener">how to read your bill</a> (Arabic, read the same day) says the meter service fee varies with breaker capacity and is part of the taxable amount, so take it from your bill.</p>
 <p>The table leaves out the water bill because on 29 November 2026 we could not open the <a href="https://www.nwc.com.sa/EN/pages/adujstedwaterandwastewaterservicesrate.aspx" target="_blank" rel="noopener">National Water Company tariff page</a> that its announcement points to; the calculator above and the 2027 water bill calculator estimate the rise from tiers the press reported from the company's announcement.</p>
 <p>Source: the <a href="https://www.se.com.sa/ar-SA/ourservices/columnc/bills-and-consumption/consumptiontariffs/ct2/ct2" target="_blank" rel="noopener">revised electricity tariff</a> and the <a href="https://www.se.com.sa/ar-SA/Ourservices/ColumnC/Bills-and-Consumption/ConsumptionTariffs/CT1/" target="_blank" rel="noopener">consumption tariff currently applied</a> on the Saudi Energy Company website (Arabic), <a href="https://zatca.gov.sa/en/RulesRegulations/VAT/Pages/About-Vat.aspx" target="_blank" rel="noopener">ZATCA</a> for the 15% VAT rate (since 1 July 2020), and the <a href="https://www.spa.gov.sa/N2709803" target="_blank" rel="noopener">National Water Company announcement on SPA</a> (25 October 2026, Arabic); we read all four pages on 29 November 2026.</p>
 <p>Work out your bills in detail with the <a href="{{root}}en/saudi-electricity-bill-calculator/{{ix}}">2027 electricity bill calculator</a> and the <a href="{{root}}en/saudi-water-bill-calculator/{{ix}}">2027 water bill calculator</a>.</p>
