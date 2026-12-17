@@ -48,7 +48,7 @@ test("أسعار البرامج الثلاثة في ‎/free-invoice-software‎
     assert.ok(s.includes(mine), `في الصفحة: ${mine}`);
     assert.ok(p.includes(theirs), `في /prices: ${theirs}`);
   }
-  assert.ok(s.includes("كما قرأناها يوم 2 ديسمبر 2026") && p.includes("وقراءة أسعار TallyPrime وWafeq وZoho Books وقائمة المزوّدين: 2 ديسمبر 2026"));
+  assert.ok(s.includes("كما قرأناها يوم 2 ديسمبر 2026") && p.includes("وقراءة أسعار TallyPrime وWafeq وZoho Books: 2 ديسمبر 2026"));
 });
 
 test("الصفحتان مربوطتان من الرئيسية و‎/fatoorati‎ ومن بعضهما، وفي الخريطة", () => {

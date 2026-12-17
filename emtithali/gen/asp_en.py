@@ -28,6 +28,10 @@
   (2 ديسمبر 2026، وكيل البناء، البند 121: أُعيدت قراءتها في تبويبه بالمتصفح المدمج 05:55:06Z: جدول واحد، 91 صفاً بترتيب العربية نفسه،
   ومقطع البصمة يعطي 5,493 بايتاً وEN_SHA256 الجديدة؛ والجديد الصف 50 «MARS IT Solutions LLC» (104786، www.marsgroup.ae) ولا تغيير
   في غيره، فالفرق عن ROWS باقٍ في الصفوف 15 و72 (الشرطة) و32 («LLC»)؛ وREAD_ON صار 2 December 2026.)
+  (17 ديسمبر 2026، وكيل البناء، البند 173: أُعيدت قراءتها في تبويبه بالمتصفح المدمج 06:04:13Z: جدول واحد، 92 صفاً بترتيب العربية نفسه،
+  ومقطع البصمة يعطي 5,584 بايتاً وEN_SHA256 الجديدة؛ والجديد الصف 37 «GURUSOFT HUB IT SOLUTIONS L.L.C» (138024،
+  www.guru-soft.com/en/united-arab-emirates)، وصار اسم الصف 51 «MARS IT Solutions L.L.C - FZ» كالعربية؛ فالفرق عن ROWS باقٍ في الصفوف 15 و73
+  (الشرطة) و32 («LLC»)؛ وREAD_ON صار 17 December 2026.)
 - موعد من إيرادهم دون 50 مليون درهم: المادة 5 (1) (ب) من القرار الوزاري 244 لسنة 2025 (D244_EN)، قُرئت في التشغيل نفسه:
   التعيين حتى 31 مارس 2027 والتطبيق حتى 1 يوليو 2027. (القرار 66 لسنة 2026 يستبدل الفقرة (أ) وحدها.)
 - حقول النموذج ونص الموافقة والملاحظة التجريبية من site/index.html ‏(#lead-form، و CONFIG.staging = true)،
@@ -55,8 +59,8 @@ PATH = "/uae-accredited-service-providers"
 URL = SITE + PATH
 MOF_EN = "https://mof.gov.ae/en/about-us/initiatives/einvoicing/einvoicing-accredited-service-providers-asps/"
 D244_EN = "https://mof.gov.ae/wp-content/uploads/2025/09/Ministerial-Decision-No.-244-of-2025-on-the-Implementation-of-the-Electronic-Invoicing-System.pdf"
-EN_SHA256 = "4bf04e24a3d1811fc64649fba99f9fd72eae2523f59e7f472e50dee27e84a5ee"
-READ_ON = "2 December 2026"  # تاريخ قراءتنا للقائمة (البند 121، وقبله 30 نوفمبر للبند 110 و27 نوفمبر للبند 92 و24 نوفمبر للبند 70)؛ لا تاريخ تذييل mof.gov.ae
+EN_SHA256 = "fb88a984a08a36d7715124317328c4c2520df784dc83e06888c27513145ef1dd"
+READ_ON = "17 December 2026"  # تاريخ قراءتنا للقائمة (البند 173، وقبله 2 ديسمبر للبند 121 و30 نوفمبر للبند 110 و27 نوفمبر للبند 92 و24 نوفمبر للبند 70)؛ لا تاريخ تذييل mof.gov.ae
 SRC = "asp-en"
 
 

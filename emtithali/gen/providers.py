@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-امتثالي — البند 3 في «طابور البناء»: دليل مزوّدي خدمات الفوترة الإلكترونية المعتمدين (N = len(ROWS) مزوّداً؛ 91 منذ البند 121، و90 منذ البند 92).
+امتثالي — البند 3 في «طابور البناء»: دليل مزوّدي خدمات الفوترة الإلكترونية المعتمدين (N = len(ROWS) مزوّداً؛ 92 منذ البند 173، و91 منذ البند 121، و90 منذ البند 92).
 أعدّه وكيل البناء في 18 نوفمبر 2026 (نحو 09:00 بتوقيت دبي). بلا اعتماديات: python3 هذا_الملف [مجلد_الإخراج]
 
 يكتب:
@@ -57,6 +57,12 @@
   www.marsgroup.ae)، ولا تغيير في اسم أو رقم أو موقع أي صف آخر؛ فزاد ترتيب الصفوف من 50 إلى 90 (صارت 51–91) واحداً.
 - رابطه فتح بطلب no-cors من المتصفح (05:55:12Z)، فلا يدخل NOLINK؛ ولم نراجع موقعه بحثاً عن سعر (NEW_UNREVIEWED)، ولا يُكتب عنه
   غير أعمدة القائمة المنشورة (الاسم ورقم الاعتماد والموقع) وتاريخ قراءتنا. ولا يُكتب متى أضافته الوزارة (التذييل ختم عام، البند 70).
+البند 173 (وكيل البناء، 17 ديسمبر 2026 نحو 10:03 دبي، تبويبه في المتصفح المدمج على الجهاز): صارت القائمة 92 صفاً.
+- MOF_LIST: جدول واحد، 92 صفاً (قراءة 06:02:58Z و06:03:46Z)، ومقطع البصمة يعطي 5,578 بايتاً وSHA-256 = 81ac3a43…20a9 (LIST_SHA256)،
+  وROWS أدناه تطابقها بايتاً ببايت. الجديد صف واحد: 37 «GURUSOFT HUB IT SOLUTIONS L.L.C» (138024، www.guru-soft.com/en/united-arab-emirates)،
+  وصار اسم الصف 51 (104786) «MARS IT Solutions L.L.C - FZ» ورقمه وموقعه كما هما؛ ولا تغيير في غيرهما، فزاد ترتيب الصفوف 37–91 (صارت 38–92) واحداً.
+- رابطه بـhttps:// + النص المطبوع فتح بطلب no-cors من المتصفح (06:04:31Z)، فلا يدخل NOLINK ولا HREF؛ ولم نراجع موقعه بحثاً عن سعر
+  (NEW_UNREVIEWED)، ولا يُكتب عنه غير أعمدة القائمة المنشورة وتاريخ قراءتنا. والقائمة الإنجليزية بالتغييرين نفسيهما (gen/asp_en.py).
 
 البند 77 (مصنع الوكلاء، 25 نوفمبر 2026): أسعار Casim Studio للصف 10 من ورقة أرسلها المزوّد وأذن بعرضها كما هي (SHEET أدناه)،
 فتغيّر ناتج providers/casim.html وproviders.html وحدهما (الصفحات الـ87 الأخرى مطابقة بايتاً لما قبله)، وlastmod الاثنتين 2026-11-25.
@@ -65,11 +71,11 @@ import hashlib, html, json, os, sys
 
 AS_OF = "18 نوفمبر 2026"
 AS_OF_ISO = "2026-11-18"
-LIST_AS_OF = "2 ديسمبر 2026"  # آخر قراءة ومطابقة للأعمدة الأربعة للقائمة كلها (البند 121، وقبله 27 نوفمبر للبند 92 و23 نوفمبر للبند 65): تاريخ القائمة في كل الصفحات
-LIST_AS_OF_ISO = "2026-12-02"  # lastmod صفحات الدليل في الخريطة (تغيّر عدد القائمة في كل صفحة وترتيب الصفوف 50–91)
+LIST_AS_OF = "17 ديسمبر 2026"  # آخر قراءة ومطابقة للأعمدة الأربعة للقائمة كلها (البند 173، وقبله 2 ديسمبر للبند 121 و27 نوفمبر للبند 92 و23 نوفمبر للبند 65): تاريخ القائمة في كل الصفحات
+LIST_AS_OF_ISO = "2026-12-17"  # lastmod صفحات الدليل في الخريطة (تغيّر عدد القائمة في كل صفحة وترتيب الصفوف 37–92)
 PAGES_ISO = "2026-11-29"  # آخر تغيير في قالب صفحات المزوّدين وحدها (البند 103: رابط ASP_LINK)؛ lastmod كل صفحة مزوّد = الأحدث منه ومن LIST_AS_OF_ISO، والفهرس لم يتغيّر
-# بصمة الأعمدة الأربعة للقائمة يوم LIST_AS_OF بمقطع البصمة أعلاه (91 صفاً، 5,487 بايتاً)؛ main() تتوقف إن لم تطابقها ROWS
-LIST_SHA256 = "0d5b2a5be1a97a9e805f348b662b96f8a5450878aee4a0d93fe840a58956535a"
+# بصمة الأعمدة الأربعة للقائمة يوم LIST_AS_OF بمقطع البصمة أعلاه (92 صفاً، 5,578 بايتاً)؛ main() تتوقف إن لم تطابقها ROWS
+LIST_SHA256 = "81ac3a434abe4d10f60636a4674dba735f66fc43196b630535ab02564fd520a9"
 SITE = "https://emtithali.com"
 MOF_LIST = "https://mof.gov.ae/ar/about-us/initiatives/einvoicing/einvoicing-accredited-service-providers-asps/"
 MOF_EINV = "https://mof.gov.ae/ar/about-ministry/mof-initiatives/einvoicing/"
@@ -112,61 +118,62 @@ ROWS = [
 (34,"Gaambit Global Audit & Advisory Services LLC","104125","www.gaambitglobal.com","gaambit"),
 (35,"Global Experts of Information Technology Consultants","160689","www.global-experts.co.uk","global-experts"),
 (36,"GSS Management Consultancy","167585","www.gssmcgulf.com","gss"),
-(37,"Hamt Information Technology L.L.C (EVATRA)","144576","www.hlbhamt.com","hamt-evatra"),
-(38,"Hamwi Computer Software","131375","www.fatorly.com","fatorly"),
-(39,"Infinite IT Solutions FZCO","171157","www.infinite-it.com","infinite-it"),
-(40,"Infocus Technologies L.L.C-FZ","154195","www.infocustechnologiesllcfz.com","infocus"),
-(41,"Information Dynamics LLC","187021","www.infodynamic.net","information-dynamics"),
-(42,"InvoiceNow biz - F.Z.C","184465","www.invoicenow.biz","invoicenow"),
-(43,"InvoiceQ For Information Technology Limited","114413","www.ae.invoiceq.com","invoiceq"),
-(44,"KASA Advisory Services","153288","www.kasaadvisory.com","kasa"),
-(45,"KGRN Chartered Accountants","120915","www.kgrnaudit.com","kgrn"),
-(46,"KPI Suitetech DMCC","142349","www.kpi.co","kpi-suitetech"),
-(47,"LightIdea Information Technology L.L.C","111062","www.lightidea.org","lightidea"),
-(48,"Mac & Ross Chartered Accountants LLC","130476","www.macnross.com","mac-ross"),
-(49,"Marmin AI Software Design LLC","160945","www.marmin.ai","marmin"),
-(50,"MARS IT Solutions LLC","104786","www.marsgroup.ae","mars-it-solutions"),
-(51,"McBitss Technologies CO LLC SOC","143578","www.mcbitss.com","mcbitss"),
-(52,"Microvista Technologies LLC","157529","www.microvistatech.com/e-invoicing-in-uae","microvista"),
-(53,"Moore JFC Consulting LLC","158006","www.moorejfcgroup.com","moore-jfc"),
-(54,"Namiri Technology Services L.L.C","104802","www.digitax.tech","namiri"),
-(55,"New Age Software Limited","100511","www.newage-global.com","newage"),
-(56,"Osmena Information Technology L.L.C","147777","www.aiverix.ae","aiverix"),
-(57,"Orchida Soft Computer Systems LLC","194498","www.orchidatax.com/country-compliance/uae/","orchida"),
-(58,"Oxinus Holding Limited","198978","www.oxinus.holdings","oxinus"),
-(59,"PACT Software Services LLC","129353","www.pactsoft.com","pact"),
-(60,"Pagero Gulf FZ-LLC","153759","www.pagero.com","pagero"),
-(61,"Platform ACube Technologies LLC (A-Cube)","188961","www.acubeapi.com/en/uae","a-cube"),
-(62,"Qvalia Technologies","193458","www.qvalia.com","qvalia"),
-(63,"Ravera EInvoicing Services - FZCO","199307","www.ravera.ae","ravera"),
-(64,"Resilience Tax Consultant LLC","197640","www.resilienceuae.com","resilience"),
-(65,"RTC Novatech Solutions","139410","www.rtcsuite.com","rtc-novatech"),
-(66,"SAP Middle East & North Africa LLC","197202","www.sap.com/index.html","sap"),
-(67,"Samsotech LLC","192161","www.samsotech-id.com","samsotech"),
-(68,"Skill Quotient Technologies","193219","www.skillquotientgroup.com","skill-quotient"),
-(69,"SNB Accounting Management & Tax Consultancy LLC","192393","www.snbconsulting.ae","snb"),
-(70,"Spendconsole FZ LLC","152306","www.spendconsole.ai","spendconsole"),
-(71,"SunTec (Xelerate) Business Solutions DMCC","180240","www.suntecgroup.com/suntec-e-invoicing","suntec-xelerate"),
-(72,"Suntech Business Solutions DMCC","106799","www.suntech-global.com","suntech"),
-(73,"Tally Software Solutions FZCO","162503","www.tallysolutions.com","tally"),
-(74,"TAXILLA FINOPS 360 – FZCO","128546","www.taxilla.com","taxilla"),
-(75,"Tax Star L.L.C-FZ","175257","www.taxstar.app","tax-star"),
-(76,"Taxlabs.ai","166926","www.taxlab.ai","taxlabs"),
-(77,"Techventures Information Technology Services","105700","www.techventuresglobal.com","techventures"),
-(78,"TronStride FZC","182493","www.tronstride.com","tronstride"),
-(79,"UHY James Advisory LLC","148957","www.uhy-ae.com","uhy-james"),
-(80,"Unified SSK Information Technology L.L.C","163006","www.unifiedssk.com","unified-ssk"),
-(81,"UTC Information Technology Network Services Co. L.L.C.","185561","www.eand.com/en/etisalat-enterprise.html","utc-information-technology"),
-(82,"VATit Consultant Gulf Ltd","106062","www.eezi.io","vatit"),
-(83,"Veutel International FZC LLC","149302","www.veutel.com","veutel"),
-(84,"Victorian Fin Technology L.L.C","126326","www.victorianuae.com","victorian"),
-(85,"Vostok Trading LLC","194753","www.vostok.ae","vostok"),
-(86,"Wafeq FZ-LLC","129932","www.wafeq.com/en-ae","wafeq"),
-(87,"Web Masters LLC","169664","www.webmasterstech.com","web-masters"),
-(88,"Webtel Technologies solutions- FZCO","133108","www.webtel.in","webtel"),
-(89,"Young Global Technologies L.L.C-FZ","193284","www.youngglobal.co","young-global"),
-(90,"Zennovate IT Solutions","116145","www.zennovatesystems.com","zennovate"),
-(91,"Zoho Software Trading LLC","121988","www.zoho.com","zoho"),
+(37,"GURUSOFT HUB IT SOLUTIONS L.L.C","138024","www.guru-soft.com/en/united-arab-emirates","gurusoft"),
+(38,"Hamt Information Technology L.L.C (EVATRA)","144576","www.hlbhamt.com","hamt-evatra"),
+(39,"Hamwi Computer Software","131375","www.fatorly.com","fatorly"),
+(40,"Infinite IT Solutions FZCO","171157","www.infinite-it.com","infinite-it"),
+(41,"Infocus Technologies L.L.C-FZ","154195","www.infocustechnologiesllcfz.com","infocus"),
+(42,"Information Dynamics LLC","187021","www.infodynamic.net","information-dynamics"),
+(43,"InvoiceNow biz - F.Z.C","184465","www.invoicenow.biz","invoicenow"),
+(44,"InvoiceQ For Information Technology Limited","114413","www.ae.invoiceq.com","invoiceq"),
+(45,"KASA Advisory Services","153288","www.kasaadvisory.com","kasa"),
+(46,"KGRN Chartered Accountants","120915","www.kgrnaudit.com","kgrn"),
+(47,"KPI Suitetech DMCC","142349","www.kpi.co","kpi-suitetech"),
+(48,"LightIdea Information Technology L.L.C","111062","www.lightidea.org","lightidea"),
+(49,"Mac & Ross Chartered Accountants LLC","130476","www.macnross.com","mac-ross"),
+(50,"Marmin AI Software Design LLC","160945","www.marmin.ai","marmin"),
+(51,"MARS IT Solutions L.L.C - FZ","104786","www.marsgroup.ae","mars-it-solutions"),
+(52,"McBitss Technologies CO LLC SOC","143578","www.mcbitss.com","mcbitss"),
+(53,"Microvista Technologies LLC","157529","www.microvistatech.com/e-invoicing-in-uae","microvista"),
+(54,"Moore JFC Consulting LLC","158006","www.moorejfcgroup.com","moore-jfc"),
+(55,"Namiri Technology Services L.L.C","104802","www.digitax.tech","namiri"),
+(56,"New Age Software Limited","100511","www.newage-global.com","newage"),
+(57,"Osmena Information Technology L.L.C","147777","www.aiverix.ae","aiverix"),
+(58,"Orchida Soft Computer Systems LLC","194498","www.orchidatax.com/country-compliance/uae/","orchida"),
+(59,"Oxinus Holding Limited","198978","www.oxinus.holdings","oxinus"),
+(60,"PACT Software Services LLC","129353","www.pactsoft.com","pact"),
+(61,"Pagero Gulf FZ-LLC","153759","www.pagero.com","pagero"),
+(62,"Platform ACube Technologies LLC (A-Cube)","188961","www.acubeapi.com/en/uae","a-cube"),
+(63,"Qvalia Technologies","193458","www.qvalia.com","qvalia"),
+(64,"Ravera EInvoicing Services - FZCO","199307","www.ravera.ae","ravera"),
+(65,"Resilience Tax Consultant LLC","197640","www.resilienceuae.com","resilience"),
+(66,"RTC Novatech Solutions","139410","www.rtcsuite.com","rtc-novatech"),
+(67,"SAP Middle East & North Africa LLC","197202","www.sap.com/index.html","sap"),
+(68,"Samsotech LLC","192161","www.samsotech-id.com","samsotech"),
+(69,"Skill Quotient Technologies","193219","www.skillquotientgroup.com","skill-quotient"),
+(70,"SNB Accounting Management & Tax Consultancy LLC","192393","www.snbconsulting.ae","snb"),
+(71,"Spendconsole FZ LLC","152306","www.spendconsole.ai","spendconsole"),
+(72,"SunTec (Xelerate) Business Solutions DMCC","180240","www.suntecgroup.com/suntec-e-invoicing","suntec-xelerate"),
+(73,"Suntech Business Solutions DMCC","106799","www.suntech-global.com","suntech"),
+(74,"Tally Software Solutions FZCO","162503","www.tallysolutions.com","tally"),
+(75,"TAXILLA FINOPS 360 – FZCO","128546","www.taxilla.com","taxilla"),
+(76,"Tax Star L.L.C-FZ","175257","www.taxstar.app","tax-star"),
+(77,"Taxlabs.ai","166926","www.taxlab.ai","taxlabs"),
+(78,"Techventures Information Technology Services","105700","www.techventuresglobal.com","techventures"),
+(79,"TronStride FZC","182493","www.tronstride.com","tronstride"),
+(80,"UHY James Advisory LLC","148957","www.uhy-ae.com","uhy-james"),
+(81,"Unified SSK Information Technology L.L.C","163006","www.unifiedssk.com","unified-ssk"),
+(82,"UTC Information Technology Network Services Co. L.L.C.","185561","www.eand.com/en/etisalat-enterprise.html","utc-information-technology"),
+(83,"VATit Consultant Gulf Ltd","106062","www.eezi.io","vatit"),
+(84,"Veutel International FZC LLC","149302","www.veutel.com","veutel"),
+(85,"Victorian Fin Technology L.L.C","126326","www.victorianuae.com","victorian"),
+(86,"Vostok Trading LLC","194753","www.vostok.ae","vostok"),
+(87,"Wafeq FZ-LLC","129932","www.wafeq.com/en-ae","wafeq"),
+(88,"Web Masters LLC","169664","www.webmasterstech.com","web-masters"),
+(89,"Webtel Technologies solutions- FZCO","133108","www.webtel.in","webtel"),
+(90,"Young Global Technologies L.L.C-FZ","193284","www.youngglobal.co","young-global"),
+(91,"Zennovate IT Solutions","116145","www.zennovatesystems.com","zennovate"),
+(92,"Zoho Software Trading LLC","121988","www.zoho.com","zoho"),
 ]
 
 N = len(ROWS)  # عدد المزوّدين في القائمة يوم LIST_AS_OF؛ منه وحده كل «N مزوّداً» و«من N» في الصفحات المولّدة (البند 92)
@@ -204,9 +211,9 @@ NONE_20 = by_slug("invoiceq")
 NONE_17 = by_slug("docflow", "fatorly", "tax-star", "cleartax", "flick", "vatit", "covoro", "marmin", "taxlabs", "microvista", "ravera", "infinite-it", "namiri")  # casim انتقل إلى SHEET في البند 77
 NONE_18 = by_slug("advintek", "bee-aura-tech", "fincore", "cygnet", "dariba", "dofort", "elite-computer-systems", "focus-softnet", "fyient", "global-experts", "hamt-evatra", "infocus", "information-dynamics", "invoicenow", "kpi-suitetech", "orchida", "oxinus", "pact", "a-cube", "resilience", "rtc-novatech", "samsotech", "skill-quotient", "snb", "spendconsole", "suntec-xelerate", "taxilla", "techventures", "veutel", "victorian", "vostok", "webtel", "young-global", "zennovate", "avalara", "pagero", "comarch", "ecosio", "edicom", "fonoa", "newage", "suntech", "azentio", "sap", "aws", "utc-information-technology", "bdo", "deloitte", "ey", "gaambit", "gss", "kasa", "kgrn", "mac-ross", "moore-jfc", "uhy-james")
 UNREAD = {n: D18 for n in by_slug("ardentax", "accqrate", "morohub", "lightidea", "mcbitss", "unified-ssk", "dp-world")}
-# البند 92: مزوّدان أضفناهما إلى الدليل يوم قراءة القائمة 27 نوفمبر 2026، والبند 121: MARS يوم قراءتها 2 ديسمبر 2026؛ ولم نراجع مواقعهم بحثاً عن سعر منشور
+# البند 92: مزوّدان أضفناهما إلى الدليل يوم قراءة القائمة 27 نوفمبر 2026، والبند 121: MARS يوم قراءتها 2 ديسمبر 2026، والبند 173: GURUSOFT يوم قراءتها 17 ديسمبر 2026؛ ولم نراجع مواقعهم بحثاً عن سعر منشور
 # ترتيب الصف ← تاريخ إضافته إلى الدليل (يوم قراءتنا القائمة التي ظهر فيها أول مرة)، لا تاريخ إضافة الوزارة له
-NEW_UNREVIEWED = {**{n: "27 نوفمبر 2026" for n in by_slug("abcore", "web-masters")}, NUM["mars-it-solutions"]: "2 ديسمبر 2026"}
+NEW_UNREVIEWED = {**{n: "27 نوفمبر 2026" for n in by_slug("abcore", "web-masters")}, NUM["mars-it-solutions"]: "2 ديسمبر 2026", NUM["gurusoft"]: "17 ديسمبر 2026"}
 COMPARE_PRICED = by_slug("tally", "wafeq", "zoho")          # أمثلة أسعارهم في #compare بالرئيسية (منقولة 10 نوفمبر 2026)
 ON_COMPARE = by_slug("tally", "wafeq", "zoho", "cleartax", "fatorly", "flick", "invoiceq")
 KSA_ONLY = by_slug("complyance")
@@ -629,7 +636,7 @@ def index_page():
 
   <section aria-labelledby="s-all">
     <h2 id="s-all">القائمة كاملة</h2>
-    <p>بترتيب القائمة الرسمية. اسم المزوّد يفتح صفحته في الدليل، وعمود السعر مما وجدناه على موقعه عند فحصنا في 17 و18 نوفمبر 2026، إلا ما ذكرنا أنه من ورقة أسعار أرسلها المزوّد إلينا، وثلاثة مزوّدين أضفناهم إلى الدليل عند قراءتنا القائمة (اثنان في 27 نوفمبر 2026، وواحد في 2 ديسمبر 2026) ولم نراجع مواقعهم بعد.</p>
+    <p>بترتيب القائمة الرسمية. اسم المزوّد يفتح صفحته في الدليل، وعمود السعر مما وجدناه على موقعه عند فحصنا في 17 و18 نوفمبر 2026، إلا ما ذكرنا أنه من ورقة أسعار أرسلها المزوّد إلينا، وأربعة مزوّدين أضفناهم إلى الدليل عند قراءتنا القائمة (اثنان في 27 نوفمبر 2026، وواحد في 2 ديسمبر 2026، وواحد في 17 ديسمبر 2026) ولم نراجع مواقعهم بعد.</p>
     <div class="panel"><div class="table-wrap"><table style="min-width:760px">
       <thead><tr><th class="num">#</th><th>المزوّد (الاسم كما في القائمة)</th><th class="num">رقم الاعتماد</th><th>الموقع المسجّل</th><th>السعر العلني</th></tr></thead>
       <tbody>
@@ -695,7 +702,7 @@ def main():
     assert len({r[4] for r in ROWS}) == N and len({r[2] for r in ROWS}) == N
     four = "".join("\t".join(str(x) for x in r[:4]) + "\n" for r in ROWS).encode("utf-8")
     assert hashlib.sha256(four).hexdigest() == LIST_SHA256, "ROWS لا تطابق بصمة القائمة LIST_SHA256: لا نشر قبل تحديثهما معاً"
-    assert sorted(NEW_UNREVIEWED.values()).count("27 نوفمبر 2026") == 2 and len(NEW_UNREVIEWED) == 3  # نص «وثلاثة مزوّدين أضفناهم… (اثنان في 27 نوفمبر 2026، وواحد في 2 ديسمبر 2026)» في الفهرس
+    assert sorted(NEW_UNREVIEWED.values()).count("27 نوفمبر 2026") == 2 and len(NEW_UNREVIEWED) == 4  # نص «وأربعة مزوّدين أضفناهم… (اثنان في 27 نوفمبر 2026، وواحد في 2 ديسمبر 2026، وواحد في 17 ديسمبر 2026)» في الفهرس
     cover = NONE_17 | NONE_18 | NONE_20 | set(UNREAD) | COMPARE_PRICED | KSA_ONLY | RESTRICTED | set(PUBLIC) | set(SHEET) | set(NEW_UNREVIEWED)
     assert not (set(SHEET) & (NONE_17 | NONE_18 | NONE_20 | set(UNREAD) | COMPARE_PRICED | KSA_ONLY | RESTRICTED | set(PUBLIC) | set(NEW_UNREVIEWED)))
     assert cover == set(range(1, N + 1)), sorted(set(range(1, N + 1)) - cover)
