@@ -38,6 +38,8 @@ const PATTERNS = [
   /(?:ترتيبه \d+|<td>\d+) من (\d+)/g,                 // صفحة كل مزوّد: «ترتيبه 12 من 90» و«12 من 90»
   /\b(\d+) (?:on the Ministry|providers, as we read)/g,
   /\b(?:All|the|has) (\d+) (?:eInvoicing|on the|providers)/g,
+  /\b(\d+) Accredited Service Providers\b/g,          // وصف ‎/fta-approved-e-invoicing-software‎ (فاته البند 173 فبقي 91)
+  /\bhad (\d+) providers\b/g,
 ];
 
 test("كل عدد مكتوب لمزوّدي القائمة في الصفحات الإماراتية يساوي عدد صفحات الدليل", () => {
