@@ -8,6 +8,7 @@
 //   await __deployBot('<commit>')             // ينشر sawwerha-bot ويحدّث AGENT_REV فيتحدث الوكيل على الجهاز تلقائياً، ومتغيرات [vars] من bot/wrangler.toml
 //   await __deployBot('<commit>', { dryRun: true }) // يعرض المتغيرات التي ستتغيّر دون نشر
 //   await __sql('SELECT ...')                 // استعلام D1
+//   await __deployAccount('mustahaqati')      // الحساب الذي يربط نطاق السكربت به؛ تستدعيه دوال النشر الثلاث قبل أي رفع (حارس الحساب)
 (() => {
   const REPO = "hamadomran7-gif/sawwerha";
   window.__A = window.__A || location.pathname.split("/")[1]; // معرّف الحساب من رابط اللوحة
@@ -34,8 +35,33 @@
     return j.success ? j.result[0].results : j.errors;
   };
 
+  // حارس الحساب (18/12/2026): __A يُؤخذ من رابط اللوحة، واللوحة قد تُفتح على حساب امتثالي، وPUT على سكربت غير موجود ينشئه
+  // (أنشأ __deployStatic يومها سكربت mustahaqati جديداً هناك بدل نشر الموقع). فلا نشر لعامل إلا في الحساب الذي يربط نطاقه به
+  // (Workers Custom Domains)، ويُضبط __A عليه إن كان غيره؛ والسكربت بلا نطاق معروف لا يُنشأ إلا بـ window.__createScript = '<الاسم>'.
+  const SCRIPT_HOSTS = { mustahaqati: "mustahaqati.org", "sawwerha-site": "sawwerha.app", "sawwerha-bot": "api.sawwerha.app" };
+  window.__deployAccount = async (script) => {
+    const host = SCRIPT_HOSTS[script];
+    if (!host) {
+      const s = await __cf(`/accounts/${__A}/workers/scripts/${script}/settings`);
+      if (s.success || window.__createScript === script) return __A;
+      throw new Error(`حارس الحساب: السكربت ${script} غير موجود في الحساب ${String(__A).slice(0, 6)}…`);
+    }
+    const binds = async (a) => {
+      const d = await __cf(`/accounts/${a}/workers/domains?hostname=${host}&service=${script}`);
+      return !!(d.success && (d.result || []).some((x) => x.hostname === host && x.service === script));
+    };
+    if (__A && (await binds(__A))) return __A;
+    const ids = (((await __cf("/accounts?per_page=50")).result) || []).map((a) => a.id).filter((a) => a !== __A);
+    const hits = [];
+    for (const a of ids) if (await binds(a)) hits.push(a);
+    if (hits.length !== 1) throw new Error(`حارس الحساب: ${host} → ${script} في ${hits.length} من الحسابات الأخرى`);
+    window.__A = hits[0];
+    return __A;
+  };
+
   // رفع أصول ثابتة لعامل Workers (assets) ثم نشر نسخة جديدة
   window.__deploySite = async (script, files, config) => {
+    await __deployAccount(script);
     const manifest = {}, byHash = {};
     for (const f of files) { const h = await __hash(f.blob); manifest[f.path] = { hash: h, size: f.blob.size }; byHash[h] = f; }
     const sess = await __cf(`/accounts/${__A}/workers/scripts/${script}/assets-upload-session`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ manifest }) });
@@ -111,6 +137,7 @@
   // بوت صوّرها: الوحدات من bot/src مع الإبقاء على الأسرار، وتحديث AGENT_REV،
   // والمتغيرات النصية في قسم [vars] من bot/wrangler.toml بالـcommit نفسه (المستودع مصدرها، وما ليس فيه يبقى كما في اللوحة).
   window.__deployBot = async (rev, opts = {}) => {
+    await __deployAccount("sawwerha-bot");
     const st = (await __cf(`/accounts/${__A}/workers/scripts/sawwerha-bot/settings`)).result;
     const tr = await fetch(`https://raw.githubusercontent.com/${REPO}/${rev}/bot/wrangler.toml`, { cache: "no-store" });
     if (!tr.ok) throw new Error("wrangler.toml " + tr.status);
