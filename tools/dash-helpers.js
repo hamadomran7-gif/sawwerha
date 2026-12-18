@@ -116,15 +116,22 @@
     const have = new Set(files.map((f) => f.path));
     const mem = new Map((window.__siteFiles || []).map((f) => [f.path, f]));
     const media = [], missing = [];
+    // ثلاث محاولات لكل وسيط كما في fetchTree (18/12/2026: أول محاولة من تبويب جديد ردّت «Failed to fetch» لوسيطين ثم نجحا فوراً)
     for (const p of SAWWERHA_MEDIA) {
       if (have.has(p)) continue;
       if (mem.has(p)) { media.push(mem.get(p)); continue; }
-      try {
-        const r = await fetch("https://sawwerha.app" + p, { cache: "no-store" });
-        if (!r.ok) throw new Error(String(r.status));
-        const b = await r.blob();
-        media.push({ path: p, blob: new Blob([b], { type: TYPE(p) }), type: TYPE(p) });
-      } catch (e) { missing.push(p + " " + e.message); }
+      let err = "";
+      for (let i = 0; i < 3; i++) {
+        try {
+          const r = await fetch("https://sawwerha.app" + p, { cache: "no-store" });
+          if (!r.ok) throw new Error(String(r.status));
+          const b = await r.blob();
+          media.push({ path: p, blob: new Blob([b], { type: TYPE(p) }), type: TYPE(p) });
+          err = "";
+          break;
+        } catch (e) { err = e.message; if (i < 2) await new Promise((res) => setTimeout(res, 1000 * (i + 1))); }
+      }
+      if (err) missing.push(p + " " + err);
     }
     if (missing.length) return { step: "media", msg: "تعذّر جلب وسائط؛ لن يُنشر حتى لا تُحذف", missing };
     const all = files.concat(media);
