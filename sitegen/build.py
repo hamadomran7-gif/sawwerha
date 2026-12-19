@@ -70,6 +70,13 @@ PAID = re.compile(r"الباقات|المدفوعة|paid|package", re.I)
 FREE_CTA = re.compile(r"مجاناً|free", re.I)
 WATERMARK = re.compile(r"علامة مائية|\{\{sample_note\}\}|watermark", re.I)
 
+# وسم الذكاء الاصطناعي في ملفاتنا (البند 180): المشاهد المولّدة تحمل IPTC ‏DigitalSourceType (agent/pipeline.py)،
+# فلا جملة في الموقع تنفي الوسم أو الإشارة عن ملفاتنا. «الصورة البيضاء بلا وسم/بلا إشارة» صحيحة فلا تُلتقط.
+# بقيت «ملفاتنا بلا إشارة ذكاء اصطناعي» بعد البند 179 لأن تحقق النشر بحث عن «لا تحمل وسم» وحدها. يفحصها check_ai_tag_claims.
+AI_TAG_DENIAL = re.compile(r"لا\s+تحمل\s+(?:أي\s+)?(?:وسم|إشارة)|بلا\s+(?:أي\s+)?(?:إشارة|وسم)\s+(?:لل|ل)?(?:ذكاء|الذكاء)\s+(?:ال)?اصطناعي|ملفاتنا\s+بلا"
+                           r"|\b(?:carry|carries|contain|contains|have|has)\s+no\s+AI\b|\bwithout\s+(?:any\s+)?AI\s+(?:metadata|tags?|labels?|signals?)"
+                           r"|\bno\s+AI\s+(?:metadata|tags?|labels?|signals?)", re.I)
+
 MARK = ('<span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
         'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>'
         '<circle cx="12" cy="12.5" r="3.5"/></svg></span>')
@@ -172,6 +179,21 @@ def check_platform_sources(page):
             link = "دليل صور Amazon ‏G1881" if kind == "amazon" else "مقالة متطلبات الصور في noon Partners"
             out.append(f"«{m.group(0)}» بلا فقرة فيها رابط {link} و«قرأنا … يوم <تاريخ>»")
     return out
+
+
+def check_ai_tag_claims(page):
+    """جمل تنفي وسم الذكاء الاصطناعي عن ملفاتنا في نص الصفحة الظاهر (قائمة فارغة إن سلمت). السكربت والأنماط والتعليقات خارج الفحص."""
+    h = re.sub(r"<script\b[\s\S]*?</script>|<style\b[\s\S]*?</style>|<!--[\s\S]*?-->", " ", page, flags=re.I)
+    shown = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", h)).split())
+    return [f"«{m.group(0)}» في: {shown[max(0, m.start() - 40): m.end() + 40]}" for m in AI_TAG_DENIAL.finditer(shown)]
+
+
+def selftest_ai_tag_claims():
+    """مقياس البند 180: الفحص يلتقط صياغتي العيب ونظيرة إنجليزية، ولا يلتقط جملتي الصورة البيضاء."""
+    bad = ["<li>ملفاتنا بلا إشارة ذكاء اصطناعي في بياناتها</li>", "<p>المشاهد لا تحمل وسم IPTC</p>", "<p>Our scene files carry no AI metadata.</p>"]
+    good = "<li>والصورة البيضاء بلا وسم لأنها قصّ لمنتجك الحقيقي.</li><li>والصورة البيضاء بلا إشارة.</li>"
+    if not all(check_ai_tag_claims(b) for b in bad) or check_ai_tag_claims(good):
+        raise SystemExit("فحص نفي وسم الذكاء الاصطناعي (البند 180) لا يلتقط العيب أو يلتقط جملة الصورة البيضاء")
 
 
 def selftest_platform_sources(rendered):
@@ -312,6 +334,10 @@ def main():
     if unsourced:
         raise SystemExit("شروط المنصات بلا مصدر وتاريخ قراءة (البند 98):\n" + "\n".join(unsourced))
     selftest_platform_sources(rendered)
+    denials = [f"{f.relative_to(WEB)}: {p}" for f, page in [*outputs.items(), *others.items()] for p in check_ai_tag_claims(page)]
+    if denials:
+        raise SystemExit("جملة تنفي وسم الذكاء الاصطناعي عن ملفاتنا (البند 180):\n" + "\n".join(denials))
+    selftest_ai_tag_claims()
     urls = [(DOMAIN + "/", "1.0", HOME_UPDATED)]
     for meta, page in rendered:
         out = WEB / meta["slug"] / "index.html"
