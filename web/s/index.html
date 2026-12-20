@@ -89,10 +89,24 @@
         el("figcaption", {}, el("a", { href: src, target: "_blank", rel: "noopener" }, "افتح الصورة بالحجم الكامل")))));
   }
 
+  // دقائق منذ إنشاء الطلب (created_at من D1 بتوقيت UTC بصيغة "YYYY-MM-DD HH:MM:SS")
+  const ageMin = (o) => {
+    const t = Date.parse(String(o.created_at || "").replace(" ", "T") + "Z");
+    return Number.isFinite(t) ? Math.max(0, (Date.now() - t) / 60000) : Infinity;
+  };
+
   function waiting(o, what) {
+    const sample = what === "العيّنة";
     if (o.status === "queued") {
       const ahead = o.ahead || 0;
-      return el("p", {}, `${what} في الطابور${ahead ? `، وقبله ${ahead} ${ahead === 1 ? "طلب" : "طلبات"}` : "، وهو التالي"}. تصل عادةً خلال 2–6 ساعات، وهذه الصفحة تتحدّث وحدها.`);
+      const count = ahead === 1 ? "طلب واحد" : ahead === 2 ? "طلبان" : `${ahead} ${ahead > 10 ? "طلباً" : "طلبات"}`;
+      const pos = ahead ? `، وقبل${sample ? "ها" : "ه"} ${count}` : sample ? "، وهي التالية" : "، وهو التالي";
+      // جهاز التصوير يلتقط العيّنة خلال ثوانٍ وتجهز في نحو 5–10 دقائق لكل طلب أمامها؛ فإن طال الانتظار أكثر فقد تأخّر البدء
+      const lo = (ahead + 1) * 5, hi = (ahead + 1) * 10;
+      if (sample && ageMin(o) <= hi + 2) {
+        return el("p", {}, `${what} في الطابور${pos}. حين يعمل جهاز التصوير تجهز العيّنة في نحو ${lo}–${hi} ${hi > 10 ? "دقيقة" : "دقائق"}، فابقَ في هذه الصفحة: تتحدّث وحدها.`);
+      }
+      return el("p", {}, `${what} في الطابور${pos}. ${sample ? "تأخّر البدء أكثر من المعتاد، و" : ""}تصل عادةً خلال 2–6 ساعات، وهذه الصفحة تتحدّث وحدها.`);
     }
     return el("p", {}, `نصوّر منتجك الآن 🎬 ${what === "العيّنة" ? "تستغرق العيّنة دقائق" : "تستغرق الحزمة أقل من ساعة عادةً"}، وهذه الصفحة تتحدّث وحدها.`);
   }
