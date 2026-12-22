@@ -1,5 +1,5 @@
 ---
-description: فحص صحة سريع للمشروعين (درس Boris Cherny 20.1)
+description: فحص صحة سريع للمشاريع الثلاثة (درس Boris Cherny 20.1)
 ---
 1. شغّل كل الفحوص من قسم «الفحوص» في CLAUDE.md، ولخّص النتيجة في سطر لكل مشروع.
 2. افتح https://api.sawwerha.app/health و https://sawwerha.app و https://mustahaqati.org و https://emtithali.com وتأكد أنها تعمل.
