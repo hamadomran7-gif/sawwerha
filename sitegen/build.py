@@ -160,7 +160,9 @@ def platform_src(lang, text):
 def faq_html(meta, ui):
     if not meta.get("faq"):
         return ""
-    items = "".join(f"<details><summary>{esc(q['q'])}</summary><p>{esc(q['a'])}</p>{platform_src(meta['lang'], q['a'])}</details>"
+    # «src» اختياري في السؤال: فقرة مصدر (HTML من ملف الصفحة نفسه) برابطها وتاريخ قراءتها تحت الجواب (البند 185)
+    src = lambda q: f'<p class="src">{q["src"]}</p>' if q.get("src") else ""
+    items = "".join(f"<details><summary>{esc(q['q'])}</summary><p>{esc(q['a'])}</p>{platform_src(meta['lang'], q['a'])}{src(q)}</details>"
                     for q in meta["faq"])
     return f'<section class="faq" aria-labelledby="faq"><h2 id="faq">{ui["faq"]}</h2>{items}</section>'
 
