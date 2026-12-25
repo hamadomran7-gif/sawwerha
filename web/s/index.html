@@ -34,6 +34,7 @@
 </header>
 
 <main class="wrap">
+  <p class="svc-status" id="svcStatus" role="status" hidden>جهاز التصوير متوقف الآن، فلن تجهز صورتك في الوقت المعتاد. طلبك محفوظ ويُجهَّز حين يعود الجهاز، وهذه الصفحة تتحدّث وحدها. للاستفسار: <a href="mailto:support@sawwerha.app">support@sawwerha.app</a></p>
   <div id="app" aria-live="polite"><p class="muted">نحمّل طلبك…</p></div>
 </main>
 
@@ -41,6 +42,7 @@
   <nav aria-label="السياسات"><a href="/">الرئيسية</a><a href="/try/">رفع صورة جديدة</a><a href="/terms">الشروط والاسترداد</a><a href="/privacy">الخصوصية</a><a href="mailto:support@sawwerha.app">support@sawwerha.app</a></nav>
 </footer>
 
+<script defer src="/assets/svc-status.js"></script>
 <script>
 (() => {
   const API = "https://api.sawwerha.app";

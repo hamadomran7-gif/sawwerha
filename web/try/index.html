@@ -50,6 +50,7 @@
   </section>
 
   <form id="f" class="card" style="position:relative" novalidate>
+    <p class="svc-status" id="svcStatus" role="status" hidden>جهاز التصوير متوقف الآن، فلن تصل عيّنتك في الوقت المعتاد. يمكنك الرفع الآن، وتُجهَّز صورتك حين يعود الجهاز. للاستفسار: <a href="mailto:support@sawwerha.app">support@sawwerha.app</a></p>
     <label class="drop" for="file">
       <input id="file" name="file" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif">
       <img id="preview" alt="معاينة صورة المنتج" hidden>
@@ -90,6 +91,7 @@
   <p>صوّرها — خدمة إماراتية من أم القيوين.</p>
 </footer>
 
+<script defer src="/assets/svc-status.js"></script>
 <script>
 (() => {
   const API = "https://api.sawwerha.app";

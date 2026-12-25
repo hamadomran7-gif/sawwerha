@@ -260,6 +260,21 @@ test("/health يعرض حالة وكيل الإنتاج وعدد الطلبات 
   assert.equal(JSON.stringify(Object.keys(waiting).sort()), JSON.stringify(["agent", "brand", "ok", "queue", "wait_min"]));
 });
 
+test("/health يسمح لصفحات الموقع وحدها بقراءته (سطر حالة الإنتاج، m0denaqvxev.2859430)", async () => {
+  const get = (origin) => worker.fetch(new Request("https://bot.test/health", origin ? { headers: { Origin: origin } } : {}), env, ctx());
+  const site = await get("https://sawwerha.app");
+  assert.equal(site.status, 200);
+  assert.equal(site.headers.get("Access-Control-Allow-Origin"), "https://sawwerha.app");
+  assert.equal(site.headers.get("Cache-Control"), "no-store");
+  assert.match(site.headers.get("Vary") || "", /Origin/);
+  assert.equal(typeof (await site.json()).agent, "string");
+  assert.equal((await get("https://www.sawwerha.app")).headers.get("Access-Control-Allow-Origin"), "https://www.sawwerha.app");
+  assert.equal((await get("https://evil.example")).headers.get("Access-Control-Allow-Origin"), null);
+  const plain = await get(null);
+  assert.equal(plain.headers.get("Access-Control-Allow-Origin"), null);
+  assert.equal((await plain.json()).ok, true);
+});
+
 test("واجهة الوكيل محمية", async () => {
   const r = await worker.fetch(new Request("https://bot.test/api/jobs/next"), env, ctx());
   assert.equal(r.status, 401);

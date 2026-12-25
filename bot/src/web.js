@@ -60,6 +60,11 @@ function corsHeaders(cfg, origin) {
   };
 }
 
+/** رؤوس CORS لأصول الموقع وحدها، لتقرأ صفحاته /health فتُظهر سطر حالة الإنتاج (بند طابور اللوحة m0denaqvxev.2859430). */
+export function siteCors(request, env) {
+  return corsHeaders(webConfig(env), request.headers.get("Origin"));
+}
+
 function reply(cors, data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,

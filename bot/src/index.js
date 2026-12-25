@@ -5,10 +5,10 @@ import * as wa from "./wa.js";
 import * as db from "./db.js";
 import { createPaymentLink, isPaid } from "./payments.js";
 import { putMedia, getMedia } from "./media.js";
-import { handleWeb, isWebPhone } from "./web.js";
+import { handleWeb, isWebPhone, siteCors } from "./web.js";
 import * as fatoorati from "./fatoorati-wa.js";
 
-const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8" } });
+const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...headers } });
 const unauthorized = () => json({ error: "unauthorized" }, 401);
 
 // أرقام الاختبار الداخلية (971000000xxx): تُنتَج صورها دون تسليم عبر واتساب
@@ -540,7 +540,8 @@ export default {
     }
     if (url.pathname.startsWith("/web/")) return handleWeb(request, env, url);
     if (url.pathname.startsWith("/api/")) return handleAgent(request, env, url);
-    if (url.pathname === "/health") return json({ ok: true, brand: env.BRAND, ...(await productionStatus(env)) });
+    // CORS لأصول الموقع: صفحاته تقرأ /health فتُظهر تنبيهاً حين يكون وكيل الإنتاج offline (m0denaqvxev.2859430)
+    if (url.pathname === "/health") return json({ ok: true, brand: env.BRAND, ...(await productionStatus(env)) }, 200, { "Cache-Control": "no-store", ...siteCors(request, env) });
     return new Response("Sawwerha bot", { status: 200 });
   },
   async scheduled(event, env, ctx) {
