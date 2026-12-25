@@ -1,0 +1,47 @@
+# صفحات مزوّدين تُحجب عن Google وحده (البند 183، قرار الوكيل المفوَّض 25 ديسمبر 2026). يقرؤها gen/providers.py وtests/google-noindex.test.mjs.
+# المعيار: ظهورها 0 في Search Console من 12 نوفمبر إلى 24 ديسمبر 2026 (قُرئ 25 ديسمبر). الـ92 صفحة بقالب واحد، وهذه 43 منها.
+# الوسم googlebot لا robots: عامل Cloudflare «emtithali-seo» أمام النطاق يحذف meta robots من كل صفحة، فلا يصل إلى Google.
+# الصفحات تبقى حية ومربوطة من ‎/providers‎، وتخرج من sitemap.xml وحدها. التراجع: git revert ثم النشر.
+a-cube
+aiverix
+ardentax
+azdan
+azentio
+bdo
+cleartax
+comarch
+complyance
+covoro
+cygnet
+docflow
+dofort
+edicom
+ey
+flick
+focus-softnet
+fonoa
+gurusoft
+hamt-evatra
+infinite-it
+kasa
+kpi-suitetech
+lightidea
+marmin
+mars-it-solutions
+mcbitss
+oxinus
+pact
+qvalia
+samsotech
+skill-quotient
+taxilla
+techventures
+tronstride
+unified-ssk
+veutel
+wafeq
+web-masters
+webtel
+young-global
+zennovate
+zoho

@@ -8,6 +8,7 @@
 //   await __deployBot('<commit>')             // ينشر sawwerha-bot ويحدّث AGENT_REV فيتحدث الوكيل على الجهاز تلقائياً، ومتغيرات [vars] من bot/wrangler.toml
 //   await __deployBot('<commit>', { dryRun: true }) // يعرض المتغيرات التي ستتغيّر دون نشر
 //   await __sql('SELECT ...')                 // استعلام D1
+//   await __leads()                           // عدد طلبات امتثالي الحقيقية بلا بيانات شخصية (يستبعد الاختبار من محتواه)
 //   await __deployAccount('mustahaqati')      // الحساب الذي يربط نطاق السكربت به؛ تستدعيه دوال النشر الثلاث قبل أي رفع (حارس الحساب)
 (() => {
   const REPO = "hamadomran7-gif/sawwerha";
@@ -259,6 +260,28 @@
   };
   // await __deployPages('dalilalfawtara', 'emtithali/site', '<commit>', { domain: 'emtithali.com', branch: 'main' })
   // branch 'main' = الإنتاج؛ أي فرع آخر (مثل claude-preview) = نسخة معاينة على dalilalfawtara-9ru.pages.dev
+  // عدّ طلبات امتثالي من KV «dalil-leads» دون إخراج أي بيانات شخصية. الاختبار يُعرف من اسمه أو مصدره، لا من مفتاحه:
+  // أربعة اختبارات من وكلائنا عُدّت «طلبات حقيقية» من 18 نوفمبر إلى 25 ديسمبر 2026 لأن العدّ كان بالمفاتيح وحدها.
+  // ما لا يُقرأ يظهر في unread ولا يُسقط، فلا يضيع طلب حقيقي بصمت.
+  window.__isTestLead = (r) => /launch-check|agent-test|claude[\w-]*test/i.test(r.source || "") || /^\s*(test\b|اختبار|فحص)/i.test(r.name || "");
+  window.__leads = async () => {
+    const base = `/accounts/${await __pagesAccount("dalilalfawtara", "emtithali.com")}/storage/kv/namespaces`;
+    const ns = (await __cf(`${base}?per_page=100`)).result.find((n) => n.title === "dalil-leads");
+    const keys = (await __cf(`${base}/${ns.id}/keys?limit=1000`)).result.map((k) => k.name);
+    const out = { real: 0, byKind: {}, realKeys: [], uses: 0, tests: 0, unread: [] };
+    const testRefs = new Set();
+    for (const k of keys.filter((x) => x.startsWith("lead:"))) {
+      const r = await __cf(`${base}/${ns.id}/values/${encodeURIComponent(k)}`);
+      if (!r || !r.received_at) { out.unread.push(k); continue; }
+      if (__isTestLead(r)) { out.tests++; if (r.ref) testRefs.add(r.ref); continue; }
+      out.real++;
+      out.realKeys.push(k);
+      out.byKind[r.kind || "quote"] = (out.byKind[r.kind || "quote"] || 0) + 1;
+    }
+    out.uses = keys.filter((x) => x.startsWith("use:") && !testRefs.has(x.slice(4))).length; // مستعملو «فاتورتي»
+    return out;
+  };
+
   window.__deployPages = async (project, dir, rev, opts = {}) => {
     const A = opts.account || (opts.domain ? await __pagesAccount(project, opts.domain) : null);
     if (!A) return { step: "account", msg: "لم يُعثر على حساب فيه المشروع والنطاق" };
