@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-امتثالي — البند 57 في «طابور البناء»: صفحة إنجليزية بقائمة مزوّدي خدمات الفوترة الإلكترونية المعتمدين (91 مزوّداً منذ البند 121، و90 منذ البند 92).
+امتثالي — البند 57 في «طابور البناء»: صفحة إنجليزية بقائمة مزوّدي خدمات الفوترة الإلكترونية المعتمدين (93 مزوّداً منذ البند 188، و92 منذ البند 173، و91 منذ البند 121، و90 منذ البند 92).
 بلا اعتماديات: python3 emtithali/gen/asp_en.py [مجلد_الإخراج]   (الافتراضي emtithali/site)
 
 يكتب: uae-accredited-service-providers.html → https://emtithali.com/uae-accredited-service-providers
@@ -32,6 +32,9 @@
   ومقطع البصمة يعطي 5,584 بايتاً وEN_SHA256 الجديدة؛ والجديد الصف 37 «GURUSOFT HUB IT SOLUTIONS L.L.C» (138024،
   www.guru-soft.com/en/united-arab-emirates)، وصار اسم الصف 51 «MARS IT Solutions L.L.C - FZ» كالعربية؛ فالفرق عن ROWS باقٍ في الصفوف 15 و73
   (الشرطة) و32 («LLC»)؛ وREAD_ON صار 17 December 2026.)
+  (25 ديسمبر 2026، وكيل البناء، البند 188: أُعيدت قراءتها في تبويبه بالمتصفح المدمج 17:57:49Z: جدول واحد، 93 صفاً بترتيب العربية نفسه،
+  ومقطع البصمة يعطي 5,647 بايتاً وEN_SHA256 الجديدة؛ والجديد الصف 27 «EF Intelligence L.L.C-FZ (ETHICFIN)» (176008، www.ethicfin.com)
+  ولا تغيير في غيره؛ فالفرق عن ROWS باقٍ في الصفوف 15 و74 (الشرطة) و33 («LLC»)؛ وREAD_ON صار 25 December 2026.)
 - موعد من إيرادهم دون 50 مليون درهم: المادة 5 (1) (ب) من القرار الوزاري 244 لسنة 2025 (D244_EN)، قُرئت في التشغيل نفسه:
   التعيين حتى 31 مارس 2027 والتطبيق حتى 1 يوليو 2027. (القرار 66 لسنة 2026 يستبدل الفقرة (أ) وحدها.)
 - حقول النموذج ونص الموافقة والملاحظة التجريبية من site/index.html ‏(#lead-form، و CONFIG.staging = true)،
@@ -59,8 +62,8 @@ PATH = "/uae-accredited-service-providers"
 URL = SITE + PATH
 MOF_EN = "https://mof.gov.ae/en/about-us/initiatives/einvoicing/einvoicing-accredited-service-providers-asps/"
 D244_EN = "https://mof.gov.ae/wp-content/uploads/2025/09/Ministerial-Decision-No.-244-of-2025-on-the-Implementation-of-the-Electronic-Invoicing-System.pdf"
-EN_SHA256 = "fb88a984a08a36d7715124317328c4c2520df784dc83e06888c27513145ef1dd"
-READ_ON = "17 December 2026"  # تاريخ قراءتنا للقائمة (البند 173، وقبله 2 ديسمبر للبند 121 و30 نوفمبر للبند 110 و27 نوفمبر للبند 92 و24 نوفمبر للبند 70)؛ لا تاريخ تذييل mof.gov.ae
+EN_SHA256 = "0e73e93934e24e789e4ba5edc0e0ea5ddf5d01b83a70471423d9fe2c3d862b92"
+READ_ON = "25 December 2026"  # تاريخ قراءتنا للقائمة (البند 188، وقبله 17 ديسمبر للبند 173 و2 ديسمبر للبند 121 و30 نوفمبر للبند 110 و27 نوفمبر للبند 92 و24 نوفمبر للبند 70)؛ لا تاريخ تذييل mof.gov.ae
 SRC = "asp-en"
 
 
