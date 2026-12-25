@@ -171,6 +171,7 @@ def page():
 <style>.asp td:last-child{{white-space:nowrap}}</style>
 </head>
 <body>
+<div class="ribbon" data-nosnippet>Pre-launch trial version: we have not started passing requests to providers yet.</div>
 <header class="top">
   <div class="top-in">
     <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><path d="M6.5 12.5l3.6 3.7L17.5 8"/></svg>Emtithali<small>Independent, non-government</small></a>
