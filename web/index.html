@@ -20,6 +20,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<style>
+  /* حركة الرئيسية بـCSS وحده، بلا مكتبة من طرف ثالث. المحتوى ظاهر افتراضياً، والحركة لمن لم يطلب تقليلها، وحركة التمرير في المتصفح الذي يدعم view() فقط. */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes ba-reveal { from { clip-path: inset(0 0 0 100%) } to { clip-path: inset(0 0 0 0) } }
+    .ba figure.after { animation: ba-reveal 1.1s cubic-bezier(.25, 1, .5, 1) .25s backwards }
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes rise { from { opacity: 0; translate: 0 24px } }
+      .step, .gallery figure, .plan, .promise > div {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+</style>
 </head>
 <body data-lang="ar">
 <header class="wrap top">
@@ -130,20 +145,6 @@
   var saved = "ar"; try{ saved = localStorage.getItem("sawwerha-lang") || "ar"; }catch(e){}
   setLang(saved);
   document.getElementById("langBtn").addEventListener("click", function(e){ e.preventDefault(); setLang(body.getAttribute("data-lang") === "ar" ? "en" : "ar"); });
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script>
-  // حركة خفيفة عند التمرير (GSAP). المحتوى ظاهر بالكامل إن لم تُحمَّل المكتبة أو طلب المستخدم تقليل الحركة.
-  window.addEventListener("load", function(){
-    if (!window.gsap || !window.ScrollTrigger) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.from(".ba figure.after", { clipPath: "inset(0 0 0 100%)", duration: 1.1, ease: "power3.out", delay: .25 });
-    gsap.utils.toArray(".step, .gallery figure, .plan, .promise > div").forEach(function(el, i){
-      gsap.from(el, { y: 24, opacity: 0, duration: .6, ease: "power2.out", delay: (i % 4) * .06, scrollTrigger: { trigger: el, start: "top 88%", once: true } });
-    });
-  });
 </script>
 </body>
 </html>

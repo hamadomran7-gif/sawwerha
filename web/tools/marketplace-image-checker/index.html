@@ -111,7 +111,7 @@
       var isJpeg=/jpe?g/i.test(f.type)||/\.jpe?g$/i.test(f.name), mb=f.size/1048576, ratio=W/H;
       meta.textContent=fmt(W)+' × '+fmt(H)+' بكسل · '+(f.type||'غير معروف')+' · '+mb.toFixed(2)+' ميغابايت';
       var bgPure = purePct>=97, bgNear = nearPct>=97;
-      var noon=document.getElementById('noon'), amz=document.getElementById('amazon'); noon.innerHTML=''; amz.innerHTML='';
+      var noon=document.getElementById('noon'), amz=document.getElementById('amazon'); noon.replaceChildren(); amz.replaceChildren();
       noon.appendChild(li(bgNear?true:false,'خلفية بيضاء', 'حواف الصورة بيضاء بنسبة '+nearPct.toFixed(0)+'% (نون تطلب أبيض نقياً لكل الفئات عدا الأزياء)'));
       if(!bgNear){ noon.appendChild(li(false,'نسبة المنتج من الإطار','تعذّر قياسها لأن الخلفية ليست بيضاء')); }
       else noon.appendChild(li(fill>=70 && fill<=85?true:'warn','نسبة المنتج من الإطار '+fill.toFixed(0)+'%', fill>85?'نون: هامش 10% أعلى وأسفل إن صُوّر المنتج عمودياً، و5% على الجانبين إن صُوّر أفقياً':fill<70?'المنتج صغير في الإطار؛ ونون لا تحدد نسبة تغطية للصورة الأساسية (شرط 70–80% في مقالتها لبقية الصور)':'ضمن التوصية'));
