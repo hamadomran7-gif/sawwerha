@@ -7,7 +7,7 @@
 يكتب:
   providers.html                 → https://emtithali.com/providers        (فهرس الدليل)
   providers/<slug>.html          → https://emtithali.com/providers/<slug> (N صفحة)
-  sitemap-providers.xml          → N + 1 عنواناً تُدمج في sitemap.xml
+  sitemap-providers.xml          → الفهرس وصفحات المزوّدين غير المحجوبة عن Google، تُدمج في sitemap.xml
   MANIFEST.txt                   → SHA-256 لكل ملف
 إن كان اصطلاح المستودع <slug>/index.html فغيّر write_page() وحدها؛ الروابط الداخلية بلا شرطة أخيرة.
 
@@ -79,7 +79,7 @@ AS_OF = "18 نوفمبر 2026"
 AS_OF_ISO = "2026-11-18"
 LIST_AS_OF = "25 ديسمبر 2026"  # آخر قراءة ومطابقة للأعمدة الأربعة للقائمة كلها (البند 188، وقبله 17 ديسمبر للبند 173 و2 ديسمبر للبند 121 و27 نوفمبر للبند 92 و23 نوفمبر للبند 65): تاريخ القائمة في كل الصفحات
 LIST_AS_OF_ISO = "2026-12-25"  # lastmod صفحات الدليل في الخريطة (تغيّر عدد القائمة في كل صفحة وترتيب الصفوف 27–93)
-PAGES_ISO = "2026-11-29"  # آخر تغيير في قالب صفحات المزوّدين وحدها (البند 103: رابط ASP_LINK)؛ lastmod كل صفحة مزوّد = الأحدث منه ومن LIST_AS_OF_ISO، والفهرس لم يتغيّر
+PAGES_ISO = "2026-12-26"  # آخر تغيير في قالب صفحات الدليل (البند 183: حذف شريط «نسخة تجريبية»)؛ lastmod كل صفحة = الأحدث منه ومن LIST_AS_OF_ISO
 # بصمة الأعمدة الأربعة للقائمة يوم LIST_AS_OF بمقطع البصمة أعلاه (93 صفاً، 5,641 بايتاً)؛ main() تتوقف إن لم تطابقها ROWS
 LIST_SHA256 = "38e1bff2ddc21bde5ca79ef9a0768967996322e9b06d559c768a692aa8add069"
 SITE = "https://emtithali.com"
@@ -184,6 +184,10 @@ ROWS = [
 ]
 
 N = len(ROWS)  # عدد المزوّدين في القائمة يوم LIST_AS_OF؛ منه وحده كل «N مزوّداً» و«من N» في الصفحات المولّدة (البند 92)
+# صفحات تُحجب عن Google وحده وتخرج من الخريطة (البند 183)؛ السبب والمعيار في رأس الملف
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "providers-google-noindex.txt"), encoding="utf-8") as _f:
+    GOOGLE_NOINDEX = {x.strip() for x in _f if x.strip() and not x.startswith("#")}
+assert GOOGLE_NOINDEX <= {r[4] for r in ROWS}, GOOGLE_NOINDEX - {r[4] for r in ROWS}
 NUM = {r[4]: r[0] for r in ROWS}  # الترتيب في القائمة لكل slug؛ المجموعات أدناه بالـslug فلا يفسدها إدراج مزوّد جديد
 
 
@@ -413,8 +417,7 @@ HEAD_COMMON = """<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css">"""
 
 def header(src):
-    return f"""<div class="ribbon" data-nosnippet>نسخة تجريبية قبل الإطلاق.</div>
-<header class="top">
+    return f"""<header class="top">
   <div class="top-in">
     <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><path d="M6.5 12.5l3.6 3.7L17.5 8"/></svg>امتثالي<small>منصة مستقلة، غير حكومية</small></a>
     <nav class="nav" aria-label="أقسام الموقع">
@@ -458,6 +461,7 @@ def provider_page(i):
     dn = disp(n, name)
     url = f"{SITE}/providers/{slug}"
     src = f"provider-{slug}"
+    hide = '\n<meta name="googlebot" content="noindex,follow">' if slug in GOOGLE_NOINDEX else ""
     ao = LIST_AS_OF  # تاريخ القائمة: قُرئت كلها وطابقت ROWS يوم LIST_AS_OF (البند 92)
     title = f"{dn}: مزوّد فوترة إلكترونية معتمد في الإمارات، رقم الاعتماد {acc}"
     sh = SHEET.get(n, {})
@@ -490,7 +494,7 @@ def provider_page(i):
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">{hide}
 <title>{esc(title)} | امتثالي</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
@@ -717,8 +721,8 @@ def main():
     for i in range(len(ROWS)):
         files[f"providers/{ROWS[i][4]}.html"] = provider_page(i)
     page_iso = max(LIST_AS_OF_ISO, PAGES_ISO)
-    urls = [(f"{SITE}/providers", LIST_AS_OF_ISO)] + [(f"{SITE}/providers/{r[4]}", page_iso) for r in ROWS]
-    files["sitemap-providers.xml"] = (f"<!-- {N + 1} عنواناً تُدمج في sitemap.xml -->\n" +
+    urls = [(f"{SITE}/providers", page_iso)] + [(f"{SITE}/providers/{r[4]}", page_iso) for r in ROWS if r[4] not in GOOGLE_NOINDEX]
+    files["sitemap-providers.xml"] = (f"<!-- {len(urls)} عنواناً تُدمج في sitemap.xml -->\n" +
         "\n".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls) + "\n")
     man = []
     for rel, text in files.items():
