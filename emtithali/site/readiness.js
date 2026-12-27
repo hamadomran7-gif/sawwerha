@@ -23,7 +23,8 @@
   function assess(a, today){
     var p = PLANS[a.cat];
     var r = { cat: a.cat, asp: mk(p.asp), live: mk(p.live) };
-    r.inScope = !!(a.b2b || a.b2g);
+    r.excluded = !!a.np && a.cat !== 'gov';
+    r.inScope = !r.excluded && !!(a.b2b || a.b2g);
     r.aspDays = dayDiff(today, r.asp);
     r.liveDays = dayDiff(today, r.live);
     r.appointed = a.asp === 'yes';
@@ -52,19 +53,23 @@
   function days(n){ return EN ? n + (n === 1 ? ' day' : ' days') : plural(n, 'يوم واحد', 'يومان', 'أيام', 'يوماً'); }
   function months(n){ return EN ? n + (n === 1 ? ' month' : ' months') : plural(n, 'شهر واحد', 'شهران', 'أشهر', 'شهراً'); }
   var T = EN ? {
-    inScope: 'In scope', outScope: 'Not in scope for now',
+    inScope: 'In scope', outScope: 'Not in scope for now', exScope: 'Excluded',
     phase: { sme: 'Businesses with revenue below AED 50 million', large: 'Businesses with revenue of AED 50 million or more', gov: 'Government entities' },
     whyOut: 'Sales to individuals only, until a Ministerial Decision says otherwise',
+    whyEx: 'Under Ministerial Decision 269 of 2026, while you are not required to register',
     left: function(n){ return n > 0 ? days(n) + ' left' : (n === 0 ? 'Today is the deadline' : 'Passed ' + days(-n) + ' ago'); },
     done: '✓ Provider appointed',
     fineSoon: 'If you miss the appointment deadline: AED 5,000, then AED 5,000 for each further month or part of a month, up to AED 50,000 in any 12 consecutive months.',
     fineLate: function(r){ return 'Your appointment deadline passed on ' + fmt(r.asp) + ' (' + days(-r.aspDays) + ' ago). Cabinet Decision 173 of 2026 treats not appointing a provider as a violation: AED 5,000, then AED 5,000 for each month or part of a month, up to AED 50,000 in any 12 consecutive months. It does not say from when the penalty is counted, so we do not assume it applies to you, or that it does not. Appoint your provider now and ask the Ministry of Finance or your provider about your position.' + (r.liveDays >= 0 ? ' The go-live date of ' + fmt(r.live) + ' still stands.' : ''); },
     fineLive: function(r){ return 'The same fines apply if you do not go live by ' + fmt(r.live) + ': AED 5,000, then AED 5,000 a month, up to AED 50,000 in any 12 consecutive months.'; },
     fineOut: 'No fine applies to sales to individuals for now.',
+    fineEx: 'No late-appointment fine applies to excluded transactions.',
     stampEst: 'Estimate', stampDue: 'Check your status', stampNone: 'No fine now',
     steps: {
       outA: ['You do not need a provider now while all your sales are to individuals. ', ['Read why', '/b2c']],
       outB: 'If you start invoicing a business or a government entity, those transactions are in scope: run the check again.',
+      exA: ['Ministerial Decision No. 269 of 2026 excludes “Business Transactions carried out by a natural person who is not a Taxable Person” (', ['text', 'https://mof.gov.ae/wp-content/uploads/2026/12/Ministerial-Decision-No.-269-of-2026-amending-MD-No.-243-of-2025-En.pdf'], '), and Ministerial Decision No. 243 of 2025 defines a Taxable Person as “Each Person that is registered or obligated to be registered for Tax purposes under the VAT Law” (', ['consolidated text', 'https://mof.gov.ae/wp-content/uploads/2026/12/Ministerial-Decision-No.-243-of-2025-and-its-amendments-%E2%80%93-Consolidated-version-En.pdf'], '). ', ['Details (Arabic)', '/vat-unregistered']],
+      exB: 'If you are required to register for VAT, you are in scope even if you have not registered, and so you are if you register voluntarily: untick the box in question 1 and run the check again.',
       unsure: 'First check your EmaraTax account, or ask your software provider, whether an Accredited Service Provider is appointed for your business.',
       suite: 'With manual or Excel invoices, accounting software that includes e-invoicing usually fits: it issues the invoice in the required format, sends it and reports it.',
       connect: 'With an existing system, a platform that connects it to an Accredited Service Provider usually fits, or your own software’s e-invoicing if it is on the Ministry of Finance list.',
@@ -78,19 +83,23 @@
       golive: function(r){ return 'Start issuing through the provider by ' + fmt(r.live) + ', and tell it about any change to your registered details.'; }
     }
   } : {
-    inScope: 'خاضع للنظام', outScope: 'غير خاضع حالياً',
+    inScope: 'خاضع للنظام', outScope: 'غير خاضع حالياً', exScope: 'معاملاتك مستثناة',
     phase: { sme: 'المنشآت التي يقل إيرادها عن 50 مليون درهم', large: 'المنشآت التي يبلغ إيرادها 50 مليون درهم أو أكثر', gov: 'الجهات الحكومية' },
     whyOut: 'مبيعاتك لأفراد فقط، إلى أن يصدر قرار من الوزير',
+    whyEx: 'بالقرار الوزاري 269 لسنة 2026، ما دمت غير ملزم بالتسجيل',
     left: function(n){ return n > 0 ? 'باقٍ ' + days(n) : (n === 0 ? 'الموعد اليوم' : 'مضى الموعد منذ ' + days(-n)); },
     done: '✓ عيّنت المزوّد',
     fineSoon: 'إن فاتك موعد التعيين: 5,000 درهم، ثم 5,000 درهم عن كل شهر أو جزء منه يستمر فيه التأخير، بحد أقصى 50,000 درهم خلال أي 12 شهراً متتالية.',
     fineLate: function(r){ return 'انقضى موعد التعيين في ' + fmt(r.asp) + ' (منذ ' + days(-r.aspDays) + '). ويعدّ قرار مجلس الوزراء رقم 173 لسنة 2026 عدم تعيين المزوّد مخالفةً غرامتها 5,000 درهم، ثم 5,000 درهم عن كل شهر أو جزء منه، بحد أقصى 50,000 درهم خلال أي 12 شهراً متتالية، ولا يحدد تاريخ بدء احتسابها، فلا نجزم بسريانها عليك ولا بعدمه. عيّن مزوّدك الآن، واسأل وزارة المالية أو مزوّدك عن وضعك.' + (r.liveDays >= 0 ? ' وموعد التطبيق ' + fmt(r.live) + ' قائم.' : ''); },
     fineLive: function(r){ return 'الغرامة نفسها تسري إن لم تطبّق النظام في موعد أقصاه ' + fmt(r.live) + ': 5,000 درهم، ثم 5,000 درهم كل شهر، بحد أقصى 50,000 درهم خلال أي 12 شهراً متتالية.'; },
     fineOut: 'لا غرامة على البيع للأفراد حالياً.',
+    fineEx: 'لا غرامة تأخر على معاملات مستثناة.',
     stampEst: 'تقدير', stampDue: 'تحقق من وضعك', stampNone: 'لا غرامة الآن',
     steps: {
       outA: ['لا يلزمك تعيين مزوّد الآن ما دامت مبيعاتك كلها لأفراد. ', ['اقرأ السبب', '/b2c']],
       outB: 'إن بدأت تصدر فاتورة لشركة أو جهة حكومية فأنت مشمول في تلك المعاملات، فأعد الفحص.',
+      exA: ['استثنى القرار الوزاري رقم 269 لسنة 2026 «معاملات الأعمال التي يجريها الشخص الطبيعي الذي لا يكون خاضع للضريبة» (', ['نصه', 'https://mof.gov.ae/wp-content/uploads/2026/12/Ministerial-Decision-No.-269-of-2026-amending-MD-No.-243-of-2025-Ar.pdf'], ')، والخاضع للضريبة في القرار الوزاري 243 لسنة 2025 «كل شخص مسجل أو ملزم بالتسجيل لغايات الضريبة بموجب قانون ضريبة القيمة المضافة» (', ['النسخة الموحّدة', 'https://mof.gov.ae/wp-content/uploads/2026/12/Ministerial-Decision-No.-243-of-2025-and-its-amendments-%E2%80%93-Consolidated-version-Ar.pdf'], '). ', ['التفاصيل', '/vat-unregistered']],
+      exB: 'إن لزمك التسجيل في ضريبة القيمة المضافة فأنت داخل النطاق ولو لم تسجّل، وكذلك إن سجّلت طوعاً: أزل العلامة من السؤال الأول وأعد الفحص.',
       unsure: 'تحقق أولاً من حسابك في «إمارات تاكس»، أو اسأل مزوّد برنامجك، هل عُيّن مزوّد خدمة معتمد لمنشأتك.',
       suite: 'من يصدر فواتيره يدوياً أو من Excel يناسبه غالباً برنامج محاسبة يتضمن الفوترة الإلكترونية: يصدر الفاتورة بالصيغة المعتمدة ويرسلها ويبلّغ بها.',
       connect: 'من لديه نظام قائم تناسبه غالباً منصة تربط نظامه بمزوّد معتمد، أو حل برنامجه نفسه إن كان مدرجاً في قائمة وزارة المالية.',
@@ -122,11 +131,13 @@
   }
   function show(){
     var a = { cat: val('rc-cat') || 'sme', b2b: $('rc-b2b').checked, b2g: $('rc-b2g').checked, b2c: $('rc-b2c').checked,
+              np: !!($('rc-np') && $('rc-np').checked),
               volume: $('rc-volume').value, system: $('rc-system').value, asp: val('rc-asp') || 'no' };
+    if ($('rc-np-row')) $('rc-np-row').hidden = a.cat === 'gov';
     var r = assess(a, new Date());
     var s = T.steps, list = $('rc-steps');
-    $('rc-status').textContent = r.inScope ? T.inScope : T.outScope;
-    $('rc-phase').textContent = r.inScope ? T.phase[r.cat] : T.whyOut;
+    $('rc-status').textContent = r.excluded ? T.exScope : (r.inScope ? T.inScope : T.outScope);
+    $('rc-phase').textContent = r.excluded ? T.whyEx : (r.inScope ? T.phase[r.cat] : T.whyOut);
     $('rc-c-asp').hidden = !r.inScope;
     $('rc-c-live').hidden = !r.inScope;
     $('rc-asp').textContent = fmt(r.asp);
@@ -136,12 +147,14 @@
     setPill($('rc-live-left'), $('rc-c-live'), r.liveDays < 0 ? 'late' : (r.liveDays <= 60 ? 'warn' : ''), T.left(r.liveDays));
 
     var stamp = $('rc-stamp');
-    if (!r.inScope) { $('rc-fine').textContent = T.fineOut; stamp.className = 'stamp ok'; stamp.textContent = T.stampNone; }
+    if (r.excluded) { $('rc-fine').textContent = T.fineEx; stamp.className = 'stamp ok'; stamp.textContent = T.stampNone; }
+    else if (!r.inScope) { $('rc-fine').textContent = T.fineOut; stamp.className = 'stamp ok'; stamp.textContent = T.stampNone; }
     else if (r.appointed) { $('rc-fine').textContent = T.fineLive(r); stamp.className = 'stamp'; stamp.textContent = T.stampEst; }
     else if (r.late > 0) { $('rc-fine').textContent = T.fineLate(r); stamp.className = 'stamp late'; stamp.textContent = T.stampDue; }
     else { $('rc-fine').textContent = T.fineSoon; stamp.className = 'stamp'; stamp.textContent = T.stampEst; }
 
     list.textContent = '';
+    if (r.excluded) { step(list, s.exA); step(list, s.exB); return; }
     if (!r.inScope) { step(list, s.outA); step(list, s.outB); return; }
     if (r.unsure) step(list, s.unsure);
     if (!r.appointed) {

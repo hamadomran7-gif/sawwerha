@@ -46,7 +46,7 @@
     <p class="crumb"><a href="/">امتثالي</a> / <a href="/#guides">الدليل</a></p>
     <h1 id="page-title">متى يبدأ التزامي بالفوترة الإلكترونية؟</h1>
     <p class="lead">اختر فئتك أدناه. الشركات التي يقل إيرادها عن 50 مليون درهم تعيّن مزوّداً معتمداً في موعد أقصاه 31 مارس 2027، وتطبّق النظام في موعد أقصاه 1 يوليو 2027.</p>
-    <p class="note">آخر مراجعة: 14 نوفمبر 2026، ومطابقة إسناد الإرشادات على <a href="/e-invoicing-guidelines-2-1">الإصدار 2.1</a>: 26 نوفمبر 2026، ومراجعة روابط وزارة المالية وجملة التمديد: 15 ديسمبر 2026. معلومات إرشادية، وليست استشارة ضريبية.</p>
+    <p class="note">آخر مراجعة: 14 نوفمبر 2026، ومطابقة إسناد الإرشادات على <a href="/e-invoicing-guidelines-2-1">الإصدار 2.1</a>: 26 نوفمبر 2026، ومراجعة روابط وزارة المالية وجملة التمديد: 15 ديسمبر 2026، ومطابقة الاستثناء على القرار الوزاري 269 لسنة 2026: 27 ديسمبر 2026. معلومات إرشادية، وليست استشارة ضريبية.</p>
   </section>
   <section aria-labelledby="w-title">
     <h2 id="w-title">احسب موعدك</h2>
@@ -57,6 +57,9 @@
           <input type="radio" name="w-cat" id="w-sme" value="sme" checked><label for="w-sme">إيراد سنوي أقل من 50 مليون درهم</label>
           <input type="radio" name="w-cat" id="w-large" value="large"><label for="w-large">إيراد سنوي 50 مليون درهم أو أكثر</label>
           <input type="radio" name="w-cat" id="w-gov" value="gov"><label for="w-gov">جهة حكومية</label>
+        </div>
+        <div class="seg" id="w-np-row">
+          <input type="checkbox" name="w-np" id="w-np" value="np"><label for="w-np">أنا فرد (شخص طبيعي) غير مسجل في ضريبة القيمة المضافة وغير ملزم بالتسجيل</label>
         </div>
       </fieldset>
       <fieldset id="w-buy-set">
@@ -84,6 +87,7 @@
         <p class="pill" id="w-live-left">القرار الوزاري 244 لسنة 2025</p>
       </article>
     </div>
+    <p class="note" id="w-np-note" hidden>استثنى <a href="https://mof.gov.ae/wp-content/uploads/2026/12/Ministerial-Decision-No.-269-of-2026-amending-MD-No.-243-of-2025-Ar.pdf" rel="noopener">القرار الوزاري رقم 269 لسنة 2026</a> «معاملات الأعمال التي يجريها الشخص الطبيعي الذي لا يكون خاضع للضريبة»، والخاضع للضريبة في <a href="https://mof.gov.ae/wp-content/uploads/2026/12/Ministerial-Decision-No.-243-of-2025-and-its-amendments-%E2%80%93-Consolidated-version-Ar.pdf" rel="noopener">النسخة الموحّدة للقرار 243 لسنة 2025</a> «كل شخص مسجل أو ملزم بالتسجيل لغايات الضريبة بموجب قانون ضريبة القيمة المضافة» (قرأناهما يوم 27 ديسمبر 2026). وإن لزمك التسجيل فأنت داخل النطاق ولو لم تسجّل، وكذلك إن سجّلت طوعاً. التفصيل في <a href="/vat-unregistered">غير المسجّلين في ضريبة القيمة المضافة</a>.</p>
     <p class="note" id="w-fine">غرامة التأخر عن أيٍّ من الموعدين: 5,000 درهم، ثم 5,000 درهم عن كل شهر أو جزء منه يستمر فيه التأخير، بحد أقصى 50,000 درهم خلال أي 12 شهراً متتالية (<a href="https://mof.gov.ae/wp-content/uploads/2026/10/Cabinet-Decision-No.-173-of-2026-On-the-Violations-and-Administrative-Penalties-Resulting-from-Violation-of-the-Legislation-Regulating-the-Electronic-Invoicing-System_En.pdf" rel="noopener">قرار مجلس الوزراء رقم 173 لسنة 2026</a>)، وفي <a href="/penalties">صفحة الغرامات</a> قراءتا الحساب لثلاثة أشهر: 15,000 أو 20,000 درهم.</p>
   </section>
 
@@ -184,13 +188,16 @@
     var cat = val('w-cat');
     var gov = cat === 'gov';
     $('w-buy-set').hidden = gov;
+    $('w-np-row').hidden = gov;
+    var np = !gov && $('w-np').checked;
     var b2c = !gov && val('w-buy') === 'b2c';
     var p = PLANS[cat], asp = mk(p.asp), live = mk(p.live);
-    $('w-status').textContent = b2c ? 'غير خاضع للنظام حالياً' : 'خاضع للنظام';
-    $('w-why').textContent = b2c ? 'إلى أن يصدر قرار من الوزير' : (gov ? 'بمواعيد الجهات الحكومية' : 'في معاملاتك مع الشركات والجهات الحكومية');
-    $('w-card-asp').hidden = b2c;
-    $('w-card-live').hidden = b2c;
-    $('w-fine').hidden = b2c;
+    $('w-status').textContent = np ? 'معاملاتك مستثناة' : (b2c ? 'غير خاضع للنظام حالياً' : 'خاضع للنظام');
+    $('w-why').textContent = np ? 'بالقرار الوزاري 269 لسنة 2026، ما دمت غير ملزم بالتسجيل' : (b2c ? 'إلى أن يصدر قرار من الوزير' : (gov ? 'بمواعيد الجهات الحكومية' : 'في معاملاتك مع الشركات والجهات الحكومية'));
+    $('w-np-note').hidden = !np;
+    $('w-card-asp').hidden = b2c || np;
+    $('w-card-live').hidden = b2c || np;
+    $('w-fine').hidden = b2c || np;
     $('w-asp').textContent = fmt(asp);
     $('w-live').textContent = fmt(live);
     $('w-asp-left').textContent = left(asp);
