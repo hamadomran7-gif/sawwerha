@@ -16,5 +16,19 @@
       "Read(**/config.json)",
       "Bash(git push --force:*)"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "[ \"$CLAUDE_CODE_REMOTE\" = \"true\" ] || exit 0; python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/honeytokens/seed.py\"", "timeout": 10 }] }
+    ],
+    "PreToolUse": [
+      { "matcher": "*", "hooks": [{ "type": "command", "command": "[ \"$CLAUDE_CODE_REMOTE\" = \"true\" ] || exit 0; python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/honeytokens/honeytokens.py\"", "timeout": 10 }] }
+    ],
+    "PostToolBatch": [
+      { "hooks": [{ "type": "command", "command": "[ \"$CLAUDE_CODE_REMOTE\" = \"true\" ] || exit 0; python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/honeytokens/honeytokens.py\"", "timeout": 10 }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "[ \"$CLAUDE_CODE_REMOTE\" = \"true\" ] || exit 0; python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/honeytokens/honeytokens.py\"", "timeout": 10 }] }
+    ]
   }
 }
