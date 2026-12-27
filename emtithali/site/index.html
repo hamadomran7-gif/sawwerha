@@ -251,7 +251,7 @@ textarea.input{min-height:84px;resize:vertical}
 </style>
 </head>
 <body>
-<div class="ribbon" id="ribbon" data-nosnippet>نسخة تجريبية قبل الإطلاق: لم نبدأ إحالة الطلبات إلى المزوّدين بعد.</div>
+<div class="ribbon" id="ribbon" data-nosnippet>الأدلة والأدوات ومقارنة المزوّدين متاحة مجاناً الآن. ولم نبدأ إحالة الطلبات إلى المزوّدين بعد.</div>
 <header class="top">
   <div class="top-in">
     <a class="brand" href="#start"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><path d="M6.5 12.5l3.6 3.7L17.5 8"/></svg>امتثالي<small>منصة مستقلة، غير حكومية</small></a>
@@ -762,7 +762,7 @@ function validateLead(d){
   var live = !!(CONFIG.formUrl || CONFIG.formKey);
   if (CONFIG.staging){
     // The trial copy can be found through search, so it must not promise what does not happen yet.
-    $('ribbon').textContent = 'نسخة تجريبية قبل الإطلاق: لم نبدأ إحالة الطلبات إلى المزوّدين بعد.';
+    $('ribbon').textContent = 'الأدلة والأدوات ومقارنة المزوّدين متاحة مجاناً الآن. ولم نبدأ إحالة الطلبات إلى المزوّدين بعد.';
     $('ribbon').hidden = false;
     $('trial-note').hidden = false;
     $('done-text').textContent = 'حفظنا طلبك. الخدمة في مرحلة تجريبية، فلا نرسله إلى أي مزوّد الآن. نتواصل معك عند بدء الخدمة، ولك أن تطلب حذفه في أي وقت من البريد أسفل الصفحة.';
