@@ -78,9 +78,9 @@
       compare: ['Compare accredited providers and request quotes, then sign the contract. ', ['Compare providers (Arabic)', '/#compare']],
       appoint: function(r){ return [r.aspDays < 0 ? 'The appointment deadline passed on ' + fmt(r.asp) + ': appoint the provider from your EmaraTax account now. ' : 'Appoint the provider from your EmaraTax account by ' + fmt(r.asp) + '. ', ['Steps (Arabic)', '/appoint-asp']]; },
       trn: ['Have your tax number ready: your TRN, or a Tax Identification Number if you are not VAT-registered. ', ['Details (Arabic)', '/vat-unregistered']],
-      test: function(r){ return 'Agree with the provider how your data will be sent, and test the exchange before ' + fmt(r.live) + '.'; },
+      test: function(r){ return 'Agree with the provider how your data will be sent, and test the exchange ' + (r.liveDays > 0 ? 'before ' + fmt(r.live) : 'now') + '.'; },
       fields: ['Check that your invoices carry every mandatory field. ', ['Details (Arabic)', '/accounting-software']],
-      golive: function(r){ return 'Start issuing through the provider by ' + fmt(r.live) + ', and tell it about any change to your registered details.'; }
+      golive: function(r){ return (r.liveDays < 0 ? 'The go-live deadline passed on ' + fmt(r.live) + ': start issuing through the provider now' : 'Start issuing through the provider by ' + fmt(r.live)) + ', and tell it about any change to your registered details.'; }
     }
   } : {
     inScope: 'خاضع للنظام', outScope: 'غير خاضع حالياً', exScope: 'معاملاتك مستثناة',
@@ -108,9 +108,9 @@
       compare: ['قارن المزوّدين المعتمدين واطلب عروض الأسعار، ثم وقّع العقد. ', ['قارن المزوّدين', '/#compare']],
       appoint: function(r){ return [r.aspDays < 0 ? 'انقضى موعد التعيين في ' + fmt(r.asp) + '، فعيّن المزوّد من حسابك في «إمارات تاكس» الآن. ' : 'عيّن المزوّد من حسابك في «إمارات تاكس» في موعد أقصاه ' + fmt(r.asp) + '. ', ['الخطوات', '/appoint-asp']]; },
       trn: ['جهّز رقمك الضريبي: رقم التسجيل، أو رقم تعريف ضريبي إن لم تكن مسجلاً. ', ['التفاصيل', '/vat-unregistered']],
-      test: function(r){ return 'اتفق مع المزوّد على طريقة إرسال البيانات، واختبرا التبادل قبل ' + fmt(r.live) + '.'; },
+      test: function(r){ return 'اتفق مع المزوّد على طريقة إرسال البيانات، واختبرا التبادل ' + (r.liveDays > 0 ? 'قبل ' + fmt(r.live) : 'الآن') + '.'; },
       fields: ['راجع أن فواتيرك تستخرج كل الحقول الإلزامية. ', ['التفاصيل', '/accounting-software']],
-      golive: function(r){ return 'ابدأ الإصدار عبر المزوّد في موعد أقصاه ' + fmt(r.live) + '، وأبلغه بأي تغيير في بياناتك المسجلة لدى الهيئة.'; }
+      golive: function(r){ return (r.liveDays < 0 ? 'انقضى موعد التطبيق في ' + fmt(r.live) + '، فابدأ الإصدار عبر المزوّد الآن' : 'ابدأ الإصدار عبر المزوّد في موعد أقصاه ' + fmt(r.live)) + '، وأبلغه بأي تغيير في بياناتك المسجلة لدى الهيئة.'; }
     }
   };
 
