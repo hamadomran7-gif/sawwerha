@@ -40,7 +40,7 @@ bind(form, result, (v) => {
       ],
       "Compared with the previous tariff"
     );
-    html += note("Previous tariff (2016): 10 halalas per m³ up to 15, SAR 1 up to 30, 3 up to 45, 4 up to 60 and 6 above, with sewage at 50%. The comparison leaves out any meter fee under the previous tariff.", "info");
+    html += note("Previous tariff (2016): 10 halalas per m³ up to 15, SAR 1 up to 30, 3 up to 45, 4 up to 60 and 6 above, with sewage at 50%. The comparison leaves out any meter fee.", "info");
     if (Number(v.units) > 1) html += note("It has not been published whether the tier limits multiply with the number of units on one meter; the calculator applies the tiers to the whole consumption and adds only the extra-unit fees.", "warn");
   } else {
     html += note(v.sector === "government" ? "Government: SAR 10 per m³ for water and 5 for sewage, with fixed fees of SAR 1,000 for water and 500 for sewage." : "Non-residential: one tier of SAR 8 per m³ for water and 4 for sewage, with a fixed fee by meter size. Industrial and agricultural use is not covered by the change.", "info");
