@@ -44,8 +44,8 @@ bind(form, result, (v) => {
     );
     html += note(
       s.meterFee !== null
-        ? "Bills include 15% VAT at 2027 residential tariffs, and today's bill includes the meter service fee you entered, because the fixed charge replaces it from 2027."
-        : "Bills include 15% VAT at 2027 residential tariffs. The fixed charge replaces the meter service fee on your current bill, according to the Saudi Energy Company, and the sum leaves that fee out unless you enter it; enter it from your bill to lower the increase by it plus VAT.",
+        ? "Bills include 15% VAT at 2027 residential tariffs, and the bill under the previous tariff includes the meter service fee you entered, because the fixed charge replaces it from 2027."
+        : "Bills include 15% VAT at 2027 residential tariffs. The fixed charge replaces the meter service fee on your bill under the previous tariff, according to the Saudi Energy Company, and the sum leaves that fee out unless you enter it; enter it from your bill to lower the increase by it plus VAT.",
       "info"
     );
   }

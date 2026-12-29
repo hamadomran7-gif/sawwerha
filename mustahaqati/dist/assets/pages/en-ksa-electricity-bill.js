@@ -39,19 +39,19 @@ bind(form, result, (v) => {
     const diff = n.total - o.total;
     html += table(
       [
-        [`Consumption on the current tariff (${hal(o.p1)} and ${hal(o.p2)})`, m(o.consumption)],
-        hasOld ? ["Current meter fee", m(o.fixed)] : null,
-        ["Current bill incl. VAT", m(o.total)],
+        [`Consumption on the previous tariff (${hal(o.p1)} and ${hal(o.p2)})`, m(o.consumption)],
+        hasOld ? ["Meter fee under the previous tariff", m(o.fixed)] : null,
+        ["Bill at the previous tariff incl. VAT", m(o.total)],
         ["New bill incl. VAT", m(n.total)],
         ["Monthly difference", `${diff >= 0 ? "+" : "−"}${m(Math.abs(diff))}${o.total ? ` (${numEn(Math.round((diff / o.total) * 1000) / 10)}%)` : ""}`, { strong: true }],
       ],
-      "Compared with the current tariff"
+      "Compared with the previous tariff"
     );
-    if (!hasOld) html += note("The comparison leaves out the meter service fee on your current bill, which the fixed tariff replaces from 2027 according to the Saudi Energy Company; enter it from your bill for an exact comparison.", "info");
+    if (!hasOld) html += note("The comparison leaves out the meter service fee on your bill under the previous tariff, which the fixed tariff replaces from 2027 according to the Saudi Energy Company; enter it from your bill for an exact comparison.", "info");
   } else {
     html += note(manual ? "The fixed fee you entered replaces the Saudi Energy Company table for this sector." : `Fixed fee of SAR ${numEn(n.fixedMonthly)} a month before VAT, from the Saudi Energy Company table for your account type and breaker capacity (see "Non-residential fixed fees" below); if your bill shows a different fee, enter it in the fixed-fee field to use it instead.`, "info");
   }
   html += note(`Eligible citizens receive SAR ${numEn(E.supportMonthly)} a month in support under the eligibility rules: civil and military state employees, retirees, families of deceased subscribers and retirees, and social security families.`, "ok");
-  html += note("The new tariff applies to consumption from 1 January 2027; earlier consumption is billed at the current tariff. Your official bill is the reference.", "info");
+  html += note("The new tariff applies to consumption from 1 January 2027; earlier consumption is billed at the previous tariff. Your official bill is the reference.", "info");
   return html;
 });

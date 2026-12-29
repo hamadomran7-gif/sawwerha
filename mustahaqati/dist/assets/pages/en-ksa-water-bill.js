@@ -33,19 +33,19 @@ bind(form, result, (v) => {
     const sign = diff >= 0 ? "+" : "−";
     html += table(
       [
-        ["Bill at the current tariff (no meter fee)", m(o.total)],
+        ["Bill at the previous tariff (no meter fee)", m(o.total)],
         ["Bill at the new tariff", m(n.total)],
         ["Monthly difference", `${sign}${m(Math.abs(diff))}`, { strong: true }],
         ["Difference over a year", `${sign}${m(Math.abs(diff) * 12)}`],
       ],
-      "Compared with the current tariff"
+      "Compared with the previous tariff"
     );
-    html += note("Current tariff (2016): 10 halalas per m³ up to 15, SAR 1 up to 30, 3 up to 45, 4 up to 60 and 6 above, with sewage at 50%. The comparison leaves out any meter fee on your current bill.", "info");
+    html += note("Previous tariff (2016): 10 halalas per m³ up to 15, SAR 1 up to 30, 3 up to 45, 4 up to 60 and 6 above, with sewage at 50%. The comparison leaves out any meter fee under the previous tariff.", "info");
     if (Number(v.units) > 1) html += note("It has not been published whether the tier limits multiply with the number of units on one meter; the calculator applies the tiers to the whole consumption and adds only the extra-unit fees.", "warn");
   } else {
     html += note(v.sector === "government" ? "Government: SAR 10 per m³ for water and 5 for sewage, with fixed fees of SAR 1,000 for water and 500 for sewage." : "Non-residential: one tier of SAR 8 per m³ for water and 4 for sewage, with a fixed fee by meter size. Industrial and agricultural use is not covered by the change.", "info");
   }
-  if (!sewer) html += note("The new tariff announcement does not say explicitly whether unconnected properties pay sewage; the calculator leaves it out, as under the current tariff.", "info");
+  if (!sewer) html += note("The new tariff announcement does not say explicitly whether unconnected properties pay sewage; the calculator leaves it out, as under the previous tariff.", "info");
   html += note(`SAR ${numEn(W.supportMonthly)} a month of support goes to eligible people: civil and military state employees, retirees, family members of deceased insured people and retirees, and social security families.`, "ok");
   html += note("The new figures come from the National Water Company's announcement as reported by the press, and apply to consumption from 1 January 2027. Your official bill is the reference.", "info");
   return html;
