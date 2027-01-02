@@ -9,7 +9,7 @@ const N = { ae: "UAE", sa: "Saudi Arabia", qa: "Qatar", om: "Oman", kw: "Kuwait"
 const G = { 91: "91 petrol", 95: "95 petrol", 98: "98 petrol", diesel: "diesel" };
 const mf = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
 const ym = (s) => mf.format(new Date(`${s}-01T00:00:00Z`));
-const when = (x) => (x.country === "om" && rules.om.fuel.g98 && x.key === rules.om.fuel.g98.key ? `${rules.om.fuel.g98.brand} at ${rules.om.fuel.g98.seller}, ${ym(x.asOf)}` : x.country === "om" && x.key !== "diesel" ? "cap since Oct 2021" : x.country === "sa" ? `Aramco's page, ${ym(rules.sa.fuel.aramcoMonth)}` : x.asOf && /^\d{4}-\d{2}$/.test(x.asOf) ? mf.format(new Date(`${x.asOf}-01T00:00:00Z`)) : x.asOf === "2026-Q3" ? "Q3 2026" : "");
+const when = (x) => (x.country === "om" && rules.om.fuel.g98 && x.key === rules.om.fuel.g98.key ? `${rules.om.fuel.g98.brand} at ${rules.om.fuel.g98.seller}, ${ym(x.asOf)}` : x.country === "om" && x.key !== "diesel" ? "cap since Oct 2021" : x.country === "sa" && x.key === "diesel" ? `since ${ym(rules.sa.fuel.since.slice(0, 7))}` : x.country === "sa" ? `Aramco's page, ${ym(rules.sa.fuel.aramcoMonth)}` : x.asOf && /^\d{4}-\d{2}$/.test(x.asOf) ? mf.format(new Date(`${x.asOf}-01T00:00:00Z`)) : x.asOf === "2026-Q3" ? "Q3 2026" : "");
 const loc = (x) => `${x.cur} ${x.local.toFixed(x.cur === "OMR" || x.cur === "KWD" || x.cur === "BHD" ? 3 : 2)}`;
 
 bind(form, result, (v) => {

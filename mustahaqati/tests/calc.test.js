@@ -2240,7 +2240,7 @@ test("أسعار الوقود في السعودية وكلفة التعبئة", 
   const r = ksaFuelCost({ fuel: "g91", tank: 60, km: 2000, per100: 8 });
   assert.equal(r.tankCost, 130.8);
   assert.equal(r.monthly, 348.8);
-  assert.equal(r.all.diesel.tank, 107.4);
+  assert.equal(r.all.diesel.tank, 132.6);
 });
 
 test("كلفة سالك الشهرية بالتعرفة المتغيرة والضريبة", () => {
@@ -2285,8 +2285,8 @@ test("gccFuelCost: عُمان أسعار ثابتة بثلاث خانات", () =
   assert.equal(r.tankCost, 13.145);
   assert.equal(r.litres, 135);
   assert.equal(r.monthly, 32.265);
-  assert.equal(r.all.diesel.tank, 24.42);
-  assert.equal(r.all.diesel.price, 0.444);
+  assert.equal(r.all.diesel.tank, 18.15);
+  assert.equal(r.all.diesel.price, 0.33);
   assert.equal(gccFuelCost({ country: "om", fuel: "g98" }), null);
   assert.equal(gccFuelCost({ country: "xx" }), null);
 });
@@ -2382,9 +2382,9 @@ test("gccFuelCompare: الكويت الأرخص والإمارات الأغلى 
   const kw = r.rows.find((x) => x.country === "kw");
   assert.equal(kw.aed, 1.252);
   const bh = r.rows.find((x) => x.country === "bh");
-  assert.equal(bh.asOf, "2026-12");
-  assert.equal(bh.local, 0.238);
-  assert.equal(bh.tankAed, 139.48);
+  assert.equal(bh.asOf, "2027-01");
+  assert.equal(bh.local, 0.234);
+  assert.equal(bh.tankAed, 137.13);
   const om = r.rows.find((x) => x.country === "om");
   assert.equal(om.asOf, "2021-10");
   const g98 = gccFuelCompare({ grade: "98" });
@@ -2399,8 +2399,12 @@ test("gccFuelCompare: الكويت الأرخص والإمارات الأغلى 
   assert.equal(g98.dearest.country, "om");
   assert.equal(gccFuelCompare({ grade: "diesel" }).cheapest.country, "kw");
   const omd = gccFuelCompare({ grade: "diesel" }).rows.find((x) => x.country === "om");
-  assert.equal(omd.local, 0.444);
-  assert.equal(omd.asOf, "2026-12");
+  assert.equal(omd.local, 0.33);
+  assert.equal(omd.asOf, "2027-01");
+  const sad = gccFuelCompare({ grade: "diesel" }).rows.find((x) => x.country === "sa");
+  assert.equal(sad.local, 2.21);
+  assert.equal(sad.asOf, "2027-01-01");
+  assert.equal(gccFuelCompare({ grade: "diesel" }).dearest.country, "ae");
 });
 
 test("gccUtilityCompare: نفس الاستهلاك عند ست جهات", () => {

@@ -13,6 +13,7 @@ bind(form, result, (v) => {
   if (!r) return null;
   const OD = rules.om.fuel.dieselMonthly;
   const odMonth = OD ? new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${OD.month}-01T00:00:00Z`)) : "";
+  const odFrom = OD ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${OD.from}T00:00:00Z`)) : "";
   const monthly = OD && r.fuel === "diesel";
   let html = big(`Full tank of ${NAME[r.fuel]}`, omr(r.tankCost), monthly ? `${baisa(r.price)} a litre (${odMonth} price)` : `${baisa(r.price)} a litre incl. 5% VAT`);
   html += table(
@@ -25,6 +26,6 @@ bind(form, result, (v) => {
     "Your cost"
   );
   html += table(Object.entries(r.all).map(([k, x]) => [`${NAME[k]}: ${baisa(x.price)}`, omr(x.tank), k === r.fuel ? { strong: true } : {}]), `A ${numEn(v.tank || 0)}-litre tank with each fuel`);
-  html += note(OD ? `M91 and M95 stay at the October 2021 cap under a Royal directive; diesel has had a monthly price since ${Number(OD.from.slice(8))} ${odMonth} (${baisa(rules.om.fuel.prices.diesel)}), and eligible holders of the National Subsidy card still pay ${baisa(OD.subsidised)} a litre.` : "Prices are frozen at their October 2021 level under a Royal directive, with the government covering the gap to world prices.", "info");
+  html += note(OD ? `M91 and M95 stay at the October 2021 cap under a Royal directive; diesel has had a monthly price since ${odFrom} (${baisa(rules.om.fuel.prices.diesel)} in ${odMonth}), and eligible holders of the National Subsidy card still pay ${baisa(OD.subsidised)} a litre.` : "Prices are frozen at their October 2021 level under a Royal directive, with the government covering the gap to world prices.", "info");
   return html;
 });
